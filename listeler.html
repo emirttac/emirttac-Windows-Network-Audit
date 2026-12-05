@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SNI ve Telemetri IP Listeleri — Windows Network Audit by emirttac</title>
+  <meta name="description" content="Windows 11 sanal makinesinin 24 saatlik ağ trafiği analizi: ne indirdi, nereye bağlandı, boştayken ne yaptı.">
+  <link rel="alternate" hreflang="tr" href="https://emirttac.github.io/emirttac-Windows-Network-Audit/listeler.html">
+  <link rel="alternate" hreflang="en" href="https://emirttac.github.io/emirttac-Windows-Network-Audit/en/listeler.html">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Menü">☰</button>
+      <a class="site-title" href="index.html">emirttac</a>
+    </div>
+    <div class="header-right">
+      <a class="language-link" href="en/listeler.html" lang="en" hreflang="en">English</a>
+      <button id="theme-toggle" class="theme-toggle" type="button">Koyu Tema</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav id="sidebar" class="sidebar" aria-label="Bölümler">
+      <p class="nav-group-title">Bölümler</p>
+      <ul class="nav-list">
+        <li><a class="nav-link" href="index.html">1–5. Genel Bakış ve Yöntem</a></li>
+        <li><a class="nav-link" href="http-indirmeler.html">6. Şifresiz HTTP İndirmeleri</a></li>
+        <li><a class="nav-link" href="uygulamalar.html">7–8. Uygulamalar ve Edge Bileşenleri</a></li>
+        <li><a class="nav-link" href="cdn-sunuculari.html">9–11. Almanya, Kazakistan ve P2P</a></li>
+        <li><a class="nav-link" href="sunucular.html">12–13. Sunucular ve Ülkeler</a></li>
+        <li>
+          <a class="nav-link active" href="listeler.html">14–15. SNI ve Telemetri Listeleri</a>
+          <ul class="nav-sub">
+            <li><a href="#sni-listesi">14. 141 Sunucunun (SNI) Tam Listesi</a></li>
+            <li><a href="#telemetri-ip">15. 104 Çekirdek Telemetri IP'si</a></li>
+          </ul>
+        </li>
+        <li><a class="nav-link" href="bosta-donem.html">16–17. Boşta Dönem ve 14. Saat Uyanışı</a></li>
+        <li><a class="nav-link" href="saatlik-veri.html">18–19. Saatlik Veri</a></li>
+      </ul>
+    </nav>
+
+    <main class="content">
+      <div class="content-inner">
+        <h1>Tam Listeler: SNI ve Telemetri IP'leri</h1>
+
+<h2 id="sni-listesi">14. 141 Sunucunun (SNI) Tam Listesi</h2>
+<p>Her satır bir sunucu adı. "Bağlantı" sütunu bütün kayıttaki yeni TLS/QUIC el sıkışması sayısı. Ülkeler GeoIP (DB-IP Lite) ve "ülke:IP sayısı" biçiminde. Saatler gerçek saat (2–3 Aralık, UTC+3). "4–24 sa" sütunu pcap'in 4. saatinden sonraki (boşta dönem) bağlantı sayısı. Ham veri: <a href="csv/sni_list_141.csv">sni_list_141.csv</a>.</p>
+<h3 id="sni-1">Telemetri/Takip — 30 ad, 817 bağlantı</h3>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>Sunucu (SNI)</th>
+<th class="num">Bağlantı</th>
+<th class="num">IP</th>
+<th>Ülkeler</th>
+<th>İlk</th>
+<th>Son</th>
+<th class="num">4–24 sa</th>
+</tr></thead><tbody>
+<tr><td>settings-win.data.microsoft.com</td><td class="num">206</td><td class="num">14</td><td>US:8 SG:2 GB:2 IN:2</td><td>02.12 22:47</td><td>03.12 23:08</td><td class="num">62</td></tr>
+<tr><td>v10.events.data.microsoft.com</td><td class="num">193</td><td class="num">74</td><td>US:51 NL:6 GB:4 DE:4 FR:4 AU:3 JP:1 IE:1</td><td>02.12 22:56</td><td>03.12 23:06</td><td class="num">63</td></tr>
+<tr><td>mobile.events.data.microsoft.com</td><td class="num">111</td><td class="num">44</td><td>US:35 AU:2 DE:2 JP:2 FR:1 GB:1 NL:1</td><td>02.12 22:45</td><td>03.12 23:08</td><td class="num">97</td></tr>
+<tr><td>self.events.data.microsoft.com</td><td class="num">67</td><td class="num">22</td><td>US:16 NL:2 GB:2 AU:1 JP:1</td><td>02.12 22:59</td><td>03.12 22:56</td><td class="num">34</td></tr>
+<tr><td>ecs.office.com</td><td class="num">61</td><td class="num">12</td><td>BR:6 FR:4 US:2</td><td>02.12 22:45</td><td>03.12 22:12</td><td class="num">51</td></tr>
+<tr><td>config.edge.skype.com</td><td class="num">61</td><td class="num">18</td><td>BR:7 US:3 SE:3 FR:2 DE:2 MY:1</td><td>02.12 22:45</td><td>03.12 21:20</td><td class="num">23</td></tr>
+<tr><td>activity.windows.com</td><td class="num">32</td><td class="num">2</td><td>NL:1 FR:1</td><td>02.12 22:56</td><td>03.12 12:33</td><td class="num">12</td></tr>
+<tr><td>v20.events.data.microsoft.com</td><td class="num">27</td><td class="num">23</td><td>US:18 GB:3 DE:1 FR:1</td><td>02.12 22:56</td><td>03.12 23:06</td><td class="num">13</td></tr>
+<tr><td>consent.config.office.com</td><td class="num">13</td><td class="num">5</td><td>NL:2 FR:2 GB:1</td><td>02.12 22:58</td><td>03.12 01:27</td><td class="num">0</td></tr>
+<tr><td>watson.events.data.microsoft.com</td><td class="num">11</td><td class="num">6</td><td>US:6</td><td>02.12 23:09</td><td>03.12 01:17</td><td class="num">0</td></tr>
+<tr><td>assets.activity.windows.com</td><td class="num">6</td><td class="num">3</td><td>US:2 SG:1</td><td>02.12 22:59</td><td>03.12 12:26</td><td class="num">3</td></tr>
+<tr><td>functional.events.data.microsoft.com</td><td class="num">4</td><td class="num">1</td><td>US:1</td><td>02.12 22:58</td><td>02.12 22:58</td><td class="num">0</td></tr>
+<tr><td>browser.events.data.microsoft.com</td><td class="num">3</td><td class="num">3</td><td>US:2 IE:1</td><td>02.12 22:53</td><td>02.12 22:57</td><td class="num">0</td></tr>
+<tr><td>inference.location.live.net</td><td class="num">2</td><td class="num">1</td><td>IE:1</td><td>02.12 22:57</td><td>03.12 01:45</td><td class="num">0</td></tr>
+<tr><td>fp.msedge.net</td><td class="num">2</td><td class="num">1</td><td>US:1</td><td>02.12 22:59</td><td>02.12 22:59</td><td class="num">0</td></tr>
+<tr><td>onedriveclucprodbn20040.blob.core.windows.net</td><td class="num">2</td><td class="num">1</td><td>US:1</td><td>02.12 23:00</td><td>03.12 01:01</td><td class="num">0</td></tr>
+<tr><td>aefd.nelreports.net</td><td class="num">2</td><td class="num">2</td><td>IE:1 SE:1</td><td>02.12 23:10</td><td>02.12 23:10</td><td class="num">0</td></tr>
+<tr><td>onedriveclucprodbn20038.blob.core.windows.net</td><td class="num">2</td><td class="num">1</td><td>US:1</td><td>03.12 16:26</td><td>03.12 20:26</td><td class="num">2</td></tr>
+<tr><td>dcg.microsoft.com</td><td class="num">1</td><td class="num">1</td><td>US:1</td><td>02.12 22:57</td><td>02.12 22:57</td><td class="num">0</td></tr>
+<tr><td>browser.pipe.aria.microsoft.com</td><td class="num">1</td><td class="num">1</td><td>US:1</td><td>02.12 22:57</td><td>02.12 22:57</td><td class="num">0</td></tr>
+<tr><td>config.svc.cloud.microsoft</td><td class="num">1</td><td class="num">1</td><td>DE:1</td><td>02.12 22:58</td><td>02.12 22:58</td><td class="num">0</td></tr>
+<tr><td>cass.api.microsoft.com</td><td class="num">1</td><td class="num">1</td><td>US:1</td><td>02.12 22:58</td><td>02.12 22:58</td><td class="num">0</td></tr>
+<tr><td>clients.config.office.net</td><td class="num">1</td><td class="num">1</td><td>AE:1</td><td>02.12 23:00</td><td>02.12 23:00</td><td class="num">0</td></tr>
+<tr><td>onedriveclucprodbn20039.blob.core.windows.net</td><td class="num">1</td><td class="num">1</td><td>US:1</td><td>02.12 23:00</td><td>02.12 23:00</td><td class="num">0</td></tr>
+<tr><td>www.telecommandsvc.microsoft.com</td><td class="num">1</td><td class="num">1</td><td>US:1</td><td>02.12 23:36</td><td>02.12 23:36</td><td class="num">0</td></tr>
+<tr><td>onedriveclucprodbn20045.blob.core.windows.net</td><td class="num">1</td><td class="num">1</td><td>US:1</td><td>03.12 09:10</td><td>03.12 09:10</td><td class="num">1</td></tr>
+<tr><td>onedriveclucprodbn20013.blob.core.windows.net</td><td class="num">1</td><td class="num">1</td><td>US:1</td><td>03.12 11:10</td><td>03.12 11:10</td><td class="num">1</td></tr>
+<tr><td>onedriveclucproddm20039.blob.core.windows.net</td><td class="num">1</td><td class="num">1</td><td>US:1</td><td>03.12 12:26</td><td>03.12 12:26</td><td class="num">1</td></tr>
+<tr><td>onedriveclucproddm20042.blob.core.windows.net</td><td class="num">1</td><td class="num">1</td><td>US:1</td><td>03.12 14:26</td><td>03.12 14:26</td><td class="num">1</td></tr>
+<tr><td>onedriveclucprodbn20016.blob.core.windows.net</td><td class="num">1</td><td class="num">1</td><td>US:1</td><td>03.12 18:26</td><td>03.12 18:26</td><td class="num">1</td></tr>
+</tbody></table></div>
+<h3 id="sni-2">Reklam/MSN/Bing — 15 ad, 366 bağlantı</h3>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>Sunucu (SNI)</th>
+<th class="num">Bağlantı</th>
+<th class="num">IP</th>
+<th>Ülkeler</th>
+<th>İlk</th>
+<th>Son</th>
+<th class="num">4–24 sa</th>
+</tr></thead><tbody>
+<tr><td>substrate.office.com</td><td class="num">102</td><td class="num">33</td><td>SE:14 DE:8 NL:5 ES:2 FR:2 IE:1 IT:1</td><td>02.12 22:57</td><td>03.12 21:40</td><td class="num">62</td></tr>
+<tr><td>edge.microsoft.com</td><td class="num">74</td><td class="num">4</td><td>US:4</td><td>02.12 22:57</td><td>03.12 22:39</td><td class="num">49</td></tr>
+<tr><td>www.bing.com</td><td class="num">53</td><td class="num">31</td><td>SE:20 IE:6 DE:5</td><td>02.12 22:57</td><td>03.12 22:39</td><td class="num">29</td></tr>
+<tr><td>assets.msn.com</td><td class="num">34</td><td class="num">8</td><td>SE:3 IE:3 FI:2</td><td>02.12 22:51</td><td>03.12 00:32</td><td class="num">0</td></tr>
+<tr><td>fd.api.iris.microsoft.com</td><td class="num">32</td><td class="num">9</td><td>IE:3 NL:3 FR:2 US:1</td><td>02.12 22:53</td><td>03.12 21:50</td><td class="num">10</td></tr>
+<tr><td>arc.msn.com</td><td class="num">15</td><td class="num">7</td><td>IE:3 NL:2 FR:2</td><td>02.12 22:53</td><td>03.12 12:26</td><td class="num">3</td></tr>
+<tr><td>windows.msn.com</td><td class="num">12</td><td class="num">7</td><td>SE:4 IE:2 FI:1</td><td>02.12 22:51</td><td>03.12 00:32</td><td class="num">0</td></tr>
+<tr><td>www.msn.com</td><td class="num">9</td><td class="num">2</td><td>SE:2</td><td>02.12 22:51</td><td>03.12 00:32</td><td class="num">0</td></tr>
+<tr><td>srtb.msn.com</td><td class="num">8</td><td class="num">1</td><td>US:1</td><td>02.12 23:02</td><td>03.12 00:32</td><td class="num">0</td></tr>
+<tr><td>edge-consumer-static.azureedge.net</td><td class="num">7</td><td class="num">3</td><td>US:3</td><td>02.12 22:58</td><td>03.12 21:40</td><td class="num">5</td></tr>
+<tr><td>th.bing.com</td><td class="num">5</td><td class="num">2</td><td>DE:2</td><td>02.12 22:59</td><td>02.12 23:32</td><td class="num">0</td></tr>
+<tr><td>api.msn.com</td><td class="num">5</td><td class="num">2</td><td>US:2</td><td>02.12 23:02</td><td>02.12 23:17</td><td class="num">0</td></tr>
+<tr><td>img-s-msn-com.akamaized.net</td><td class="num">4</td><td class="num">2</td><td>IE:1 SE:1</td><td>02.12 23:17</td><td>02.12 23:32</td><td class="num">0</td></tr>
+<tr><td>ris.api.iris.microsoft.com</td><td class="num">3</td><td class="num">1</td><td>IE:1</td><td>02.12 22:53</td><td>02.12 23:28</td><td class="num">0</td></tr>
+<tr><td>storeedge.microsoft.com</td><td class="num">3</td><td class="num">2</td><td>SE:2</td><td>02.12 22:58</td><td>03.12 22:50</td><td class="num">2</td></tr>
+</tbody></table></div>
+<h3 id="sni-3">AI/Copilot — 2 ad, 2 bağlantı</h3>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>Sunucu (SNI)</th>
+<th class="num">Bağlantı</th>
+<th class="num">IP</th>
+<th>Ülkeler</th>
+<th>İlk</th>
+<th>Son</th>
+<th class="num">4–24 sa</th>
+</tr></thead><tbody>
+<tr><td>ms-sso.copilot.microsoft.com</td><td class="num">1</td><td class="num">1</td><td>FR:1</td><td>02.12 22:54</td><td>02.12 22:54</td><td class="num">0</td></tr>
+<tr><td>ms-sso.copilot.com</td><td class="num">1</td><td class="num">1</td><td>SE:1</td><td>02.12 22:54</td><td>02.12 22:54</td><td class="num">0</td></tr>
+</tbody></table></div>
+<h3 id="sni-4">Bloatware (Teams/Xbox/OneDrive/Rewards/M365) — 32 ad, 190 bağlantı</h3>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>Sunucu (SNI)</th>
+<th class="num">Bağlantı</th>
+<th class="num">IP</th>
+<th>Ülkeler</th>
+<th>İlk</th>
+<th>Son</th>
+<th class="num">4–24 sa</th>
+</tr></thead><tbody>
+<tr><td>my.microsoftpersonalcontent.com</td><td class="num">25</td><td class="num">3</td><td>US:3</td><td>02.12 23:00</td><td>03.12 23:07</td><td class="num">20</td></tr>
+<tr><td>statics.teams.cdn.office.net</td><td class="num">20</td><td class="num">7</td><td>SE:4 DE:3</td><td>02.12 22:47</td><td>02.12 23:21</td><td class="num">0</td></tr>
+<tr><td>api.onedrive.com</td><td class="num">16</td><td class="num">1</td><td>US:1</td><td>02.12 23:00</td><td>03.12 22:00</td><td class="num">13</td></tr>
+<tr><td>res.public.onecdn.static.microsoft</td><td class="num">14</td><td class="num">4</td><td>US:2 FR:1 SE:1</td><td>02.12 22:53</td><td>02.12 23:55</td><td class="num">0</td></tr>
+<tr><td>oneclient.sfx.ms</td><td class="num">14</td><td class="num">9</td><td>FR:4 SE:4 DE:1</td><td>02.12 22:59</td><td>03.12 22:59</td><td class="num">4</td></tr>
+<tr><td>g.live.com</td><td class="num">13</td><td class="num">2</td><td>ZA:1 US:1</td><td>02.12 22:59</td><td>03.12 22:59</td><td class="num">4</td></tr>
+<tr><td>193454-ipv4fdsmte.gr.global.aa-rt.sharepoint.com</td><td class="num">12</td><td class="num">1</td><td>US:1</td><td>02.12 23:00</td><td>03.12 20:15</td><td class="num">8</td></tr>
+<tr><td>storage.live.com</td><td class="num">11</td><td class="num">6</td><td>US:6</td><td>02.12 23:00</td><td>03.12 20:26</td><td class="num">7</td></tr>
+<tr><td>res.cdn.office.net</td><td class="num">10</td><td class="num">4</td><td>DE:4</td><td>02.12 23:12</td><td>02.12 23:12</td><td class="num">0</td></tr>
+<tr><td>graph.microsoft.com</td><td class="num">8</td><td class="num">4</td><td>SE:2 PL:1 ZA:1</td><td>02.12 22:56</td><td>03.12 19:15</td><td class="num">1</td></tr>
+<tr><td>odc.officeapps.live.com</td><td class="num">7</td><td class="num">3</td><td>DE:2 AE:1</td><td>02.12 22:57</td><td>03.12 09:09</td><td class="num">2</td></tr>
+<tr><td>skydrivesync.policies.live.net</td><td class="num">5</td><td class="num">1</td><td>US:1</td><td>02.12 23:00</td><td>02.12 23:00</td><td class="num">0</td></tr>
+<tr><td>officeclient.microsoft.com</td><td class="num">4</td><td class="num">4</td><td>DE:2 AE:2</td><td>02.12 22:57</td><td>03.12 09:09</td><td class="num">1</td></tr>
+<tr><td>recent.svc.cloud.microsoft</td><td class="num">3</td><td class="num">2</td><td>AE:2</td><td>02.12 22:58</td><td>03.12 19:05</td><td class="num">1</td></tr>
+<tr><td>roaming.officeapps.live.com</td><td class="num">3</td><td class="num">3</td><td>AE:3</td><td>02.12 23:00</td><td>03.12 12:26</td><td class="num">2</td></tr>
+<tr><td>193454-ipv4mte.gr.global.aa-rt.sharepoint.com</td><td class="num">3</td><td class="num">1</td><td>US:1</td><td>02.12 23:00</td><td>03.12 12:26</td><td class="num">2</td></tr>
+<tr><td>skydrive.wns.windows.com</td><td class="num">3</td><td class="num">2</td><td>IE:2</td><td>02.12 23:00</td><td>03.12 12:26</td><td class="num">2</td></tr>
+<tr><td>skyapi.live.net</td><td class="num">3</td><td class="num">3</td><td>US:3</td><td>02.12 23:00</td><td>03.12 12:26</td><td class="num">2</td></tr>
+<tr><td>checkout.office.com</td><td class="num">2</td><td class="num">1</td><td>FI:1</td><td>02.12 22:57</td><td>02.12 22:57</td><td class="num">0</td></tr>
+<tr><td>mss.office.com</td><td class="num">2</td><td class="num">1</td><td>US:1</td><td>02.12 22:58</td><td>02.12 22:58</td><td class="num">0</td></tr>
+<tr><td>oloobe.officeapps.live.com</td><td class="num">1</td><td class="num">1</td><td>US:1</td><td>02.12 22:57</td><td>02.12 22:57</td><td class="num">0</td></tr>
+<tr><td>content.lifecycle.office.net</td><td class="num">1</td><td class="num">1</td><td>ZA:1</td><td>02.12 22:57</td><td>02.12 22:57</td><td class="num">0</td></tr>
+<tr><td>to-do.microsoft.com</td><td class="num">1</td><td class="num">1</td><td>AU:1</td><td>02.12 23:14</td><td>02.12 23:14</td><td class="num">0</td></tr>
+<tr><td>to-do.office.com</td><td class="num">1</td><td class="num">1</td><td>FR:1</td><td>02.12 23:14</td><td>02.12 23:14</td><td class="num">0</td></tr>
+<tr><td>outlook.office.com</td><td class="num">1</td><td class="num">1</td><td>SE:1</td><td>02.12 23:14</td><td>02.12 23:14</td><td class="num">0</td></tr>
+<tr><td>outlook.office365.com</td><td class="num">1</td><td class="num">1</td><td>DE:1</td><td>02.12 23:14</td><td>02.12 23:14</td><td class="num">0</td></tr>
+<tr><td>outlook.cloud.microsoft</td><td class="num">1</td><td class="num">1</td><td>IE:1</td><td>02.12 23:14</td><td>02.12 23:14</td><td class="num">0</td></tr>
+<tr><td>teams.microsoft.com</td><td class="num">1</td><td class="num">1</td><td>US:1</td><td>02.12 23:26</td><td>02.12 23:26</td><td class="num">0</td></tr>
+<tr><td>teams.cloud.microsoft</td><td class="num">1</td><td class="num">1</td><td>US:1</td><td>02.12 23:26</td><td>02.12 23:26</td><td class="num">0</td></tr>
+<tr><td>prod.rewardsplatform.microsoft.com</td><td class="num">1</td><td class="num">1</td><td>US:1</td><td>02.12 23:28</td><td>02.12 23:28</td><td class="num">0</td></tr>
+<tr><td>m365.cloud.microsoft</td><td class="num">1</td><td class="num">1</td><td>AE:1</td><td>02.12 23:55</td><td>02.12 23:55</td><td class="num">0</td></tr>
+<tr><td>da.xboxservices.com</td><td class="num">1</td><td class="num">1</td><td>US:1</td><td>03.12 01:22</td><td>03.12 01:22</td><td class="num">0</td></tr>
+</tbody></table></div>
+<h3 id="sni-5">Hesap/Kimlik — 6 ad, 83 bağlantı</h3>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>Sunucu (SNI)</th>
+<th class="num">Bağlantı</th>
+<th class="num">IP</th>
+<th>Ülkeler</th>
+<th>İlk</th>
+<th>Son</th>
+<th class="num">4–24 sa</th>
+</tr></thead><tbody>
+<tr><td>login.live.com</td><td class="num">56</td><td class="num">18</td><td>SE:11 FR:6 BR:1</td><td>02.12 22:47</td><td>03.12 22:59</td><td class="num">12</td></tr>
+<tr><td>acctcdn.msauth.net</td><td class="num">12</td><td class="num">1</td><td>US:1</td><td>02.12 22:53</td><td>02.12 22:56</td><td class="num">0</td></tr>
+<tr><td>logincdn.msftauth.net</td><td class="num">9</td><td class="num">2</td><td>SE:2</td><td>02.12 22:53</td><td>02.12 22:57</td><td class="num">0</td></tr>
+<tr><td>account.live.com</td><td class="num">4</td><td class="num">2</td><td>FR:1 SE:1</td><td>02.12 22:53</td><td>02.12 22:56</td><td class="num">0</td></tr>
+<tr><td>lgincdnmsftuswe2.azureedge.net</td><td class="num">1</td><td class="num">1</td><td>US:1</td><td>02.12 22:55</td><td>02.12 22:55</td><td class="num">0</td></tr>
+<tr><td>mucp.api.account.microsoft.com</td><td class="num">1</td><td class="num">1</td><td>US:1</td><td>02.12 23:27</td><td>02.12 23:27</td><td class="num">0</td></tr>
+</tbody></table></div>
+<h3 id="sni-6">Sistem/Update/Store/Güvenlik — 52 ad, 725 bağlantı</h3>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>Sunucu (SNI)</th>
+<th class="num">Bağlantı</th>
+<th class="num">IP</th>
+<th>Ülkeler</th>
+<th>İlk</th>
+<th>Son</th>
+<th class="num">4–24 sa</th>
+</tr></thead><tbody>
+<tr><td>cp601.prod.do.dsp.mp.microsoft.com</td><td class="num">92</td><td class="num">2</td><td>SE:2</td><td>02.12 22:47</td><td>03.12 12:26</td><td class="num">2</td></tr>
+<tr><td>displaycatalog-caching.bigcatalog-frontdoor-prod.commerce.microsoft.com</td><td class="num">91</td><td class="num">3</td><td>US:2 ZA:1</td><td>02.12 22:51</td><td>03.12 01:05</td><td class="num">0</td></tr>
+<tr><td>licensing.mp.microsoft.com</td><td class="num">67</td><td class="num">7</td><td>IE:7</td><td>02.12 22:47</td><td>03.12 09:09</td><td class="num">1</td></tr>
+<tr><td>array609.prod.do.dsp.mp.microsoft.com</td><td class="num">56</td><td class="num">1</td><td>IE:1</td><td>02.12 22:47</td><td>03.12 22:55</td><td class="num">34</td></tr>
+<tr><td>tas02.cwsapp.update.microsoft.com</td><td class="num">44</td><td class="num">5</td><td>US:3 NL:1 IE:1</td><td>02.12 22:47</td><td>03.12 12:26</td><td class="num">2</td></tr>
+<tr><td>disc601.prod.do.dsp.mp.microsoft.com</td><td class="num">44</td><td class="num">2</td><td>SE:2</td><td>02.12 22:47</td><td>03.12 12:26</td><td class="num">2</td></tr>
+<tr><td>sdx.microsoft.com</td><td class="num">30</td><td class="num">3</td><td>AT:1 SE:1 FI:1</td><td>02.12 22:48</td><td>02.12 22:57</td><td class="num">0</td></tr>
+<tr><td>go.microsoft.com</td><td class="num">29</td><td class="num">6</td><td>SE:4 GB:2</td><td>02.12 22:47</td><td>02.12 23:21</td><td class="num">0</td></tr>
+<tr><td>array602.prod.do.dsp.mp.microsoft.com</td><td class="num">28</td><td class="num">1</td><td>IE:1</td><td>03.12 01:17</td><td>03.12 22:35</td><td class="num">25</td></tr>
+<tr><td>geover.prod.do.dsp.mp.microsoft.com</td><td class="num">26</td><td class="num">2</td><td>SE:2</td><td>02.12 22:48</td><td>03.12 01:30</td><td class="num">0</td></tr>
+<tr><td>array606.prod.do.dsp.mp.microsoft.com</td><td class="num">19</td><td class="num">1</td><td>IE:1</td><td>02.12 22:54</td><td>03.12 22:27</td><td class="num">12</td></tr>
+<tr><td>storeedgefd.dsx.mp.microsoft.com</td><td class="num">19</td><td class="num">2</td><td>SE:2</td><td>02.12 22:59</td><td>03.12 12:32</td><td class="num">9</td></tr>
+<tr><td>kv601.prod.do.dsp.mp.microsoft.com</td><td class="num">15</td><td class="num">2</td><td>SE:2</td><td>02.12 22:47</td><td>03.12 12:26</td><td class="num">2</td></tr>
+<tr><td>msedge.api.cdp.microsoft.com</td><td class="num">14</td><td class="num">5</td><td>US:3 NL:1 IE:1</td><td>02.12 22:47</td><td>03.12 19:52</td><td class="num">2</td></tr>
+<tr><td>tas02.sls.update.microsoft.com</td><td class="num">11</td><td class="num">4</td><td>US:2 NL:1 IE:1</td><td>02.12 22:47</td><td>03.12 19:35</td><td class="num">2</td></tr>
+<tr><td>client.wns.windows.com</td><td class="num">11</td><td class="num">3</td><td>IE:3</td><td>02.12 22:47</td><td>03.12 21:32</td><td class="num">6</td></tr>
+<tr><td>fe2cr.update.microsoft.com</td><td class="num">11</td><td class="num">8</td><td>US:8</td><td>02.12 22:48</td><td>03.12 11:09</td><td class="num">1</td></tr>
+<tr><td>tas02.cws.update.microsoft.com</td><td class="num">11</td><td class="num">3</td><td>US:2 NL:1</td><td>02.12 22:48</td><td>03.12 11:10</td><td class="num">1</td></tr>
+<tr><td>fs.microsoft.com</td><td class="num">11</td><td class="num">1</td><td>SE:1</td><td>02.12 22:48</td><td>02.12 23:02</td><td class="num">0</td></tr>
+<tr><td>geo.prod.do.dsp.mp.microsoft.com</td><td class="num">10</td><td class="num">9</td><td>IE:6 US:3</td><td>02.12 22:47</td><td>03.12 12:26</td><td class="num">2</td></tr>
+<tr><td>wdcp.microsoft.com</td><td class="num">10</td><td class="num">5</td><td>IE:4 NL:1</td><td>02.12 23:02</td><td>03.12 09:14</td><td class="num">2</td></tr>
+<tr><td>data-edge.smartscreen.microsoft.com</td><td class="num">9</td><td class="num">3</td><td>IE:2 NL:1</td><td>02.12 22:47</td><td>02.12 22:57</td><td class="num">0</td></tr>
+<tr><td>cs.dds.microsoft.com</td><td class="num">6</td><td class="num">2</td><td>US:1 ZA:1</td><td>02.12 22:55</td><td>03.12 09:24</td><td class="num">1</td></tr>
+<tr><td>nav.smartscreen.microsoft.com</td><td class="num">5</td><td class="num">4</td><td>IE:3 NL:1</td><td>02.12 22:48</td><td>02.12 22:57</td><td class="num">0</td></tr>
+<tr><td>c.s-microsoft.com</td><td class="num">5</td><td class="num">1</td><td>SE:1</td><td>02.12 22:56</td><td>02.12 22:56</td><td class="num">0</td></tr>
+<tr><td>array616.prod.do.dsp.mp.microsoft.com</td><td class="num">4</td><td class="num">1</td><td>IE:1</td><td>02.12 22:54</td><td>03.12 01:03</td><td class="num">0</td></tr>
+<tr><td>aps.prod.windows.com</td><td class="num">4</td><td class="num">3</td><td>US:2 ZA:1</td><td>02.12 22:57</td><td>03.12 12:26</td><td class="num">1</td></tr>
+<tr><td>tsfecr.trafficshaping.dsp.mp.microsoft.com</td><td class="num">4</td><td class="num">2</td><td>US:1 NL:1</td><td>02.12 22:58</td><td>03.12 11:10</td><td class="num">1</td></tr>
+<tr><td>dl-edge.smartscreen.microsoft.com</td><td class="num">3</td><td class="num">2</td><td>IE:1 NL:1</td><td>02.12 22:47</td><td>02.12 23:21</td><td class="num">0</td></tr>
+<tr><td>array604.prod.do.dsp.mp.microsoft.com</td><td class="num">3</td><td class="num">1</td><td>IE:1</td><td>02.12 22:56</td><td>03.12 01:09</td><td class="num">0</td></tr>
+<tr><td>array607.prod.do.dsp.mp.microsoft.com</td><td class="num">3</td><td class="num">1</td><td>IE:1</td><td>03.12 01:05</td><td>03.12 01:20</td><td class="num">0</td></tr>
+<tr><td>array611.prod.do.dsp.mp.microsoft.com</td><td class="num">3</td><td class="num">1</td><td>IE:1</td><td>03.12 01:07</td><td>03.12 01:09</td><td class="num">0</td></tr>
+<tr><td>www.microsoft.com</td><td class="num">2</td><td class="num">2</td><td>AT:1 SE:1</td><td>02.12 22:56</td><td>02.12 22:57</td><td class="num">0</td></tr>
+<tr><td>continuum.dds.microsoft.com</td><td class="num">2</td><td class="num">1</td><td>ZA:1</td><td>02.12 22:57</td><td>03.12 09:09</td><td class="num">1</td></tr>
+<tr><td>array615.prod.do.dsp.mp.microsoft.com</td><td class="num">2</td><td class="num">1</td><td>IE:1</td><td>02.12 23:52</td><td>03.12 01:03</td><td class="num">0</td></tr>
+<tr><td>array613.prod.do.dsp.mp.microsoft.com</td><td class="num">2</td><td class="num">1</td><td>IE:1</td><td>03.12 01:03</td><td>03.12 01:05</td><td class="num">0</td></tr>
+<tr><td>array608.prod.do.dsp.mp.microsoft.com</td><td class="num">2</td><td class="num">1</td><td>IE:1</td><td>03.12 01:05</td><td>03.12 01:16</td><td class="num">0</td></tr>
+<tr><td>array603.prod.do.dsp.mp.microsoft.com</td><td class="num">2</td><td class="num">1</td><td>IE:1</td><td>03.12 01:08</td><td>03.12 01:17</td><td class="num">0</td></tr>
+<tr><td>definitionupdates.microsoft.com</td><td class="num">2</td><td class="num">1</td><td>SE:1</td><td>03.12 01:10</td><td>03.12 01:45</td><td class="num">0</td></tr>
+<tr><td>displaycatalog.mp.microsoft.com</td><td class="num">1</td><td class="num">1</td><td>ZA:1</td><td>02.12 22:45</td><td>02.12 22:45</td><td class="num">0</td></tr>
+<tr><td>aps.windowsautopilot.microsoft.com</td><td class="num">1</td><td class="num">1</td><td>US:1</td><td>02.12 22:47</td><td>02.12 22:47</td><td class="num">0</td></tr>
+<tr><td>ztd.dds.microsoft.com</td><td class="num">1</td><td class="num">1</td><td>US:1</td><td>02.12 22:47</td><td>02.12 22:47</td><td class="num">0</td></tr>
+<tr><td>prod.client.wosc.services.microsoft.com</td><td class="num">1</td><td class="num">1</td><td>ZA:1</td><td>02.12 22:48</td><td>02.12 22:48</td><td class="num">0</td></tr>
+<tr><td>privacy.microsoft.com</td><td class="num">1</td><td class="num">1</td><td>SE:1</td><td>02.12 22:56</td><td>02.12 22:56</td><td class="num">0</td></tr>
+<tr><td>msedgeextensions.sf.tlu.dl.delivery.mp.microsoft.com</td><td class="num">1</td><td class="num">1</td><td>DE:1</td><td>02.12 22:58</td><td>02.12 22:58</td><td class="num">0</td></tr>
+<tr><td>discovery.roaming.windows.cloud.microsoft</td><td class="num">1</td><td class="num">1</td><td>FR:1</td><td>02.12 22:58</td><td>02.12 22:58</td><td class="num">0</td></tr>
+<tr><td>cdn.storeedgefd.dsx.mp.microsoft.com</td><td class="num">1</td><td class="num">1</td><td>SE:1</td><td>02.12 22:58</td><td>02.12 22:58</td><td class="num">0</td></tr>
+<tr><td>array614.prod.do.dsp.mp.microsoft.com</td><td class="num">1</td><td class="num">1</td><td>IE:1</td><td>02.12 23:16</td><td>02.12 23:16</td><td class="num">0</td></tr>
+<tr><td>array610.prod.do.dsp.mp.microsoft.com</td><td class="num">1</td><td class="num">1</td><td>IE:1</td><td>03.12 01:16</td><td>03.12 01:16</td><td class="num">0</td></tr>
+<tr><td>fe3cr.delivery.mp.microsoft.com</td><td class="num">1</td><td class="num">1</td><td>US:1</td><td>03.12 19:35</td><td>03.12 19:35</td><td class="num">1</td></tr>
+<tr><td>slscr.update.microsoft.com</td><td class="num">1</td><td class="num">1</td><td>US:1</td><td>03.12 19:35</td><td>03.12 19:35</td><td class="num">1</td></tr>
+<tr><td>wns2-db5p.wns.windows.com</td><td class="num">1</td><td class="num">1</td><td>IE:1</td><td>03.12 19:51</td><td>03.12 19:51</td><td class="num">1</td></tr>
+</tbody></table></div>
+<h3 id="sni-7">Üçüncü taraf (Google/Cloudflare) — 4 ad, 19 bağlantı</h3>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>Sunucu (SNI)</th>
+<th class="num">Bağlantı</th>
+<th class="num">IP</th>
+<th>Ülkeler</th>
+<th>İlk</th>
+<th>Son</th>
+<th class="num">4–24 sa</th>
+</tr></thead><tbody>
+<tr><td>www.googleapis.com</td><td class="num">9</td><td class="num">2</td><td>CA:2</td><td>02.12 22:58</td><td>03.12 09:09</td><td class="num">5</td></tr>
+<tr><td>clients2.google.com</td><td class="num">5</td><td class="num">1</td><td>FI:1</td><td>02.12 22:58</td><td>02.12 22:58</td><td class="num">0</td></tr>
+<tr><td>clients2.googleusercontent.com</td><td class="num">4</td><td class="num">1</td><td>NO:1</td><td>02.12 22:58</td><td>02.12 22:58</td><td class="num">0</td></tr>
+<tr><td>cdnjs.cloudflare.com</td><td class="num">1</td><td class="num">1</td><td>US:1</td><td>02.12 22:57</td><td>02.12 22:57</td><td class="num">0</td></tr>
+</tbody></table></div>
+<h2 id="telemetri-ip">15. 104 Çekirdek Telemetri IP'si</h2>
+<p>Ölçüt: <code>events.data.microsoft.com</code>, <code>vortex</code>, <code>watson</code>, <code>aria</code> veya <code>nelreports</code> adlı sunucuya TLS bağlantısı alan IP'ler. Gönderilen KB'ye göre sıralı (TCP ACK'ler dahil). Ülke dağılımı: US 67, NL 7, AU 6, DE 6, GB 5, FR 5, JP 4, IE 3, SE 1. Toplam gönderilen 4.494 KB, toplam bağlantı 419. Ham veri: <a href="csv/telemetri_ip_104.csv">telemetri_ip_104.csv</a>.</p>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>IP</th>
+<th>Ülke</th>
+<th>Sunucu adları (bağlantı)</th>
+<th class="num">Bağlantı</th>
+<th class="num">Gönderilen KB</th>
+<th class="num">İndirilen KB</th>
+<th>İlk</th>
+<th>Son</th>
+</tr></thead><tbody>
+<tr><td>52.178.17.239</td><td>NL</td><td>v10.events.data.microsoft.com(5)</td><td class="num">5</td><td class="num">482,6</td><td class="num">49,8</td><td>02.12 22:57</td><td>02.12 22:58</td></tr>
+<tr><td>20.42.65.95</td><td>US</td><td>v10.events.data.microsoft.com(7); mobile.events.data.microsoft.com(5); self.events.data.microsoft.com(2); browser.events.data.microsoft.com(1)</td><td class="num">15</td><td class="num">290,5</td><td class="num">136,6</td><td>02.12 22:57</td><td>03.12 17:37</td></tr>
+<tr><td>74.151.238.101</td><td>US</td><td>v10.events.data.microsoft.com(17); mobile.events.data.microsoft.com(2); v20.events.data.microsoft.com(1)</td><td class="num">20</td><td class="num">280,4</td><td class="num">133,0</td><td>03.12 01:07</td><td>03.12 16:37</td></tr>
+<tr><td>20.184.175.5</td><td>US</td><td>self.events.data.microsoft.com(8); mobile.events.data.microsoft.com(2); v20.events.data.microsoft.com(1)</td><td class="num">11</td><td class="num">167,6</td><td class="num">128,9</td><td>02.12 22:59</td><td>03.12 17:28</td></tr>
+<tr><td>74.151.238.98</td><td>US</td><td>self.events.data.microsoft.com(6)</td><td class="num">6</td><td class="num">151,3</td><td class="num">83,6</td><td>02.12 23:00</td><td>02.12 23:14</td></tr>
+<tr><td>4.150.223.114</td><td>US</td><td>v10.events.data.microsoft.com(11)</td><td class="num">11</td><td class="num">137,3</td><td class="num">67,0</td><td>02.12 23:28</td><td>03.12 01:20</td></tr>
+<tr><td>172.178.240.163</td><td>US</td><td>watson.events.data.microsoft.com(5)</td><td class="num">5</td><td class="num">132,7</td><td class="num">35,3</td><td>02.12 23:08</td><td>02.12 23:09</td></tr>
+<tr><td>20.184.175.12</td><td>US</td><td>v10.events.data.microsoft.com(2); mobile.events.data.microsoft.com(1); v20.events.data.microsoft.com(1)</td><td class="num">4</td><td class="num">124,5</td><td class="num">33,2</td><td>03.12 01:00</td><td>03.12 09:09</td></tr>
+<tr><td>74.151.238.129</td><td>US</td><td>v10.events.data.microsoft.com(12); mobile.events.data.microsoft.com(3)</td><td class="num">15</td><td class="num">99,0</td><td class="num">103,0</td><td>02.12 23:13</td><td>03.12 09:17</td></tr>
+<tr><td>51.132.193.110</td><td>GB</td><td>v20.events.data.microsoft.com(1)</td><td class="num">1</td><td class="num">96,6</td><td class="num">9,4</td><td>02.12 22:58</td><td>02.12 22:58</td></tr>
+<tr><td>40.79.163.155</td><td>AU</td><td>self.events.data.microsoft.com(6)</td><td class="num">6</td><td class="num">87,0</td><td class="num">70,6</td><td>03.12 12:25</td><td>03.12 12:27</td></tr>
+<tr><td>74.151.238.137</td><td>US</td><td>v10.events.data.microsoft.com(4); v20.events.data.microsoft.com(2); mobile.events.data.microsoft.com(2)</td><td class="num">8</td><td class="num">82,2</td><td class="num">58,0</td><td>02.12 23:28</td><td>03.12 23:06</td></tr>
+<tr><td>51.11.192.55</td><td>FR</td><td>v10.events.data.microsoft.com(2); v20.events.data.microsoft.com(1)</td><td class="num">3</td><td class="num">79,9</td><td class="num">20,9</td><td>03.12 00:04</td><td>03.12 04:20</td></tr>
+<tr><td>20.184.175.11</td><td>US</td><td>mobile.events.data.microsoft.com(4); browser.pipe.aria.microsoft.com(1); v10.events.data.microsoft.com(1)</td><td class="num">6</td><td class="num">79,6</td><td class="num">62,7</td><td>02.12 22:57</td><td>03.12 21:58</td></tr>
+<tr><td>4.150.223.112</td><td>US</td><td>v20.events.data.microsoft.com(1); v10.events.data.microsoft.com(1)</td><td class="num">2</td><td class="num">78,1</td><td class="num">14,6</td><td>02.12 23:44</td><td>02.12 23:44</td></tr>
+<tr><td>52.182.143.212</td><td>US</td><td>self.events.data.microsoft.com(3); v20.events.data.microsoft.com(1); v10.events.data.microsoft.com(1)</td><td class="num">5</td><td class="num">75,5</td><td class="num">45,4</td><td>03.12 00:08</td><td>03.12 19:19</td></tr>
+<tr><td>13.89.179.12</td><td>US</td><td>v10.events.data.microsoft.com(2); mobile.events.data.microsoft.com(2); self.events.data.microsoft.com(2)</td><td class="num">6</td><td class="num">73,8</td><td class="num">56,9</td><td>03.12 09:10</td><td>03.12 21:27</td></tr>
+<tr><td>51.132.193.107</td><td>GB</td><td>v10.events.data.microsoft.com(2); v20.events.data.microsoft.com(1)</td><td class="num">3</td><td class="num">69,6</td><td class="num">20,0</td><td>03.12 01:53</td><td>03.12 17:50</td></tr>
+<tr><td>20.184.175.15</td><td>US</td><td>v20.events.data.microsoft.com(1); v10.events.data.microsoft.com(1)</td><td class="num">2</td><td class="num">62,8</td><td class="num">13,7</td><td>03.12 09:25</td><td>03.12 21:20</td></tr>
+<tr><td>4.150.223.99</td><td>US</td><td>mobile.events.data.microsoft.com(3); self.events.data.microsoft.com(2); v10.events.data.microsoft.com(1)</td><td class="num">6</td><td class="num">61,0</td><td class="num">62,4</td><td>02.12 22:52</td><td>03.12 18:37</td></tr>
+<tr><td>135.233.45.221</td><td>US</td><td>watson.events.data.microsoft.com(2)</td><td class="num">2</td><td class="num">55,0</td><td class="num">14,2</td><td>02.12 23:22</td><td>02.12 23:52</td></tr>
+<tr><td>4.150.223.97</td><td>US</td><td>mobile.events.data.microsoft.com(3); browser.events.data.microsoft.com(1); v20.events.data.microsoft.com(1); v10.events.data.microsoft.com(1)</td><td class="num">6</td><td class="num">55,0</td><td class="num">55,5</td><td>02.12 22:55</td><td>03.12 14:58</td></tr>
+<tr><td>4.150.223.108</td><td>US</td><td>v10.events.data.microsoft.com(12)</td><td class="num">12</td><td class="num">54,8</td><td class="num">68,5</td><td>03.12 01:06</td><td>03.12 11:56</td></tr>
+<tr><td>20.184.175.18</td><td>US</td><td>v10.events.data.microsoft.com(11)</td><td class="num">11</td><td class="num">53,4</td><td class="num">63,3</td><td>03.12 01:08</td><td>03.12 17:20</td></tr>
+<tr><td>13.69.239.69</td><td>IE</td><td>browser.events.data.microsoft.com(1)</td><td class="num">1</td><td class="num">51,8</td><td class="num">14,2</td><td>02.12 22:53</td><td>02.12 22:55</td></tr>
+<tr><td>20.184.175.16</td><td>US</td><td>mobile.events.data.microsoft.com(3); self.events.data.microsoft.com(2); v10.events.data.microsoft.com(1)</td><td class="num">6</td><td class="num">50,4</td><td class="num">61,4</td><td>02.12 22:59</td><td>03.12 15:58</td></tr>
+<tr><td>20.52.64.205</td><td>DE</td><td>mobile.events.data.microsoft.com(2)</td><td class="num">2</td><td class="num">47,6</td><td class="num">26,4</td><td>03.12 12:25</td><td>03.12 12:33</td></tr>
+<tr><td>20.184.175.21</td><td>US</td><td>mobile.events.data.microsoft.com(4); v10.events.data.microsoft.com(2); v20.events.data.microsoft.com(1)</td><td class="num">7</td><td class="num">46,8</td><td class="num">61,7</td><td>02.12 22:46</td><td>03.12 12:25</td></tr>
+<tr><td>74.151.238.133</td><td>US</td><td>v10.events.data.microsoft.com(3); v20.events.data.microsoft.com(1); self.events.data.microsoft.com(1)</td><td class="num">5</td><td class="num">44,9</td><td class="num">35,4</td><td>03.12 12:32</td><td>03.12 22:57</td></tr>
+<tr><td>4.150.223.113</td><td>US</td><td>mobile.events.data.microsoft.com(5); self.events.data.microsoft.com(3); v10.events.data.microsoft.com(1); v20.events.data.microsoft.com(1)</td><td class="num">10</td><td class="num">43,7</td><td class="num">95,9</td><td>03.12 08:08</td><td>03.12 22:27</td></tr>
+<tr><td>74.144.159.205</td><td>NL</td><td>v10.events.data.microsoft.com(1)</td><td class="num">1</td><td class="num">40,5</td><td class="num">7,4</td><td>03.12 09:25</td><td>03.12 09:25</td></tr>
+<tr><td>172.178.240.162</td><td>US</td><td>watson.events.data.microsoft.com(1)</td><td class="num">1</td><td class="num">40,3</td><td class="num">7,7</td><td>03.12 01:17</td><td>03.12 01:17</td></tr>
+<tr><td>135.234.160.246</td><td>US</td><td>watson.events.data.microsoft.com(1)</td><td class="num">1</td><td class="num">40,1</td><td class="num">7,7</td><td>02.12 23:17</td><td>02.12 23:17</td></tr>
+<tr><td>135.233.45.223</td><td>US</td><td>watson.events.data.microsoft.com(1)</td><td class="num">1</td><td class="num">39,4</td><td class="num">7,8</td><td>02.12 23:14</td><td>02.12 23:14</td></tr>
+<tr><td>74.151.238.132</td><td>US</td><td>v10.events.data.microsoft.com(2); self.events.data.microsoft.com(2); v20.events.data.microsoft.com(1)</td><td class="num">5</td><td class="num">39,0</td><td class="num">40,1</td><td>03.12 00:43</td><td>03.12 19:27</td></tr>
+<tr><td>74.144.159.196</td><td>NL</td><td>self.events.data.microsoft.com(8); v10.events.data.microsoft.com(2)</td><td class="num">10</td><td class="num">37,0</td><td class="num">96,1</td><td>02.12 23:21</td><td>03.12 16:27</td></tr>
+<tr><td>4.150.223.96</td><td>US</td><td>mobile.events.data.microsoft.com(3); v10.events.data.microsoft.com(2); v20.events.data.microsoft.com(1)</td><td class="num">6</td><td class="num">35,0</td><td class="num">49,1</td><td>02.12 22:45</td><td>03.12 15:07</td></tr>
+<tr><td>74.144.159.192</td><td>NL</td><td>v10.events.data.microsoft.com(6); self.events.data.microsoft.com(2)</td><td class="num">8</td><td class="num">34,7</td><td class="num">56,2</td><td>03.12 01:10</td><td>03.12 13:27</td></tr>
+<tr><td>20.184.175.2</td><td>US</td><td>mobile.events.data.microsoft.com(4); v10.events.data.microsoft.com(1); v20.events.data.microsoft.com(1)</td><td class="num">6</td><td class="num">34,7</td><td class="num">54,0</td><td>03.12 03:08</td><td>03.12 23:09</td></tr>
+<tr><td>4.150.223.98</td><td>US</td><td>v10.events.data.microsoft.com(3); self.events.data.microsoft.com(2)</td><td class="num">5</td><td class="num">34,4</td><td class="num">39,0</td><td>03.12 01:00</td><td>03.12 11:13</td></tr>
+<tr><td>74.151.238.130</td><td>US</td><td>mobile.events.data.microsoft.com(3); self.events.data.microsoft.com(2); v10.events.data.microsoft.com(1)</td><td class="num">6</td><td class="num">34,2</td><td class="num">59,8</td><td>03.12 08:50</td><td>03.12 13:58</td></tr>
+<tr><td>51.132.193.108</td><td>GB</td><td>v20.events.data.microsoft.com(3); self.events.data.microsoft.com(2); v10.events.data.microsoft.com(1)</td><td class="num">6</td><td class="num">33,2</td><td class="num">45,3</td><td>02.12 22:56</td><td>03.12 15:27</td></tr>
+<tr><td>74.151.238.131</td><td>US</td><td>mobile.events.data.microsoft.com(3); v10.events.data.microsoft.com(1)</td><td class="num">4</td><td class="num">29,6</td><td class="num">37,7</td><td>03.12 10:37</td><td>03.12 16:43</td></tr>
+<tr><td>172.178.240.161</td><td>US</td><td>watson.events.data.microsoft.com(1)</td><td class="num">1</td><td class="num">29,3</td><td class="num">7,3</td><td>02.12 23:24</td><td>02.12 23:24</td></tr>
+<tr><td>20.184.175.20</td><td>US</td><td>functional.events.data.microsoft.com(4); self.events.data.microsoft.com(3); v20.events.data.microsoft.com(1)</td><td class="num">8</td><td class="num">29,0</td><td class="num">58,9</td><td>02.12 22:58</td><td>03.12 20:27</td></tr>
+<tr><td>4.150.223.109</td><td>US</td><td>v20.events.data.microsoft.com(2); mobile.events.data.microsoft.com(2)</td><td class="num">4</td><td class="num">28,9</td><td class="num">33,1</td><td>03.12 01:37</td><td>03.12 09:59</td></tr>
+<tr><td>20.52.64.204</td><td>DE</td><td>v10.events.data.microsoft.com(2)</td><td class="num">2</td><td class="num">26,8</td><td class="num">12,7</td><td>03.12 16:42</td><td>03.12 22:18</td></tr>
+<tr><td>20.184.175.13</td><td>US</td><td>v10.events.data.microsoft.com(1)</td><td class="num">1</td><td class="num">26,7</td><td class="num">6,7</td><td>03.12 06:45</td><td>03.12 06:46</td></tr>
+<tr><td>74.151.238.135</td><td>US</td><td>v10.events.data.microsoft.com(5); v20.events.data.microsoft.com(1)</td><td class="num">6</td><td class="num">25,7</td><td class="num">34,3</td><td>03.12 11:10</td><td>03.12 21:36</td></tr>
+<tr><td>104.46.162.224</td><td>AU</td><td>v10.events.data.microsoft.com(6)</td><td class="num">6</td><td class="num">24,9</td><td class="num">34,2</td><td>02.12 23:16</td><td>02.12 23:17</td></tr>
+<tr><td>74.144.159.204</td><td>NL</td><td>v10.events.data.microsoft.com(6)</td><td class="num">6</td><td class="num">24,6</td><td class="num">34,1</td><td>03.12 01:09</td><td>03.12 01:10</td></tr>
+<tr><td>20.184.175.23</td><td>US</td><td>v10.events.data.microsoft.com(3)</td><td class="num">3</td><td class="num">22,9</td><td class="num">17,9</td><td>03.12 01:16</td><td>03.12 13:13</td></tr>
+<tr><td>104.208.16.94</td><td>US</td><td>self.events.data.microsoft.com(2); mobile.events.data.microsoft.com(2); v10.events.data.microsoft.com(1)</td><td class="num">5</td><td class="num">22,7</td><td class="num">49,3</td><td>03.12 01:45</td><td>03.12 18:58</td></tr>
+<tr><td>74.151.238.136</td><td>US</td><td>mobile.events.data.microsoft.com(2); v10.events.data.microsoft.com(1)</td><td class="num">3</td><td class="num">21,6</td><td class="num">27,2</td><td>03.12 17:54</td><td>03.12 22:50</td></tr>
+<tr><td>74.151.238.97</td><td>US</td><td>v10.events.data.microsoft.com(3); mobile.events.data.microsoft.com(2)</td><td class="num">5</td><td class="num">21,4</td><td class="num">38,0</td><td>03.12 00:59</td><td>03.12 22:28</td></tr>
+<tr><td>20.42.73.29</td><td>US</td><td>v10.events.data.microsoft.com(2); v20.events.data.microsoft.com(1)</td><td class="num">3</td><td class="num">20,7</td><td class="num">17,6</td><td>03.12 06:06</td><td>03.12 19:19</td></tr>
+<tr><td>74.151.238.96</td><td>US</td><td>mobile.events.data.microsoft.com(3); self.events.data.microsoft.com(1)</td><td class="num">4</td><td class="num">20,4</td><td class="num">42,7</td><td>03.12 01:00</td><td>03.12 20:17</td></tr>
+<tr><td>20.184.175.0</td><td>US</td><td>mobile.events.data.microsoft.com(3); v10.events.data.microsoft.com(2)</td><td class="num">5</td><td class="num">20,4</td><td class="num">42,7</td><td>02.12 23:12</td><td>03.12 20:58</td></tr>
+<tr><td>74.151.238.99</td><td>US</td><td>mobile.events.data.microsoft.com(2); v10.events.data.microsoft.com(1)</td><td class="num">3</td><td class="num">20,4</td><td class="num">27,2</td><td>03.12 12:56</td><td>03.12 16:20</td></tr>
+<tr><td>4.150.223.106</td><td>US</td><td>mobile.events.data.microsoft.com(2); v10.events.data.microsoft.com(1)</td><td class="num">3</td><td class="num">19,9</td><td class="num">27,1</td><td>03.12 12:05</td><td>03.12 18:42</td></tr>
+<tr><td>51.132.193.109</td><td>GB</td><td>mobile.events.data.microsoft.com(3); v10.events.data.microsoft.com(1)</td><td class="num">4</td><td class="num">18,2</td><td class="num">37,2</td><td>03.12 04:42</td><td>03.12 10:45</td></tr>
+<tr><td>20.89.1.12</td><td>JP</td><td>mobile.events.data.microsoft.com(3)</td><td class="num">3</td><td class="num">18,1</td><td class="num">32,2</td><td>03.12 09:40</td><td>03.12 10:15</td></tr>
+<tr><td>2001:2030:0:17::50ef:8a28</td><td>IE</td><td>aefd.nelreports.net(1)</td><td class="num">1</td><td class="num">17,2</td><td class="num">22,1</td><td>02.12 23:10</td><td>03.12 01:30</td></tr>
+<tr><td>4.150.223.110</td><td>US</td><td>v10.events.data.microsoft.com(4)</td><td class="num">4</td><td class="num">16,7</td><td class="num">23,1</td><td>03.12 01:30</td><td>03.12 19:03</td></tr>
+<tr><td>20.52.64.202</td><td>DE</td><td>v10.events.data.microsoft.com(1)</td><td class="num">1</td><td class="num">14,9</td><td class="num">6,7</td><td>03.12 12:40</td><td>03.12 12:40</td></tr>
+<tr><td>4.150.223.102</td><td>US</td><td>v10.events.data.microsoft.com(1)</td><td class="num">1</td><td class="num">13,7</td><td class="num">6,3</td><td>03.12 20:50</td><td>03.12 20:50</td></tr>
+<tr><td>20.89.1.8</td><td>JP</td><td>v10.events.data.microsoft.com(1)</td><td class="num">1</td><td class="num">13,6</td><td class="num">6,4</td><td>03.12 15:50</td><td>03.12 15:50</td></tr>
+<tr><td>4.150.223.100</td><td>US</td><td>self.events.data.microsoft.com(3); mobile.events.data.microsoft.com(2)</td><td class="num">5</td><td class="num">13,4</td><td class="num">51,7</td><td>03.12 00:10</td><td>03.12 20:37</td></tr>
+<tr><td>20.184.175.7</td><td>US</td><td>mobile.events.data.microsoft.com(2); v10.events.data.microsoft.com(2)</td><td class="num">4</td><td class="num">12,6</td><td class="num">32,1</td><td>03.12 00:22</td><td>03.12 01:05</td></tr>
+<tr><td>74.151.238.138</td><td>US</td><td>v10.events.data.microsoft.com(1)</td><td class="num">1</td><td class="num">12,2</td><td class="num">6,3</td><td>03.12 12:20</td><td>03.12 12:20</td></tr>
+<tr><td>4.150.223.101</td><td>US</td><td>v10.events.data.microsoft.com(3)</td><td class="num">3</td><td class="num">12,2</td><td class="num">17,3</td><td>03.12 01:03</td><td>03.12 01:03</td></tr>
+<tr><td>40.79.167.10</td><td>AU</td><td>v10.events.data.microsoft.com(1)</td><td class="num">1</td><td class="num">12,0</td><td class="num">6,2</td><td>03.12 00:23</td><td>03.12 00:23</td></tr>
+<tr><td>51.132.193.111</td><td>GB</td><td>v10.events.data.microsoft.com(2); self.events.data.microsoft.com(1)</td><td class="num">3</td><td class="num">11,8</td><td class="num">22,0</td><td>03.12 01:00</td><td>03.12 09:19</td></tr>
+<tr><td>74.151.238.140</td><td>US</td><td>v10.events.data.microsoft.com(1)</td><td class="num">1</td><td class="num">11,3</td><td class="num">6,4</td><td>03.12 11:40</td><td>03.12 11:40</td></tr>
+<tr><td>20.184.175.22</td><td>US</td><td>mobile.events.data.microsoft.com(2); v10.events.data.microsoft.com(1)</td><td class="num">3</td><td class="num">11,2</td><td class="num">26,2</td><td>02.12 23:54</td><td>03.12 22:37</td></tr>
+<tr><td>4.207.44.66</td><td>IE</td><td>v10.events.data.microsoft.com(1)</td><td class="num">1</td><td class="num">11,1</td><td class="num">6,1</td><td>03.12 20:17</td><td>03.12 20:17</td></tr>
+<tr><td>104.46.162.229</td><td>AU</td><td>v10.events.data.microsoft.com(2)</td><td class="num">2</td><td class="num">10,7</td><td class="num">11,8</td><td>03.12 01:17</td><td>03.12 01:17</td></tr>
+<tr><td>40.79.150.126</td><td>FR</td><td>v10.events.data.microsoft.com(1)</td><td class="num">1</td><td class="num">9,8</td><td class="num">6,0</td><td>03.12 18:20</td><td>03.12 18:20</td></tr>
+<tr><td>74.151.238.102</td><td>US</td><td>v10.events.data.microsoft.com(1)</td><td class="num">1</td><td class="num">9,7</td><td class="num">6,0</td><td>03.12 10:20</td><td>03.12 10:20</td></tr>
+<tr><td>20.89.1.11</td><td>JP</td><td>self.events.data.microsoft.com(4)</td><td class="num">4</td><td class="num">9,3</td><td class="num">41,3</td><td>03.12 16:56</td><td>03.12 17:27</td></tr>
+<tr><td>52.168.117.173</td><td>US</td><td>mobile.events.data.microsoft.com(2); v10.events.data.microsoft.com(1)</td><td class="num">3</td><td class="num">9,2</td><td class="num">26,3</td><td>03.12 06:05</td><td>03.12 07:19</td></tr>
+<tr><td>20.184.175.17</td><td>US</td><td>mobile.events.data.microsoft.com(2); v10.events.data.microsoft.com(1)</td><td class="num">3</td><td class="num">9,1</td><td class="num">26,4</td><td>03.12 05:50</td><td>03.12 07:37</td></tr>
+<tr><td>20.184.175.14</td><td>US</td><td>mobile.events.data.microsoft.com(2); v10.events.data.microsoft.com(1)</td><td class="num">3</td><td class="num">8,6</td><td class="num">26,5</td><td>02.12 22:58</td><td>03.12 11:37</td></tr>
+<tr><td>20.52.64.207</td><td>DE</td><td>mobile.events.data.microsoft.com(2); v10.events.data.microsoft.com(1)</td><td class="num">3</td><td class="num">8,4</td><td class="num">26,4</td><td>02.12 23:30</td><td>03.12 05:37</td></tr>
+<tr><td>20.184.175.1</td><td>US</td><td>v10.events.data.microsoft.com(2)</td><td class="num">2</td><td class="num">7,9</td><td class="num">11,4</td><td>02.12 23:01</td><td>02.12 23:01</td></tr>
+<tr><td>74.151.238.139</td><td>US</td><td>mobile.events.data.microsoft.com(2)</td><td class="num">2</td><td class="num">7,8</td><td class="num">20,9</td><td>03.12 11:46</td><td>03.12 12:12</td></tr>
+<tr><td>74.144.159.195</td><td>NL</td><td>v10.events.data.microsoft.com(2)</td><td class="num">2</td><td class="num">7,5</td><td class="num">11,3</td><td>03.12 19:35</td><td>03.12 19:35</td></tr>
+<tr><td>4.150.223.107</td><td>US</td><td>mobile.events.data.microsoft.com(3)</td><td class="num">3</td><td class="num">7,4</td><td class="num">31,1</td><td>03.12 01:30</td><td>03.12 23:07</td></tr>
+<tr><td>40.79.141.159</td><td>FR</td><td>v10.events.data.microsoft.com(1)</td><td class="num">1</td><td class="num">6,7</td><td class="num">5,9</td><td>03.12 02:50</td><td>03.12 02:50</td></tr>
+<tr><td>40.79.167.9</td><td>AU</td><td>mobile.events.data.microsoft.com(3)</td><td class="num">3</td><td class="num">6,7</td><td class="num">30,8</td><td>03.12 01:33</td><td>03.12 09:37</td></tr>
+<tr><td>40.79.150.125</td><td>FR</td><td>v10.events.data.microsoft.com(1)</td><td class="num">1</td><td class="num">5,8</td><td class="num">5,9</td><td>03.12 03:40</td><td>03.12 03:40</td></tr>
+<tr><td>4.150.223.103</td><td>US</td><td>v10.events.data.microsoft.com(1)</td><td class="num">1</td><td class="num">5,1</td><td class="num">5,8</td><td>03.12 09:59</td><td>03.12 09:59</td></tr>
+<tr><td>20.184.175.6</td><td>US</td><td>mobile.events.data.microsoft.com(2)</td><td class="num">2</td><td class="num">4,7</td><td class="num">20,8</td><td>03.12 03:05</td><td>03.12 03:37</td></tr>
+<tr><td>20.89.1.10</td><td>JP</td><td>mobile.events.data.microsoft.com(2)</td><td class="num">2</td><td class="num">4,6</td><td class="num">20,6</td><td>03.12 21:05</td><td>03.12 21:37</td></tr>
+<tr><td>4.150.223.105</td><td>US</td><td>v10.events.data.microsoft.com(1)</td><td class="num">1</td><td class="num">4,6</td><td class="num">5,9</td><td>03.12 07:50</td><td>03.12 07:50</td></tr>
+<tr><td>40.79.141.158</td><td>FR</td><td>mobile.events.data.microsoft.com(2)</td><td class="num">2</td><td class="num">4,6</td><td class="num">20,6</td><td>03.12 02:05</td><td>03.12 02:37</td></tr>
+<tr><td>4.150.223.104</td><td>US</td><td>mobile.events.data.microsoft.com(2)</td><td class="num">2</td><td class="num">4,5</td><td class="num">20,7</td><td>03.12 19:05</td><td>03.12 19:37</td></tr>
+<tr><td>74.144.159.198</td><td>NL</td><td>mobile.events.data.microsoft.com(2)</td><td class="num">2</td><td class="num">4,5</td><td class="num">20,6</td><td>03.12 15:05</td><td>03.12 15:37</td></tr>
+<tr><td>51.116.253.171</td><td>DE</td><td>v10.events.data.microsoft.com(1)</td><td class="num">1</td><td class="num">4,4</td><td class="num">5,6</td><td>03.12 02:30</td><td>03.12 02:30</td></tr>
+<tr><td>2.19.183.174</td><td>SE</td><td>aefd.nelreports.net(1)</td><td class="num">1</td><td class="num">4,4</td><td class="num">9,9</td><td>02.12 23:10</td><td>02.12 23:10</td></tr>
+<tr><td>51.116.246.107</td><td>DE</td><td>v20.events.data.microsoft.com(1)</td><td class="num">1</td><td class="num">4,3</td><td class="num">5,8</td><td>02.12 23:07</td><td>02.12 23:07</td></tr>
+<tr><td>74.151.238.134</td><td>US</td><td>v10.events.data.microsoft.com(1)</td><td class="num">1</td><td class="num">4,0</td><td class="num">5,8</td><td>03.12 01:04</td><td>03.12 01:04</td></tr>
+<tr><td>20.184.175.4</td><td>US</td><td>v10.events.data.microsoft.com(1)</td><td class="num">1</td><td class="num">4,0</td><td class="num">5,6</td><td>02.12 23:02</td><td>02.12 23:02</td></tr>
+<tr><td>40.79.163.154</td><td>AU</td><td>mobile.events.data.microsoft.com(1)</td><td class="num">1</td><td class="num">2,1</td><td class="num">10,3</td><td>02.12 22:51</td><td>02.12 22:52</td></tr>
+</tbody></table></div>
+
+        <nav class="pager" aria-label="Sayfa gezintisi">
+          <a class="pager-link prev" href="sunucular.html"><span class="pager-label">← Önceki</span><span class="pager-title">12–13. Sunucular ve Ülkeler</span></a>
+          <a class="pager-link next" href="bosta-donem.html"><span class="pager-label">Sonraki →</span><span class="pager-title">16–17. Boşta Dönem ve 14. Saat Uyanışı</span></a>
+        </nav>
+
+        <footer class="site-footer">
+          Son güncelleme: 5 Aralık 2026 · Veri: kayit.pcap (2–3 Aralık 2026)
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/script.js"></script>
+</body>
+</html>

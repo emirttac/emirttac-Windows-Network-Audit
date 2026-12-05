@@ -1,0 +1,23 @@
+﻿servis,4-24.8sa_TLS_baglanti,tum_kayit_TLS_baglanti,medyan_aralik_dk
+settings-win.data.microsoft.com,62,206,8.5
+mobile.events.data.microsoft.com,97,111,9.1
+v10.events.data.microsoft.com,63,193,17.9
+v20.events.data.microsoft.com,13,27,67.7
+self.events.data.microsoft.com,34,67,30.0
+watson/functional/browser events,0,19,
+login.live.com (+acctcdn/logincdn/account.live),12,82,76.4
+OneDrive (api/personalcontent/storage/g.live/skydrive/sharepoint/oneclient),62,105,11.6
+OneDrive log/telemetri blob (onedriveclucprod*),7,10,120.0
+Copilot (ms-sso.copilot*),0,2,
+Bing (www/th.bing.com),29,58,60.0
+MSN (assets/www/api/arc/windows/srtb.msn),3,83,98.1
+edge.microsoft.com,49,74,29.2
+substrate.office.com,62,102,0.5
+activity.windows.com (+assets),15,38,1.0
+ecs.office.com + config.edge.skype.com,74,122,5.0
+"Store/Lisans (licensing.mp, displaycatalog, storeedge)",12,182,5.0
+Windows Update (tas02/fe2cr/sls/cwsapp),7,78,0.3
+Delivery Optimization servisleri (*.do.dsp.mp),79,313,15.8
+WNS push (client.wns/wns2),9,15,119.3
+fd.api.iris (Windows öneri/spotlight),10,35,71.6
+wpad.local (DNS sorgusu),564,751,10.0

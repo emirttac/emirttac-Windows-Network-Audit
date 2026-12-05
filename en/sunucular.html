@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Servers and Country Distribution — Windows Network Audit by emirttac</title>
+  <meta name="description" content="Analysis of 24 hours of network traffic from a Windows 11 virtual machine: what it downloaded, where it connected and what it did while idle.">
+  <link rel="alternate" hreflang="tr" href="https://emirttac.github.io/emirttac-Windows-Network-Audit/sunucular.html">
+  <link rel="alternate" hreflang="en" href="https://emirttac.github.io/emirttac-Windows-Network-Audit/en/sunucular.html">
+  <link rel="icon" type="image/png" href="../logo.png">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Menu">☰</button>
+      <a class="site-title" href="index.html">emirttac</a>
+    </div>
+    <div class="header-right">
+      <a class="language-link" href="../sunucular.html" lang="tr" hreflang="tr">Türkçe</a>
+      <button id="theme-toggle" class="theme-toggle" type="button">Dark theme</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav id="sidebar" class="sidebar" aria-label="Sections">
+      <p class="nav-group-title">Sections</p>
+      <ul class="nav-list">
+        <li><a class="nav-link" href="index.html">1–5. Overview and Method</a></li>
+        <li><a class="nav-link" href="http-indirmeler.html">6. Plaintext HTTP Downloads</a></li>
+        <li><a class="nav-link" href="uygulamalar.html">7–8. Apps and Edge Components</a></li>
+        <li><a class="nav-link" href="cdn-sunuculari.html">9–11. Germany, Kazakhstan and P2P</a></li>
+        <li>
+          <a class="nav-link active" href="sunucular.html">12–13. Servers and Countries</a>
+          <ul class="nav-sub">
+            <li><a href="#kategoriler">12. Categories</a></li>
+            <li><a href="#ulkeler">13. Country Distribution (GeoIP)</a></li>
+          </ul>
+        </li>
+        <li><a class="nav-link" href="listeler.html">14–15. SNI and Telemetry Lists</a></li>
+        <li><a class="nav-link" href="bosta-donem.html">16–17. Idle Period and the Hour-14 Wake-up</a></li>
+        <li><a class="nav-link" href="saatlik-veri.html">18–19. Hourly Data</a></li>
+      </ul>
+    </nav>
+
+    <main class="content">
+      <div class="content-inner">
+        <h1>Server List and Country Distribution</h1>
+
+<p>In total there are <strong>450 unique server IPs, 141 SNI names and 2,202 TLS connections</strong>. I did the classification by looking at domain name patterns, so it's a guess. The full list is in <a href="listeler.html">section 14</a>, the telemetry IPs in <a href="listeler.html#telemetri-ip">section 15</a>.</p>
+<h2 id="kategoriler">12. Categories</h2>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>Category</th>
+<th class="num">Names</th>
+<th class="num">Connections</th>
+<th class="num">Distinct IPs</th>
+</tr></thead><tbody>
+<tr><td>Telemetry/Tracking</td><td class="num">30</td><td class="num">817</td><td class="num">168</td></tr>
+<tr><td>System/Update/Store/Security</td><td class="num">52</td><td class="num">725</td><td class="num">94</td></tr>
+<tr><td>Ads/MSN/Bing</td><td class="num">15</td><td class="num">366</td><td class="num">104</td></tr>
+<tr><td>Bloatware (Teams/Xbox/OneDrive/Rewards/M365)</td><td class="num">32</td><td class="num">190</td><td class="num">65</td></tr>
+<tr><td>Account/Identity</td><td class="num">6</td><td class="num">83</td><td class="num">25</td></tr>
+<tr><td>Third party (Google/Cloudflare)</td><td class="num">4</td><td class="num">19</td><td class="num">5</td></tr>
+<tr><td>AI/Copilot</td><td class="num">2</td><td class="num">2</td><td class="num">2</td></tr>
+<tr><td><strong>Total</strong></td><td class="num"><strong>141</strong></td><td class="num"><strong>2,202</strong></td><td class="num">450</td></tr>
+</tbody></table></div>
+<p>"Telemetry/Tracking" is a broad definition: it includes events.data, watson, settings-win, ecs, activity.windows, OneDrive log blobs, the location service and so on. What I call <strong>core telemetry</strong> is the servers named <code>events.data.microsoft.com</code>, <code>vortex</code>, <code>watson</code>, <code>aria</code> and <code>nelreports</code>, which come to <strong>104 IPs</strong>.</p>
+<h3 id="bolum-12-1">12.1 Short category lists</h3>
+<ul>
+<li><strong>AI/Copilot (2):</strong> <code>ms-sso.copilot.com</code>, <code>ms-sso.copilot.microsoft.com</code>. Only 2 connections in the first hour, none after that.</li>
+<li><strong>Third party (4):</strong> <code>www.googleapis.com</code>, <code>clients2.google.com</code>, <code>clients2.googleusercontent.com</code>, <code>cdnjs.cloudflare.com</code></li>
+<li><strong>Account/Identity (6):</strong> <code>login.live.com</code>, <code>acctcdn.msauth.net</code>, <code>logincdn.msftauth.net</code>, <code>account.live.com</code>, <code>lgincdnmsftuswe2.azureedge.net</code>, <code>mucp.api.account.microsoft.com</code></li>
+</ul>
+<h2 id="ulkeler">13. Country Distribution (GeoIP)</h2>
+<h3 id="bolum-13-1">13.1 Countries of the 104 core telemetry IPs</h3>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>Country</th>
+<th class="num">IPs</th>
+<th class="num">Connections</th>
+<th class="num">Sent</th>
+</tr></thead><tbody>
+<tr><td>USA</td><td class="num">67</td><td class="num">317</td><td class="num">3,147 KB</td></tr>
+<tr><td>Netherlands</td><td class="num">7</td><td class="num">34</td><td class="num">631 KB</td></tr>
+<tr><td>Germany</td><td class="num">6</td><td class="num">10</td><td class="num">106 KB</td></tr>
+<tr><td>Australia</td><td class="num">6</td><td class="num">19</td><td class="num">143 KB</td></tr>
+<tr><td>UK</td><td class="num">5</td><td class="num">17</td><td class="num">229 KB</td></tr>
+<tr><td>France</td><td class="num">5</td><td class="num">8</td><td class="num">107 KB</td></tr>
+<tr><td>Japan</td><td class="num">4</td><td class="num">10</td><td class="num">46 KB</td></tr>
+<tr><td>Ireland</td><td class="num">3</td><td class="num">3</td><td class="num">80 KB</td></tr>
+<tr><td>Sweden</td><td class="num">1</td><td class="num">1</td><td class="num">4 KB</td></tr>
+<tr><td><strong>Total</strong></td><td class="num"><strong>104</strong></td><td class="num"><strong>419</strong></td><td class="num"><strong>4,493 KB</strong></td></tr>
+</tbody></table></div>
+<p>About 70% of the sent bytes went to US IPs.</p>
+<h3 id="bolum-13-2">13.2 The broad "Telemetry/Tracking" category (168 IPs)</h3>
+<p>USA 93, France 13, Brazil 10, Netherlands 10, Germany 9, UK 8, Australia 6, Ireland 4, Japan 4, Sweden 4, Singapore 3, India 2, Malaysia 1, UAE 1.</p>
+<h3 id="bolum-13-3">13.3 Country distribution of all 450 IPs</h3>
+<p>USA 145, Sweden 89 (mostly Akamai), Ireland 55, Germany 37, France 32, Netherlands 27, Brazil 11, UK 10, UAE 10, Australia 7, Finland 6, Japan 4, Singapore 3, South Africa 2, Austria 2.</p>
+<h3 id="bolum-13-4">13.4 Category × country</h3>
+<p>Each IP was categorised by its most frequent SNI.</p>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>Category</th>
+<th>Countries (number of IPs)</th>
+</tr></thead><tbody>
+<tr><td>Telemetry/Tracking</td><td>US 91, FR 13, BR 10, NL 10, DE 9, GB 8</td></tr>
+<tr><td>Ads/MSN/Bing</td><td>SE 45, DE 15, IE 14, US 10, NL 8, FR 5</td></tr>
+<tr><td>Bloatware</td><td>US 14, SE 12, DE 12, BAE 9, FR 6, PL 1</td></tr>
+<tr><td>Account/Identity</td><td>SE 14, FR 7, US 3, BR 1</td></tr>
+<tr><td>System/Update/Store/Security</td><td>IE 37, US 26, SE 14, NL 9, AT 2, GB 2</td></tr>
+<tr><td>Third party</td><td>CA 2, US 1, FI 1, NO 1</td></tr>
+<tr><td>AI/Copilot</td><td>FR 1</td></tr>
+</tbody></table></div>
+<blockquote class="warn"><p><strong>Heads up:</strong> GeoIP (DB-IP Lite) reports Azure and Akamai blocks by their registration or approximate location. The physical data center may be in another country. I think the Ads/Bing IPs that show up as "SE" are most likely Akamai or another CDN. This page shows <em>where</em> data went, not how much. For sizes see <a href="listeler.html#telemetri-ip">section 15</a> and <a href="saatlik-veri.html">section 18</a>.</p></blockquote>
+
+        <nav class="pager" aria-label="Page navigation">
+          <a class="pager-link prev" href="cdn-sunuculari.html"><span class="pager-label">← Previous</span><span class="pager-title">9–11. Germany, Kazakhstan and P2P</span></a>
+          <a class="pager-link next" href="listeler.html"><span class="pager-label">Next →</span><span class="pager-title">14–15. SNI and Telemetry Lists</span></a>
+        </nav>
+
+        <footer class="site-footer">
+          Last updated: 5 December 2026 · Data: kayit.pcap (2–3 December 2026)
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/script.js"></script>
+</body>
+</html>

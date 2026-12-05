@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Windows Network Audit by emirttac</title>
+  <meta name="description" content="Windows 11 sanal makinesinin 24 saatlik ağ trafiği analizi: ne indirdi, nereye bağlandı, boştayken ne yaptı.">
+  <link rel="alternate" hreflang="tr" href="https://emirttac.github.io/emirttac-Windows-Network-Audit/index.html">
+  <link rel="alternate" hreflang="en" href="https://emirttac.github.io/emirttac-Windows-Network-Audit/en/index.html">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Menü">☰</button>
+      <a class="site-title" href="index.html">emirttac</a>
+    </div>
+    <div class="header-right">
+      <a class="language-link" href="en/index.html" lang="en" hreflang="en">English</a>
+      <button id="theme-toggle" class="theme-toggle" type="button">Koyu Tema</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav id="sidebar" class="sidebar" aria-label="Bölümler">
+      <p class="nav-group-title">Bölümler</p>
+      <ul class="nav-list">
+        <li>
+          <a class="nav-link active" href="index.html">1–5. Genel Bakış ve Yöntem</a>
+          <ul class="nav-sub">
+            <li><a href="#deney">1. Deney ve Yakalama Özeti</a></li>
+            <li><a href="#saat-capasi">2. Saat Çapası</a></li>
+            <li><a href="#sonuclar">3. Kısaca Sonuçlar</a></li>
+            <li><a href="#yontem">4. Yöntem ve Sınırlar</a></li>
+            <li><a href="#veri-dosyalari">5. Veri Dosyaları</a></li>
+          </ul>
+        </li>
+        <li><a class="nav-link" href="http-indirmeler.html">6. Şifresiz HTTP İndirmeleri</a></li>
+        <li><a class="nav-link" href="uygulamalar.html">7–8. Uygulamalar ve Edge Bileşenleri</a></li>
+        <li><a class="nav-link" href="cdn-sunuculari.html">9–11. Almanya, Kazakistan ve P2P</a></li>
+        <li><a class="nav-link" href="sunucular.html">12–13. Sunucular ve Ülkeler</a></li>
+        <li><a class="nav-link" href="listeler.html">14–15. SNI ve Telemetri Listeleri</a></li>
+        <li><a class="nav-link" href="bosta-donem.html">16–17. Boşta Dönem ve 14. Saat Uyanışı</a></li>
+        <li><a class="nav-link" href="saatlik-veri.html">18–19. Saatlik Veri</a></li>
+      </ul>
+    </nav>
+
+    <main class="content">
+      <div class="hero">
+        <p class="hero-title">Windows Network Audit <span>by emirttac</span></p>
+      </div>
+      <div class="content-inner">
+        <h1>Windows 11 Ağ Denetimi: 24 Saatlik Dinleme Sonuçları</h1>
+
+<blockquote><p><strong>Ne yaptım:</strong> VirtualBox'ta bir Windows 11 sanal makinesi kurdum ve kurulumun (OOBE) başından itibaren 24 saat boyunca ağ trafiğini kaydettim. Kayıt sırasında makineye dokunmadım. Amaç basitti: Windows tek başına bırakılınca nereye bağlanıyor, ne indiriyor, ne kadar veri gönderiyor?</p><p><strong>Kayıt:</strong> <code>kayit.pcap</code>, 2 Aralık 2026 22:20 ile 3 Aralık 2026 23:10 arası (UTC+3). Kaydı 22:20'de başlattım ama sanal makine o sırada henüz uyanmamıştı. <strong>Asıl kurulum 22:40'ta başladı.</strong><br><strong>Son güncelleme:</strong> 5 Aralık 2026</p><p>Bu çalışma tek bir makinede, tek bir 24 saatlik kayıtla yapıldı. Başka bir bilgisayarda, başka bir ağda veya başka bir yapıda sayılar farklı çıkabilir. Microsoft ile bir bağlantım yok; Windows, Microsoft Corporation'ın ticari markasıdır.</p></blockquote>
+<h2 id="deney">1. Deney ve Yakalama Özeti</h2>
+<p>Kayıt, VirtualBox'ın NAT ağının arkasındaki sanal makinenin (10.0.2.15) bütün trafiğini içeriyor. DNS sunucusu olarak yerel yönlendiricim görünüyor. Dosya klasik pcap biçiminde ve Ethernet çerçeveli.</p>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>Alan</th>
+<th>Değer</th>
+</tr></thead><tbody>
+<tr><td>Dosya</td><td><code>kayit.pcap</code> (6,04 GB, klasik pcap, Ethernet)</td></tr>
+<tr><td>SHA-256</td><td>211ad832089a992c343d985ebfd03ced273997f54b2f0a366d514e00eda134db</td></tr>
+<tr><td>Paket sayısı</td><td>7.279.497</td></tr>
+<tr><td>Toplam veri</td><td>5,92 GB (<strong>5,82 GB indirme, 110 MB gönderme</strong>)</td></tr>
+<tr><td>Süre</td><td>89.396 sn = 24 sa 49 dk</td></tr>
+<tr><td>Kurulumun gerçek başlangıcı</td><td>2 Aralık 22:40 (kaydın 20. dakikası)</td></tr>
+<tr><td>Ağ</td><td>VirtualBox NAT arkasında sanal makine (10.0.2.15)</td></tr>
+<tr><td>DNS sunucusu</td><td>Yerel yönlendirici</td></tr>
+</tbody></table></div>
+<p>Rakamlara kısaca bakınca: 5,92 GB'ın 5,82 GB'ı inmiş, gönderilen sadece 110 MB. Üstelik o 110 MB'ın büyük kısmı indirilen dosyaların TCP onay (ACK) paketleri, yani gerçekten "veri yollama" sayılmaz. Gerçek yükleme çok daha küçük (ayrıntı için <a href="bosta-donem.html">16–17. bölümlere</a> bak).</p>
+<h2 id="saat-capasi">2. Saat Çapası</h2>
+<p>Pcap'teki zaman damgaları göreli (kayıt başladığı an t=0). Gerçek saati bulmak için HTTP yanıtlarındaki <code>Date:</code> başlıklarını kullandım. 6.975 örnek var ve sapma ±1 saniye civarında.</p>
+<blockquote><p><strong>t = 0 → 2 Aralık 2026, 22:20:00 (UTC+3)</strong></p></blockquote>
+<ul>
+<li><strong>22:20–22:40:</strong> kayıt çalışıyor ama sanal makine henüz uyanmamış. Asıl kurulum <strong>22:40'ta</strong> başlıyor.</li>
+<li>İlk internet teması t+25:48, yani <strong>22:45:48</strong>. Kurulumun başlamasından yaklaşık 6 dakika sonra.</li>
+<li>Giriş ekranındaki CDN'ler (<code>acctcdn.msauth.net</code>) <strong>22:53</strong>'te görünüyor.</li>
+<li>Kayıt sonu t+24:49:56, yani <strong>3 Aralık 23:09:57</strong>.</li>
+<li>Dosyalardaki "saat" sütunu pcap saat indeksi: 0 = 22:20–23:20, 1 = 23:20–00:20 diye gidiyor. Yani 0. saatin ilk 20 dakikası boş. "Başlangıç" veya "ilk/son" sütunları ise gerçek saat.</li>
+</ul>
+<blockquote class="warn"><p>İlk başta t=0'ı 22:28 sanmıştım. <code>Date:</code> başlıklarıyla düzeltince 22:20 çıktı. Bu yüzden büyük uyanış 12:35 değil <strong>12:25–12:33</strong> arasında. Sitedeki bütün saatler düzeltilmiş değerlerle yazıldı.</p></blockquote>
+<h2 id="sonuclar">3. Kısaca Sonuçlar</h2>
+<ul>
+<li><strong>İndirmenin %92'si ilk 4 saatte</strong> oldu (5,3 GB). 4. ile 14. saat arası neredeyse hiçbir şey olmadı.</li>
+<li><strong>14. saatte (12:25)</strong> kendiliğinden 471 MB'lık bir indirme başladı: OneDrive güncellemesi ve Microsoft Photos paketinin ikinci yarısı. Kalan ~20 saatte toplam indirme sadece ~10 MB.</li>
+<li>İndirmenin yaklaşık <strong>%82'si şifresiz HTTP</strong> (port 80) ile geldi. İçerik imzalı olduğu için bozulamaz ama hangi uygulamayı indirdiğin ağdan okunabilir. Ayrıntı: <a href="http-indirmeler.html">6. bölüm</a>.</li>
+<li>HTTP üzerinden <strong>hiç POST isteği yok</strong>. Microsoft'a giden her şey TLS içinde gitti.</li>
+<li>2.202 TLS bağlantısı, 141 farklı sunucu adı (SNI) ve 450 benzersiz sunucu IP'si var. Ayrıntı: <a href="sunucular.html">12–13. bölümler</a>.</li>
+<li>İndirmelerin çoğu Microsoft'un kendi ağından değil, <strong>Almanya'daki (194.36.32.x) ve Kazakistan'daki (84.38.4.62) üçüncü taraf önbellek sunucularından</strong> geldi. Bunlar Delivery Optimization'a ham IP olarak verilmişti. Ayrıntı: <a href="cdn-sunuculari.html">9–11. bölümler</a>.</li>
+<li><strong>P2P yok.</strong> Delivery Optimization'ın yükleme portlarına (7680, 3544 ve torrent aralığı) sıfır bayt gitti. Makineye gelen bağlantı denemesi de sıfır.</li>
+<li>Çekirdek telemetri sunucularına (events.data, watson, aria, nelreports) <strong>419 TLS bağlantısı</strong> var, 104 farklı IP, toplam ~4,5 MB gönderim. Gönderilen baytın yaklaşık %70'i ABD IP'lerine gitti.</li>
+<li>Boşta kalan 20,8 saatte bile Windows durmuyor: <strong>723 TLS bağlantısı</strong> ve <code>wpad.local</code> için 564 DNS sorgusu. Ayrıntı: <a href="bosta-donem.html">16. bölüm</a>.</li>
+</ul>
+<h2 id="yontem">4. Yöntem ve Sınırlar</h2>
+<ul>
+<li>Araçlar: Wireshark/tshark 4.6.10 ve Python. Ülke bilgisi için yerel DB-IP Lite veritabanını kullandım.</li>
+<li>Dosyaların adlarını ve sürümlerini HTTP gövdelerinden (CAB, ZIP, MSIX, CRX) çıkardım.</li>
+<li><strong>TLS içeriğini okuyamıyorum.</strong> Telemetri için elimde sadece hedef sunucu, bağlantı sayısı, zamanlama ve bayt hacmi var. "Ne gönderildi" sorusunun cevabı bu kayıtta yok.</li>
+<li>"Bağlantı sayısı" yeni bir TLS/QUIC el sıkışması (ClientHello) demek. Açık kalan uzun bağlantılar ayrıca sayılmadı.</li>
+<li>Kategorileri (telemetri, reklam, bloatware vb.) alan adı desenlerine bakarak ben ayırdım, yani <strong>tahmindir</strong>.</li>
+<li>GeoIP yaklaşık sonuç veriyor. Azure ve Akamai blokları kayıt konumlarıyla görünüyor; mesela Akamai IP'leri "SE" (İsveç) çıkıyor. Fiziksel konum farklı olabilir.</li>
+<li>Bayt tablolarındaki "gönderme" sütunlarında indirmelerin TCP ACK paketleri de var. Gerçek veri gönderimi bundan çok daha az.</li>
+<li>Bu bağımsız, kişisel bir araştırma. Bir sunucuya bağlantı olması tek başına veri toplandığını ya da kötü niyet olduğunu göstermez; sadece gözlemlediğimi yazıyorum. Üçüncü taraf IP bloklarının sahip bilgileri herkese açık RIPE kayıtlarından alındı.</li>
+</ul>
+<h2 id="veri-dosyalari">5. Veri Dosyaları</h2>
+<p>Analizde kullandığım tabloların hepsi CSV olarak duruyor, Excel'de direkt açılır. Sütun adları Türkçe.</p>
+<div class="table-wrap"><table><thead><tr><th>Dosya</th><th>İçerik</th></tr></thead><tbody><tr><td><a href="csv/http_requests_all.csv">http_requests_all.csv</a></td><td>Bütün HTTP istekleri (6.975 satır): zaman, sunucu IP'si, host, tam URL, User-Agent, Range, yanıt kodu ve boyutu</td></tr><tr><td><a href="csv/indirilen_uygulamalar.csv">indirilen_uygulamalar.csv</a></td><td>Adı çözülen uygulama, paket ve CAB indirmeleri</td></tr><tr><td><a href="csv/guid_dosya_tanimlari.csv">guid_dosya_tanimlari.csv</a></td><td>Delivery Optimization dosya kimlikleri (GUID) ve çözülen içerikleri</td></tr><tr><td><a href="csv/edge_components.csv">edge_components.csv</a></td><td>Edge bileşen güncelleyicisinin indirdiği 28 dosya</td></tr><tr><td><a href="csv/sni_list_141.csv">sni_list_141.csv</a></td><td>141 sunucu adının listesi (kategori, bağlantı, ülke)</td></tr><tr><td><a href="csv/telemetri_ip_104.csv">telemetri_ip_104.csv</a></td><td>104 çekirdek telemetri IP'si</td></tr><tr><td><a href="csv/bosta_donem_baglanti_sayilari.csv">bosta_donem_baglanti_sayilari.csv</a></td><td>Boşta dönem servis bazlı bağlantı sayıları</td></tr><tr><td><a href="csv/saatlik_telemetri_baglanti.csv">saatlik_telemetri_baglanti.csv</a></td><td>Saat başı bağlantı ve bayt tablosu</td></tr></tbody></table></div>
+<p><code>http_requests_all.csv</code> içindeki URL'lerde Delivery Optimization'ın imza parametresini (<code>P4</code>) ve Chrome güncelleme protokolünün anahtarını (<code>cup2key</code>) kaldırdım, yerine <code>REDACTED</code> yazdım. Diğer parametreler (<code>P1</code>–<code>P3</code>, <code>cacheHostOrigin</code>) olduğu gibi duruyor.</p>
+
+        <nav class="pager" aria-label="Sayfa gezintisi">
+          <a class="pager-link next" href="http-indirmeler.html"><span class="pager-label">Sonraki →</span><span class="pager-title">6. Şifresiz HTTP İndirmeleri</span></a>
+        </nav>
+
+        <footer class="site-footer">
+          Son güncelleme: 5 Aralık 2026 · Veri: kayit.pcap (2–3 Aralık 2026)
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/script.js"></script>
+</body>
+</html>

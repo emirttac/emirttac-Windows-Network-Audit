@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Idle Period and the Hour-14 Wake-up — Windows Network Audit by emirttac</title>
+  <meta name="description" content="Analysis of 24 hours of network traffic from a Windows 11 virtual machine: what it downloaded, where it connected and what it did while idle.">
+  <link rel="alternate" hreflang="tr" href="https://emirttac.github.io/emirttac-Windows-Network-Audit/bosta-donem.html">
+  <link rel="alternate" hreflang="en" href="https://emirttac.github.io/emirttac-Windows-Network-Audit/en/bosta-donem.html">
+  <link rel="icon" type="image/png" href="../logo.png">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Menu">☰</button>
+      <a class="site-title" href="index.html">emirttac</a>
+    </div>
+    <div class="header-right">
+      <a class="language-link" href="../bosta-donem.html" lang="tr" hreflang="tr">Türkçe</a>
+      <button id="theme-toggle" class="theme-toggle" type="button">Dark theme</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav id="sidebar" class="sidebar" aria-label="Sections">
+      <p class="nav-group-title">Sections</p>
+      <ul class="nav-list">
+        <li><a class="nav-link" href="index.html">1–5. Overview and Method</a></li>
+        <li><a class="nav-link" href="http-indirmeler.html">6. Plaintext HTTP Downloads</a></li>
+        <li><a class="nav-link" href="uygulamalar.html">7–8. Apps and Edge Components</a></li>
+        <li><a class="nav-link" href="cdn-sunuculari.html">9–11. Germany, Kazakhstan and P2P</a></li>
+        <li><a class="nav-link" href="sunucular.html">12–13. Servers and Countries</a></li>
+        <li><a class="nav-link" href="listeler.html">14–15. SNI and Telemetry Lists</a></li>
+        <li>
+          <a class="nav-link active" href="bosta-donem.html">16–17. Idle Period and the Hour-14 Wake-up</a>
+          <ul class="nav-sub">
+            <li><a href="#bosta">16. The Idle Period After Initial Setup</a></li>
+            <li><a href="#uyanis">17. The Hour-14 Wake-up: 3 December 12:25–12:33 (471 MB)</a></li>
+          </ul>
+        </li>
+        <li><a class="nav-link" href="saatlik-veri.html">18–19. Hourly Data</a></li>
+      </ul>
+    </nav>
+
+    <main class="content">
+      <div class="content-inner">
+        <h1>Idle Period and the Hour-14 Wake-up</h1>
+
+<h2 id="bosta">16. The Idle Period After Initial Setup</h2>
+<p>Window: from hour 4 of the pcap to the end of the capture, i.e. <strong>3 December 02:20 – 23:10 (20.8 hours)</strong>. I didn't touch the machine during this time and the initial setup and updates were finished. The question: how much does a Windows that does nothing talk?</p>
+<h3 id="bolum-16-1">16.1 Totals</h3>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>Metric</th>
+<th class="num">Value</th>
+</tr></thead><tbody>
+<tr><td>TLS connections</td><td class="num">723 (2,202 in the whole capture)</td></tr>
+<tr><td>DNS queries</td><td class="num">1,684 (3,723 in the whole capture)</td></tr>
+<tr><td>Download (excluding the hour-14 wake-up)</td><td class="num">10.4 MB</td></tr>
+<tr><td>Upload (excluding the hour-14 wake-up)</td><td class="num">4.66 MB</td></tr>
+<tr><td>Core telemetry connections (events.data/watson/aria)</td><td class="num">207</td></tr>
+<tr><td>Broad "Telemetry/Tracking" connections</td><td class="num">365</td></tr>
+</tbody></table></div>
+<h3 id="bolum-16-2">16.2 Connections per service (hours 4–24.8)</h3>
+<p>"Median interval" is the median time between two consecutive connections (gaps shorter than 1 second weren't counted). The same data as CSV: <a href="../csv/bosta_donem_baglanti_sayilari.csv">bosta_donem_baglanti_sayilari.csv</a>.</p>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>Service</th>
+<th class="num">Connections</th>
+<th class="num">Whole capture</th>
+<th class="num">Median interval</th>
+</tr></thead><tbody>
+<tr><td>mobile.events.data.microsoft.com</td><td class="num"><strong>97</strong></td><td class="num">111</td><td class="num">9.1 min</td></tr>
+<tr><td>settings-win.data.microsoft.com</td><td class="num"><strong>62</strong></td><td class="num">206</td><td class="num">8.5 min</td></tr>
+<tr><td>v10.events.data.microsoft.com</td><td class="num"><strong>63</strong></td><td class="num">193</td><td class="num">17.9 min</td></tr>
+<tr><td>self.events.data.microsoft.com</td><td class="num"><strong>34</strong></td><td class="num">67</td><td class="num">30 min</td></tr>
+<tr><td>v20.events.data.microsoft.com</td><td class="num"><strong>13</strong></td><td class="num">27</td><td class="num">68 min</td></tr>
+<tr><td>watson/functional/browser events</td><td class="num">0</td><td class="num">19</td><td class="num">–</td></tr>
+<tr><td>login.live.com (+ acctcdn/logincdn/account.live)</td><td class="num"><strong>12</strong></td><td class="num">82</td><td class="num">76 min</td></tr>
+<tr><td>OneDrive (api, personalcontent, storage, g.live, skydrive, sharepoint, oneclient)</td><td class="num"><strong>62</strong></td><td class="num">105</td><td class="num">11.6 min</td></tr>
+<tr><td>OneDrive log/telemetry blob (onedriveclucprod*)</td><td class="num"><strong>7</strong></td><td class="num">10</td><td class="num">~2 hours</td></tr>
+<tr><td>Copilot (ms-sso.copilot*)</td><td class="num"><strong>0</strong></td><td class="num">2</td><td class="num">–</td></tr>
+<tr><td>Bing (www/th.bing.com)</td><td class="num"><strong>29</strong></td><td class="num">58</td><td class="num">60 min</td></tr>
+<tr><td>MSN (assets/www/api/arc/windows/srtb.msn.com)</td><td class="num"><strong>3</strong></td><td class="num">83</td><td class="num">98 min</td></tr>
+<tr><td>edge.microsoft.com</td><td class="num">49</td><td class="num">74</td><td class="num">29 min</td></tr>
+<tr><td>substrate.office.com</td><td class="num">62</td><td class="num">102</td><td class="num">frequent (in bursts)</td></tr>
+<tr><td>activity.windows.com (+assets)</td><td class="num">15</td><td class="num">38</td><td class="num">~1 min (bursts)</td></tr>
+<tr><td>ecs.office.com + config.edge.skype.com</td><td class="num">74</td><td class="num">122</td><td class="num">5 min</td></tr>
+<tr><td>Store/Licensing (licensing.mp, displaycatalog, storeedge)</td><td class="num">12</td><td class="num">182</td><td class="num">5 min</td></tr>
+<tr><td>Windows Update (tas02/fe2cr/sls/cwsapp)</td><td class="num">7</td><td class="num">78</td><td class="num">–</td></tr>
+<tr><td>Delivery Optimization services (*.do.dsp.mp)</td><td class="num">79</td><td class="num">313</td><td class="num">15.8 min</td></tr>
+<tr><td>WNS push (client.wns / wns2)</td><td class="num">9</td><td class="num">15</td><td class="num">119 min</td></tr>
+<tr><td>fd.api.iris (Windows suggestions/spotlight)</td><td class="num">10</td><td class="num">35</td><td class="num">72 min</td></tr>
+<tr><td><strong>wpad.local (DNS query)</strong></td><td class="num"><strong>564</strong></td><td class="num">751</td><td class="num">~24 queries/hour; a burst of ~4 about every 10 min</td></tr>
+</tbody></table></div>
+<p>A few things caught my eye:</p>
+<ul>
+<li><code>mobile.events.data.microsoft.com</code> made 97 of its 111 connections in the idle period, roughly one every 9 minutes.</li>
+<li><code>wpad.local</code> is a DNS query, not TLS. About 24 per hour, arriving in bursts of ~4 roughly every 10 minutes. 564 queries in total, all of them in the idle period.</li>
+<li><code>watson/functional/browser events</code> and Copilot made no connections in this period at all, so they look like first-setup stuff.</li>
+</ul>
+<h3 id="bolum-16-3">16.3 Services that sent the most (excluding hour 14)</h3>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>Service</th>
+<th class="num">Sent</th>
+<th class="num">Received</th>
+</tr></thead><tbody>
+<tr><td>v10.events.data</td><td class="num">640 KB</td><td class="num">524 KB</td></tr>
+<tr><td>mobile.events.data</td><td class="num">451 KB</td><td class="num">878 KB</td></tr>
+<tr><td>onedriveclucprodbn20045.blob</td><td class="num">342 KB</td><td class="num">25 KB</td></tr>
+<tr><td>edge.microsoft.com</td><td class="num">305 KB</td><td class="num">505 KB</td></tr>
+<tr><td>substrate.office.com</td><td class="num">280 KB</td><td class="num">444 KB</td></tr>
+<tr><td>settings-win.data</td><td class="num">278 KB</td><td class="num">1,000 KB</td></tr>
+<tr><td>onedriveclucprodbn20038.blob</td><td class="num">277 KB</td><td class="num">45 KB</td></tr>
+<tr><td>www.bing.com</td><td class="num">263 KB</td><td class="num">1,047 KB</td></tr>
+<tr><td>login.live.com</td><td class="num">183 KB</td><td class="num">488 KB</td></tr>
+<tr><td>activity.windows.com</td><td class="num">139 KB</td><td class="num">149 KB</td></tr>
+<tr><td>self.events.data</td><td class="num">109 KB</td><td class="num">162 KB</td></tr>
+</tbody></table></div>
+<h3 id="bolum-16-4">16.4 Hour by hour</h3>
+<ul>
+<li><strong>Hours 4–9 (02:20–08:20):</strong> only 7–15 TLS connections per hour, ~50 KB sent. The system is really quiet.</li>
+<li><strong>Hour 10 (08:20):</strong> 98 connections, ~1 MB sent. A small wake-up on the Store, OneDrive, Edge and Bing side.</li>
+<li><strong>Hour 14 (12:20):</strong> the big wake-up, described below.</li>
+<li><strong>Hours 15–24:</strong> 20–57 connections per hour, 100–400 KB sent.</li>
+</ul>
+<h2 id="uyanis">17. The Hour-14 Wake-up: 3 December 12:25–12:33 (471 MB)</h2>
+<p>In the 12-minute window there are <strong>53 TLS connections</strong>, <strong>471.3 MB of download</strong> and <strong>9.15 MB of upload</strong>. Nobody started anything.</p>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>Time</th>
+<th>What happened</th>
+</tr></thead><tbody>
+<tr><td>12:25:05</td><td><strong>OneDrive</strong> connected to <code>oneclient.sfx.ms</code> (Akamai 213.155.157.90) and <strong>downloaded 164.1 MB</strong> (12:25–12:29), 2.36 MB sent (ACKs). The content is inside TLS; I guess it's a OneDrive update package.</td></tr>
+<tr><td>12:25:22–12:26:11</td><td>OneDrive/M365 sync connections: g.live.com, api.onedrive.com, my.microsoftpersonalcontent.com (×3), storage.live.com, skyapi.live.net, skydrive.wns.windows.com, sharepoint (aa-rt ×2), roaming.officeapps.live.com, substrate.office.com (×2)</td></tr>
+<tr><td>12:26:11</td><td><strong>457 KB sent</strong> to <code>onedriveclucproddm20039.blob.core.windows.net</code> (0.03 MB received). Looks like a OneDrive log/telemetry upload.</td></tr>
+<tr><td>12:25:55–12:25:58</td><td>Store/DO service connections: storeedgefd.dsx.mp (×2), geo/cp601/kv601/disc601/array609 <code>.prod.do.dsp.mp.microsoft.com</code>, tas02.cwsapp.update (×2, Windows Update/Store check)</td></tr>
+<tr><td>12:26:02–12:32:56</td><td>From 194.36.32.206 in Germany, the second half of the <strong>Microsoft Photos 2608.1401.21.0</strong> package: <strong>289.1 MB</strong> (bytes 476,053,504–914,022,228, file total 914 MB), 1,026 <code>Range</code> requests + 1 <code>pieceshash</code> request. UA: Microsoft-Delivery-Optimization/10.1</td></tr>
+<tr><td>12:25–12:33</td><td>Telemetry: self.events ×6, mobile.events ×3, v10.events ×3 (12:25:54, 12:32:59, 12:33:01), activity.windows ×5 + assets.activity ×1, ecs.office ×3, login.live.com (12:25:58), arc.msn.com (12:26:02), aps.prod.windows.com, mucp.api.account</td></tr>
+</tbody></table></div>
+<h3 id="bolum-17-1">17.1 Where did the 9.15 MB of upload go?</h3>
+<ul>
+<li>5.90 MB to the German server (ACKs)</li>
+<li>2.36 MB to Akamai (ACKs)</li>
+<li>The remaining <strong>~0.9 MB</strong> is real upload: OneDrive log upload 457 KB, activity ~100 KB, events ~140 KB, the rest is small stuff</li>
+</ul>
+<p>The IPs that received the most bytes in the window: 194.36.32.206 (306 MB) and 213.155.157.90 (164 MB). Every other IP is under 0.2 MB.</p>
+<p>That the OneDrive package is an update is my guess, because the content is inside TLS and I can't read it. The Photos package I know by name and version (2608.1401.21.0) because I saw it over HTTP.</p>
+
+        <nav class="pager" aria-label="Page navigation">
+          <a class="pager-link prev" href="listeler.html"><span class="pager-label">← Previous</span><span class="pager-title">14–15. SNI and Telemetry Lists</span></a>
+          <a class="pager-link next" href="saatlik-veri.html"><span class="pager-label">Next →</span><span class="pager-title">18–19. Hourly Data</span></a>
+        </nav>
+
+        <footer class="site-footer">
+          Last updated: 5 December 2026 · Data: kayit.pcap (2–3 December 2026)
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/script.js"></script>
+</body>
+</html>

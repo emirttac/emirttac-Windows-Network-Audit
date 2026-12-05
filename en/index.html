@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Windows Network Audit by emirttac</title>
+  <meta name="description" content="Analysis of 24 hours of network traffic from a Windows 11 virtual machine: what it downloaded, where it connected and what it did while idle.">
+  <link rel="alternate" hreflang="tr" href="https://emirttac.github.io/emirttac-Windows-Network-Audit/index.html">
+  <link rel="alternate" hreflang="en" href="https://emirttac.github.io/emirttac-Windows-Network-Audit/en/index.html">
+  <link rel="icon" type="image/png" href="../logo.png">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Menu">☰</button>
+      <a class="site-title" href="index.html">emirttac</a>
+    </div>
+    <div class="header-right">
+      <a class="language-link" href="../index.html" lang="tr" hreflang="tr">Türkçe</a>
+      <button id="theme-toggle" class="theme-toggle" type="button">Dark theme</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav id="sidebar" class="sidebar" aria-label="Sections">
+      <p class="nav-group-title">Sections</p>
+      <ul class="nav-list">
+        <li>
+          <a class="nav-link active" href="index.html">1–5. Overview and Method</a>
+          <ul class="nav-sub">
+            <li><a href="#deney">1. The Experiment and Capture Summary</a></li>
+            <li><a href="#saat-capasi">2. Clock Anchor</a></li>
+            <li><a href="#sonuclar">3. Short Summary of Results</a></li>
+            <li><a href="#yontem">4. Method and Limits</a></li>
+            <li><a href="#veri-dosyalari">5. Data Files</a></li>
+          </ul>
+        </li>
+        <li><a class="nav-link" href="http-indirmeler.html">6. Plaintext HTTP Downloads</a></li>
+        <li><a class="nav-link" href="uygulamalar.html">7–8. Apps and Edge Components</a></li>
+        <li><a class="nav-link" href="cdn-sunuculari.html">9–11. Germany, Kazakhstan and P2P</a></li>
+        <li><a class="nav-link" href="sunucular.html">12–13. Servers and Countries</a></li>
+        <li><a class="nav-link" href="listeler.html">14–15. SNI and Telemetry Lists</a></li>
+        <li><a class="nav-link" href="bosta-donem.html">16–17. Idle Period and the Hour-14 Wake-up</a></li>
+        <li><a class="nav-link" href="saatlik-veri.html">18–19. Hourly Data</a></li>
+      </ul>
+    </nav>
+
+    <main class="content">
+      <div class="hero">
+        <p class="hero-title">Windows Network Audit <span>by emirttac</span></p>
+      </div>
+      <div class="content-inner">
+        <h1>Windows 11 Network Audit: Results of a 24-Hour Capture</h1>
+
+<blockquote><p><strong>What I did:</strong> I set up a Windows 11 virtual machine in VirtualBox and recorded its network traffic for 24 hours, starting from the very beginning of setup (OOBE). I didn't touch the machine during the capture. The question was simple: when you leave Windows alone, where does it connect, what does it download, and how much does it send?</p><p><strong>Capture:</strong> <code>kayit.pcap</code>, from 2 December 2026 22:20 to 3 December 2026 23:10 (UTC+3). I started the capture at 22:20, but the VM hadn't woken up yet. <strong>The actual setup began at 22:40.</strong><br><strong>Last updated:</strong> 5 December 2026</p><p>This is one machine and one 24-hour capture. Numbers may differ on another computer, another network or another build. I'm not affiliated with Microsoft; Windows is a trademark of Microsoft Corporation.</p></blockquote>
+<h2 id="deney">1. The Experiment and Capture Summary</h2>
+<p>The capture holds all traffic of the VM (10.0.2.15) sitting behind VirtualBox's NAT. DNS goes to my local router. The file is a classic pcap with Ethernet framing.</p>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>Field</th>
+<th>Value</th>
+</tr></thead><tbody>
+<tr><td>File</td><td><code>kayit.pcap</code> (6.04 GB, classic pcap, Ethernet)</td></tr>
+<tr><td>SHA-256</td><td>211ad832089a992c343d985ebfd03ced273997f54b2f0a366d514e00eda134db</td></tr>
+<tr><td>Packets</td><td>7,279,497</td></tr>
+<tr><td>Total data</td><td>5.92 GB (<strong>5.82 GB downloaded, 110 MB sent</strong>)</td></tr>
+<tr><td>Duration</td><td>89,396 s = 24 h 49 min</td></tr>
+<tr><td>Actual start of setup</td><td>2 December 22:40 (minute 20 of the capture)</td></tr>
+<tr><td>Network</td><td>VM behind VirtualBox NAT (10.0.2.15)</td></tr>
+<tr><td>DNS server</td><td>Local router</td></tr>
+</tbody></table></div>
+<p>Quick read of the numbers: 5.82 GB of the 5.92 GB is download, and only 110 MB was sent. Most of that 110 MB is TCP acknowledgement (ACK) packets for the downloads, so it doesn't really count as "uploading data". The real upload is much smaller (see <a href="bosta-donem.html">sections 16–17</a>).</p>
+<h2 id="saat-capasi">2. Clock Anchor</h2>
+<p>Timestamps in the pcap are relative (t=0 is the moment the capture started). To find the real clock time I used the <code>Date:</code> headers in HTTP responses. There are 6,975 samples and the error is around ±1 second.</p>
+<blockquote><p><strong>t = 0 → 2 December 2026, 22:20:00 (UTC+3)</strong></p></blockquote>
+<ul>
+<li><strong>22:20–22:40:</strong> the capture is running but the VM hasn't woken up yet. The actual setup starts at <strong>22:40</strong>.</li>
+<li>First internet contact is at t+25:48, i.e. <strong>22:45:48</strong>, about 6 minutes after setup began.</li>
+<li>The sign-in screen CDNs (<code>acctcdn.msauth.net</code>) show up at <strong>22:53</strong>.</li>
+<li>The capture ends at t+24:49:56, i.e. <strong>3 December 23:09:57</strong>.</li>
+<li>The "hour" column in the tables is the pcap hour index: 0 = 22:20–23:20, 1 = 23:20–00:20 and so on. So the first 20 minutes of hour 0 are empty. The "start" or "first/last" columns are real clock times.</li>
+</ul>
+<blockquote class="warn"><p>At first I assumed t=0 was 22:28. After correcting with the <code>Date:</code> headers it came out as 22:20. That's why the big wake-up is at <strong>12:25–12:33</strong>, not 12:35. All times on this site use the corrected values.</p></blockquote>
+<h2 id="sonuclar">3. Short Summary of Results</h2>
+<ul>
+<li><strong>92% of the download happened in the first 4 hours</strong> (5.3 GB). Between hour 4 and hour 14 almost nothing happened.</li>
+<li><strong>In hour 14 (12:25)</strong> a 471 MB download started on its own: a OneDrive update and the second half of the Microsoft Photos package. In the remaining ~20 hours the total download was only ~10 MB.</li>
+<li>About <strong>82% of the download came over plaintext HTTP</strong> (port 80). The content is signed so it can't be tampered with, but which app you download can be read from the network. Details: <a href="http-indirmeler.html">section 6</a>.</li>
+<li>There is <strong>not a single POST request</strong> over HTTP. Everything sent to Microsoft went inside TLS.</li>
+<li>There are 2,202 TLS connections, 141 distinct server names (SNI) and 450 unique server IPs. Details: <a href="sunucular.html">sections 12–13</a>.</li>
+<li>Most downloads didn't come from Microsoft's own network but from <strong>third-party cache servers in Germany (194.36.32.x) and Kazakhstan (84.38.4.62)</strong>. They were handed to Delivery Optimization as raw IPs. Details: <a href="cdn-sunuculari.html">sections 9–11</a>.</li>
+<li><strong>No P2P.</strong> Zero bytes went to Delivery Optimization's upload ports (7680, 3544 and the torrent range). Inbound connection attempts to the VM were also zero.</li>
+<li>There are <strong>419 TLS connections</strong> to core telemetry servers (events.data, watson, aria, nelreports), 104 different IPs, ~4.5 MB sent in total. About 70% of the sent bytes went to US IPs.</li>
+<li>Even in the 20.8 idle hours Windows doesn't stop: <strong>723 TLS connections</strong> and 564 DNS queries for <code>wpad.local</code>. Details: <a href="bosta-donem.html">section 16</a>.</li>
+</ul>
+<h2 id="yontem">4. Method and Limits</h2>
+<ul>
+<li>Tools: Wireshark/tshark 4.6.10 and Python. For country info I used the local DB-IP Lite database.</li>
+<li>I pulled file names and versions out of the HTTP bodies (CAB, ZIP, MSIX, CRX).</li>
+<li><strong>I can't read TLS content.</strong> For telemetry all I have is the destination server, connection count, timing and byte volume. The answer to "what was sent" isn't in this capture.</li>
+<li>"Connection count" means a new TLS/QUIC handshake (ClientHello). Long-lived connections that stayed open aren't counted separately.</li>
+<li>I assigned the categories (telemetry, ads, bloatware etc.) by looking at domain name patterns, so they are <strong>guesses</strong>.</li>
+<li>GeoIP is approximate. Azure and Akamai blocks show up with their registration locations; for example Akamai IPs come out as "SE" (Sweden). The physical location may differ.</li>
+<li>The "sent" columns in the byte tables include the TCP ACK packets of downloads. The real data upload is far smaller.</li>
+<li>This is independent, personal research. A connection to a server doesn't by itself prove that data was collected or that there was bad intent; I only write down what I observed. Ownership info for third-party IP blocks comes from public RIPE records.</li>
+</ul>
+<h2 id="veri-dosyalari">5. Data Files</h2>
+<p>All the tables I used in the analysis are available as CSV and open directly in Excel. Column names are in Turkish.</p>
+<div class="table-wrap"><table><thead><tr><th>File</th><th>Contents</th></tr></thead><tbody><tr><td><a href="../csv/http_requests_all.csv">http_requests_all.csv</a></td><td>All HTTP requests (6,975 rows): time, server IP, host, full URL, User-Agent, Range, response code and size</td></tr><tr><td><a href="../csv/indirilen_uygulamalar.csv">indirilen_uygulamalar.csv</a></td><td>Resolved app, package and CAB downloads</td></tr><tr><td><a href="../csv/guid_dosya_tanimlari.csv">guid_dosya_tanimlari.csv</a></td><td>Delivery Optimization file IDs (GUID) and their resolved contents</td></tr><tr><td><a href="../csv/edge_components.csv">edge_components.csv</a></td><td>The 28 files downloaded by Edge's component updater</td></tr><tr><td><a href="../csv/sni_list_141.csv">sni_list_141.csv</a></td><td>List of 141 server names (category, connections, country)</td></tr><tr><td><a href="../csv/telemetri_ip_104.csv">telemetri_ip_104.csv</a></td><td>104 core telemetry IPs</td></tr><tr><td><a href="../csv/bosta_donem_baglanti_sayilari.csv">bosta_donem_baglanti_sayilari.csv</a></td><td>Per-service connection counts for the idle period</td></tr><tr><td><a href="../csv/saatlik_telemetri_baglanti.csv">saatlik_telemetri_baglanti.csv</a></td><td>Hourly connection and byte table</td></tr></tbody></table></div>
+<p>In <code>http_requests_all.csv</code> I removed the Delivery Optimization signature parameter (<code>P4</code>) and the Chrome update protocol key (<code>cup2key</code>) from the URLs and replaced them with <code>REDACTED</code>. The other parameters (<code>P1</code>–<code>P3</code>, <code>cacheHostOrigin</code>) are left as is.</p>
+
+        <nav class="pager" aria-label="Page navigation">
+          <a class="pager-link next" href="http-indirmeler.html"><span class="pager-label">Next →</span><span class="pager-title">6. Plaintext HTTP Downloads</span></a>
+        </nav>
+
+        <footer class="site-footer">
+          Last updated: 5 December 2026 · Data: kayit.pcap (2–3 December 2026)
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/script.js"></script>
+</body>
+</html>

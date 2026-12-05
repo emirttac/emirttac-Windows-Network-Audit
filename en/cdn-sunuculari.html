@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Germany, Kazakhstan and the P2P Check — Windows Network Audit by emirttac</title>
+  <meta name="description" content="Analysis of 24 hours of network traffic from a Windows 11 virtual machine: what it downloaded, where it connected and what it did while idle.">
+  <link rel="alternate" hreflang="tr" href="https://emirttac.github.io/emirttac-Windows-Network-Audit/cdn-sunuculari.html">
+  <link rel="alternate" hreflang="en" href="https://emirttac.github.io/emirttac-Windows-Network-Audit/en/cdn-sunuculari.html">
+  <link rel="icon" type="image/png" href="../logo.png">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Menu">☰</button>
+      <a class="site-title" href="index.html">emirttac</a>
+    </div>
+    <div class="header-right">
+      <a class="language-link" href="../cdn-sunuculari.html" lang="tr" hreflang="tr">Türkçe</a>
+      <button id="theme-toggle" class="theme-toggle" type="button">Dark theme</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav id="sidebar" class="sidebar" aria-label="Sections">
+      <p class="nav-group-title">Sections</p>
+      <ul class="nav-list">
+        <li><a class="nav-link" href="index.html">1–5. Overview and Method</a></li>
+        <li><a class="nav-link" href="http-indirmeler.html">6. Plaintext HTTP Downloads</a></li>
+        <li><a class="nav-link" href="uygulamalar.html">7–8. Apps and Edge Components</a></li>
+        <li>
+          <a class="nav-link active" href="cdn-sunuculari.html">9–11. Germany, Kazakhstan and P2P</a>
+          <ul class="nav-sub">
+            <li><a href="#almanya">9. Germany (194.36.32.x)</a></li>
+            <li><a href="#kazakistan">10. Kazakhstan (84.38.4.62)</a></li>
+            <li><a href="#p2p">11. Is There P2P / Delivery Optimization Uploading?</a></li>
+          </ul>
+        </li>
+        <li><a class="nav-link" href="sunucular.html">12–13. Servers and Countries</a></li>
+        <li><a class="nav-link" href="listeler.html">14–15. SNI and Telemetry Lists</a></li>
+        <li><a class="nav-link" href="bosta-donem.html">16–17. Idle Period and the Hour-14 Wake-up</a></li>
+        <li><a class="nav-link" href="saatlik-veri.html">18–19. Hourly Data</a></li>
+      </ul>
+    </nav>
+
+    <main class="content">
+      <div class="content-inner">
+        <h1>Servers in Germany (194.36.32.x) and Kazakhstan (84.38.4.62)</h1>
+
+<p>Most of the download didn't come from Microsoft's own IP blocks. On this page I look at the two groups that seem unusual at first glance: the German and Kazakh IPs. At the end I also checked whether Delivery Optimization shares files with other devices.</p>
+<h2 id="almanya">9. Germany (194.36.32.x)</h2>
+<h3 id="bolum-9-1">9.1 Identity info</h3>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>IP block</th>
+<th>RIPE record</th>
+<th>Note</th>
+</tr></thead><tbody>
+<tr><td>194.36.32.0/24</td><td>NET-194-36-32-0-24, country <strong>DE</strong>, "End User Organization"</td><td>Not Microsoft's own network</td></tr>
+<tr><td>84.38.4.0/24</td><td>Organization: TNCA LLC, country <strong>KZ</strong></td><td>Not Microsoft's own network</td></tr>
+</tbody></table></div>
+<p>There are no DNS lookups for these IPs. The Delivery Optimization service handed them out as <strong>raw IPs</strong> inside the URL. The <code>cacheHostOrigin=</code> parameter in the URL shows the origin is still Microsoft. So these are third-party CDN edge caches serving Microsoft content.</p>
+<p><code>cacheHostOrigin</code> values in the 194.36.32.x requests:</p>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>Origin</th>
+<th class="num">Requests</th>
+</tr></thead><tbody>
+<tr><td>tlu.dl.delivery.mp.microsoft.com</td><td class="num">2,522</td></tr>
+<tr><td>1D.tlu.dl.delivery.mp.microsoft.com</td><td class="num">2,180</td></tr>
+<tr><td>2.au.download.windowsupdate.com</td><td class="num">416</td></tr>
+<tr><td>3.au.download.windowsupdate.com</td><td class="num">157</td></tr>
+<tr><td>msedge.b.tlu.dl.delivery.mp.microsoft.com</td><td class="num">137</td></tr>
+<tr><td>4.au.download.windowsupdate.com</td><td class="num">71</td></tr>
+<tr><td>dl.delivery.mp.microsoft.com</td><td class="num">57</td></tr>
+<tr><td>au.download.windowsupdate.com</td><td class="num">40</td></tr>
+<tr><td>download.windowsupdate.com</td><td class="num">7</td></tr>
+</tbody></table></div>
+<h3 id="bolum-9-2">9.2 Download per IP</h3>
+<p><strong>4,363 MB</strong> came down from Germany in total, with 71 MB of "sent" traffic.</p>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>IP</th>
+<th class="num">Download</th>
+<th class="num">Upload</th>
+<th>First</th>
+<th>Last</th>
+</tr></thead><tbody>
+<tr><td>194.36.32.205</td><td class="num">1,694 MB</td><td class="num">28.3 MB</td><td>Dec 2 22:53</td><td>Dec 2 23:07</td></tr>
+<tr><td>194.36.32.202</td><td class="num">1,550 MB</td><td class="num">22.2 MB</td><td>Dec 2 23:12</td><td>Dec 3 01:16</td></tr>
+<tr><td>194.36.32.208</td><td class="num">595 MB</td><td class="num">10.6 MB</td><td>Dec 3 01:16</td><td>Dec 3 01:30</td></tr>
+<tr><td>194.36.32.206</td><td class="num">321 MB</td><td class="num">6.1 MB</td><td>Dec 2 23:29</td><td>Dec 3 12:32</td></tr>
+<tr><td>194.36.32.203</td><td class="num">203 MB</td><td class="num">3.4 MB</td><td>Dec 2 22:47</td><td>Dec 2 23:53</td></tr>
+</tbody></table></div>
+<p>There are 5,587 requests in total. 5,523 are 1 MB chunks using <code>Range:</code> (response code 206) and 64 are whole files (200).</p>
+<h3 id="bolum-9-3">9.3 Download windows</h3>
+<p>Intervals with more than 1 MB per minute:</p>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>Time</th>
+<th class="num">Duration</th>
+<th class="num">MB</th>
+</tr></thead><tbody>
+<tr><td>22:47–22:50</td><td class="num">3 min</td><td class="num">66.6</td></tr>
+<tr><td>22:53–23:08</td><td class="num">15 min</td><td class="num">1,694.1</td></tr>
+<tr><td>23:13–23:17</td><td class="num">4 min</td><td class="num">913.0</td></tr>
+<tr><td>23:29</td><td class="num">1 min</td><td class="num">13.7</td></tr>
+<tr><td>23:52–23:54</td><td class="num">2 min</td><td class="num">136.7</td></tr>
+<tr><td>00:59</td><td class="num">1 min</td><td class="num">43.1</td></tr>
+<tr><td>01:03–01:12</td><td class="num">9 min</td><td class="num">565.2</td></tr>
+<tr><td>01:16–01:23</td><td class="num">7 min</td><td class="num">619.8</td></tr>
+<tr><td>12:26–12:33 (Dec 3)</td><td class="num">7 min</td><td class="num">305.9</td></tr>
+</tbody></table></div>
+<p>Per hour: hour 0 2,674 MB, hour 1 150 MB, hour 2 972 MB, hour 3 260 MB, hour 14 306 MB.</p>
+<h3 id="bolum-9-4">9.4 Sample request and response fingerprint</h3>
+<pre><code>GET http://194.36.32.205/filestreamingservice/files/0f1510ab-dafa-40a3-b077-e6f8b0a5a22f?P1=1796242283&amp;P2=404&amp;P3=2&amp;P4=&lt;signature&gt;&amp;cacheHostOrigin=1D.tlu.dl.delivery.mp.microsoft.com
+Connection: Keep-Alive
+Accept: */*
+Range: bytes=0-1048575
+User-Agent: Microsoft-Delivery-Optimization/10.1
+MS-CV: cnQokhTpBE6dqCho.0.5.1.0.0.15.1.1.5.1.1.1
+Content-Length: 0
+Host: 194.36.32.205</code></pre>
+<p>Header names seen across the 5,587 requests: Connection, Accept, User-Agent, Content-Length, Host, MS-CV (5,525), Range (5,523), Accept-Encoding (64).</p>
+<ul>
+<li><code>Server: nginx</code> (5,587/5,587), <code>Content-Type: application/octet-stream</code> (5,567), <code>application/x-chrome-extension</code> (13), <code>application/json</code> (7)</li>
+<li><code>Via: 1.1 varnish</code>, <code>X-Served-By: cache-fra-eddf82301xx-FRA</code> (Frankfurt)</li>
+<li><code>X-ID</code> / <code>X-ID-SHIELD</code>: values like <code>dc3-hw-edge-gc18</code>, <code>…gc23</code>, <code>…gc34</code>, <code>…gc59</code></li>
+<li><code>Cache: HIT</code> 687, <code>MISS</code> 7</li>
+</ul>
+<h2 id="kazakistan">10. Kazakhstan (84.38.4.62)</h2>
+<p><strong>302.8 MB</strong> downloaded in total, 3.1 MB sent. All of it between <strong>2 December 22:47:00 and 22:47:59</strong>, so within one minute, with only 8 requests.</p>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>Time</th>
+<th>What</th>
+</tr></thead><tbody>
+<tr><td>22:46:59</td><td>Microsoft Edge Update Setup 1.3.323.19 (1.8 MB), UA: Edge Update 1.3.265.7</td></tr>
+<tr><td>22:47:06–22:47:33</td><td><strong>Edge mini_installer.exe 158.0.4370.45 (286.8 MB)</strong>, UA: Edge Update 1.3.323.19</td></tr>
+<tr><td>22:48:13</td><td>Small Windows Update .cab (7.6 KB)</td></tr>
+<tr><td>23:00:10</td><td>Edge component (MicrosoftCRLSet, 15 KB), BITS</td></tr>
+<tr><td>04:21 and 20:06 (Dec 3)</td><td>ctldl.windowsupdate.com certificate list, 304 (unchanged)</td></tr>
+</tbody></table></div>
+<p>All 302.8 MB came down within the 22:47 minute; the later requests are a few KB.</p>
+<p>Sample request: <code>GET http://msedge.f.tlu.dl.delivery.mp.microsoft.com/filestreamingservice/files/3af439ee-e912-41b6-9af3-6378da419631?P1=…</code> → IP: 84.38.4.62.</p>
+<p>Response fingerprint: <code>Server: nginx</code>, <code>X-ID: tnmk-hw-edge-gc5</code>, <code>X-ID-SHIELD: fra8-hw-edge-gc8</code>, <code>X-CCC: RU</code>, <code>Cache: HIT</code>, <code>Age: 182716</code>, <code>Content-Type: application/octet-stream</code>.</p>
+<blockquote><p>Both IP groups carry identifiers from the same CDN family (<code>hw-edge-gc…</code>, Frankfurt shield). But I can't name the operator for certain from the headers, so I'm not guessing.</p></blockquote>
+<h3 id="bolum-10-1">10.1 Another CDN: Akamai</h3>
+<p>213.155.157.90 (RIPE record: SE-AKAMAI) served the OneDrive update: <code>oneclient.sfx.ms</code>, 164 MB, 3 December 12:25.</p>
+<h2 id="p2p">11. Is There P2P / Delivery Optimization Uploading?</h2>
+<blockquote><p><strong>No, there isn't.</strong></p></blockquote>
+<ul>
+<li>The 6,218 Delivery Optimization requests only target: 194.36.32.205 / .202 / .206 / .208 / .203 and Akamai's 23.215.2.152 / 23.215.2.181 (tlu.dl…). There are no other "peers".</li>
+<li>Traffic to ports 7680, 3544 and 6881–6883: <strong>0 bytes</strong>.</li>
+<li>Outgoing TCP connections (SYN) only go to ports <strong>443 (2,190)</strong> and <strong>80 (387)</strong>.</li>
+<li>Connection attempts <strong>into</strong> the VM (inbound SYN): <strong>0</strong>. It was unreachable behind NAT anyway, but the VM also never connected to any peer itself.</li>
+<li>The only UDP seen: DNS (53), mDNS (5353), SSDP (1900), NetBIOS (137), LLMNR (5355), DHCPv6 (547), NTP (123), DHCP (67).</li>
+<li>The 71 MB of "upload" to Germany is really bodyless GET requests (<code>Content-Length: 0</code>, ~5,600 of them) plus ACK packets of the downloads. No file chunk was uploaded.</li>
+</ul>
+
+        <nav class="pager" aria-label="Page navigation">
+          <a class="pager-link prev" href="uygulamalar.html"><span class="pager-label">← Previous</span><span class="pager-title">7–8. Apps and Edge Components</span></a>
+          <a class="pager-link next" href="sunucular.html"><span class="pager-label">Next →</span><span class="pager-title">12–13. Servers and Countries</span></a>
+        </nav>
+
+        <footer class="site-footer">
+          Last updated: 5 December 2026 · Data: kayit.pcap (2–3 December 2026)
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sunucular ve Ülke Dağılımı — Windows Network Audit by emirttac</title>
+  <meta name="description" content="Windows 11 sanal makinesinin 24 saatlik ağ trafiği analizi: ne indirdi, nereye bağlandı, boştayken ne yaptı.">
+  <link rel="alternate" hreflang="tr" href="https://emirttac.github.io/emirttac-Windows-Network-Audit/sunucular.html">
+  <link rel="alternate" hreflang="en" href="https://emirttac.github.io/emirttac-Windows-Network-Audit/en/sunucular.html">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Menü">☰</button>
+      <a class="site-title" href="index.html">emirttac</a>
+    </div>
+    <div class="header-right">
+      <a class="language-link" href="en/sunucular.html" lang="en" hreflang="en">English</a>
+      <button id="theme-toggle" class="theme-toggle" type="button">Koyu Tema</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav id="sidebar" class="sidebar" aria-label="Bölümler">
+      <p class="nav-group-title">Bölümler</p>
+      <ul class="nav-list">
+        <li><a class="nav-link" href="index.html">1–5. Genel Bakış ve Yöntem</a></li>
+        <li><a class="nav-link" href="http-indirmeler.html">6. Şifresiz HTTP İndirmeleri</a></li>
+        <li><a class="nav-link" href="uygulamalar.html">7–8. Uygulamalar ve Edge Bileşenleri</a></li>
+        <li><a class="nav-link" href="cdn-sunuculari.html">9–11. Almanya, Kazakistan ve P2P</a></li>
+        <li>
+          <a class="nav-link active" href="sunucular.html">12–13. Sunucular ve Ülkeler</a>
+          <ul class="nav-sub">
+            <li><a href="#kategoriler">12. Kategoriler</a></li>
+            <li><a href="#ulkeler">13. Ülke Dağılımı (GeoIP)</a></li>
+          </ul>
+        </li>
+        <li><a class="nav-link" href="listeler.html">14–15. SNI ve Telemetri Listeleri</a></li>
+        <li><a class="nav-link" href="bosta-donem.html">16–17. Boşta Dönem ve 14. Saat Uyanışı</a></li>
+        <li><a class="nav-link" href="saatlik-veri.html">18–19. Saatlik Veri</a></li>
+      </ul>
+    </nav>
+
+    <main class="content">
+      <div class="content-inner">
+        <h1>Sunucu Listesi ve Ülke Dağılımı</h1>
+
+<p>Toplamda <strong>450 benzersiz sunucu IP'si, 141 SNI adı ve 2.202 TLS bağlantısı</strong> var. Sınıflandırmayı alan adı desenlerine bakarak ben yaptım, yani tahmindir. Tam liste <a href="listeler.html">14. bölümde</a>, telemetri IP'leri <a href="listeler.html#telemetri-ip">15. bölümde</a>.</p>
+<h2 id="kategoriler">12. Kategoriler</h2>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>Kategori</th>
+<th class="num">Ad</th>
+<th class="num">Bağlantı</th>
+<th class="num">Farklı IP</th>
+</tr></thead><tbody>
+<tr><td>Telemetri/Takip</td><td class="num">30</td><td class="num">817</td><td class="num">168</td></tr>
+<tr><td>Sistem/Update/Store/Güvenlik</td><td class="num">52</td><td class="num">725</td><td class="num">94</td></tr>
+<tr><td>Reklam/MSN/Bing</td><td class="num">15</td><td class="num">366</td><td class="num">104</td></tr>
+<tr><td>Bloatware (Teams/Xbox/OneDrive/Rewards/M365)</td><td class="num">32</td><td class="num">190</td><td class="num">65</td></tr>
+<tr><td>Hesap/Kimlik</td><td class="num">6</td><td class="num">83</td><td class="num">25</td></tr>
+<tr><td>Üçüncü taraf (Google/Cloudflare)</td><td class="num">4</td><td class="num">19</td><td class="num">5</td></tr>
+<tr><td>AI/Copilot</td><td class="num">2</td><td class="num">2</td><td class="num">2</td></tr>
+<tr><td><strong>Toplam</strong></td><td class="num"><strong>141</strong></td><td class="num"><strong>2.202</strong></td><td class="num">450</td></tr>
+</tbody></table></div>
+<p>"Telemetri/Takip" geniş bir tanım: events.data, watson, settings-win, ecs, activity.windows, OneDrive log blob'ları, konum servisi gibi şeylerin hepsini içeriyor. <strong>Çekirdek telemetri</strong> dediğim şey ise <code>events.data.microsoft.com</code>, <code>vortex</code>, <code>watson</code>, <code>aria</code> ve <code>nelreports</code> adlı sunucular, ki bunlar <strong>104 IP</strong> ediyor.</p>
+<h3 id="bolum-12-1">12.1 Kategori kısa listeleri</h3>
+<ul>
+<li><strong>AI/Copilot (2):</strong> <code>ms-sso.copilot.com</code>, <code>ms-sso.copilot.microsoft.com</code>. Sadece ilk saatte 2 bağlantı, sonrasında hiç yok.</li>
+<li><strong>Üçüncü taraf (4):</strong> <code>www.googleapis.com</code>, <code>clients2.google.com</code>, <code>clients2.googleusercontent.com</code>, <code>cdnjs.cloudflare.com</code></li>
+<li><strong>Hesap/Kimlik (6):</strong> <code>login.live.com</code>, <code>acctcdn.msauth.net</code>, <code>logincdn.msftauth.net</code>, <code>account.live.com</code>, <code>lgincdnmsftuswe2.azureedge.net</code>, <code>mucp.api.account.microsoft.com</code></li>
+</ul>
+<h2 id="ulkeler">13. Ülke Dağılımı (GeoIP)</h2>
+<h3 id="bolum-13-1">13.1 104 çekirdek telemetri IP'sinin ülkeleri</h3>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>Ülke</th>
+<th class="num">IP sayısı</th>
+<th class="num">Bağlantı</th>
+<th class="num">Gönderilen</th>
+</tr></thead><tbody>
+<tr><td>ABD</td><td class="num">67</td><td class="num">317</td><td class="num">3.147 KB</td></tr>
+<tr><td>Hollanda</td><td class="num">7</td><td class="num">34</td><td class="num">631 KB</td></tr>
+<tr><td>Almanya</td><td class="num">6</td><td class="num">10</td><td class="num">106 KB</td></tr>
+<tr><td>Avustralya</td><td class="num">6</td><td class="num">19</td><td class="num">143 KB</td></tr>
+<tr><td>İngiltere</td><td class="num">5</td><td class="num">17</td><td class="num">229 KB</td></tr>
+<tr><td>Fransa</td><td class="num">5</td><td class="num">8</td><td class="num">107 KB</td></tr>
+<tr><td>Japonya</td><td class="num">4</td><td class="num">10</td><td class="num">46 KB</td></tr>
+<tr><td>İrlanda</td><td class="num">3</td><td class="num">3</td><td class="num">80 KB</td></tr>
+<tr><td>İsveç</td><td class="num">1</td><td class="num">1</td><td class="num">4 KB</td></tr>
+<tr><td><strong>Toplam</strong></td><td class="num"><strong>104</strong></td><td class="num"><strong>419</strong></td><td class="num"><strong>4.493 KB</strong></td></tr>
+</tbody></table></div>
+<p>Gönderilen baytın yaklaşık %70'i ABD IP'lerine gitti.</p>
+<h3 id="bolum-13-2">13.2 Geniş "Telemetri/Takip" kategorisi (168 IP)</h3>
+<p>ABD 93, Fransa 13, Brezilya 10, Hollanda 10, Almanya 9, İngiltere 8, Avustralya 6, İrlanda 4, Japonya 4, İsveç 4, Singapur 3, Hindistan 2, Malezya 1, BAE 1.</p>
+<h3 id="bolum-13-3">13.3 Bütün 450 IP'nin ülke dağılımı</h3>
+<p>ABD 145, İsveç 89 (çoğu Akamai), İrlanda 55, Almanya 37, Fransa 32, Hollanda 27, Brezilya 11, İngiltere 10, BAE 10, Avustralya 7, Finlandiya 6, Japonya 4, Singapur 3, Güney Afrika 2, Avusturya 2.</p>
+<h3 id="bolum-13-4">13.4 Kategori × ülke</h3>
+<p>Her IP, en sık görülen SNI'sine göre kategorilendi.</p>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>Kategori</th>
+<th>Ülkeler (IP sayısı)</th>
+</tr></thead><tbody>
+<tr><td>Telemetri/Takip</td><td>ABD 91, FR 13, BR 10, NL 10, DE 9, GB 8</td></tr>
+<tr><td>Reklam/MSN/Bing</td><td>SE 45, DE 15, IE 14, ABD 10, NL 8, FR 5</td></tr>
+<tr><td>Bloatware</td><td>ABD 14, SE 12, DE 12, BAE 9, FR 6, PL 1</td></tr>
+<tr><td>Hesap/Kimlik</td><td>SE 14, FR 7, ABD 3, BR 1</td></tr>
+<tr><td>Sistem/Update/Store/Güvenlik</td><td>IE 37, ABD 26, SE 14, NL 9, AT 2, GB 2</td></tr>
+<tr><td>Üçüncü taraf</td><td>CA 2, ABD 1, FI 1, NO 1</td></tr>
+<tr><td>AI/Copilot</td><td>FR 1</td></tr>
+</tbody></table></div>
+<blockquote class="warn"><p><strong>Dikkat:</strong> GeoIP (DB-IP Lite) Azure ve Akamai bloklarını kayıt veya yaklaşık konumlarıyla veriyor. Fiziksel veri merkezi başka bir ülkede olabilir. "SE" çıkan Reklam/Bing IP'lerinin büyük ihtimalle Akamai ya da başka bir CDN olduğunu düşünüyorum. Bu sayfa verinin <em>kime</em> gittiğini gösteriyor, ne kadar gittiğini değil. Boyutlar için <a href="listeler.html#telemetri-ip">15. bölüme</a> ve <a href="saatlik-veri.html">18. bölüme</a> bak.</p></blockquote>
+
+        <nav class="pager" aria-label="Sayfa gezintisi">
+          <a class="pager-link prev" href="cdn-sunuculari.html"><span class="pager-label">← Önceki</span><span class="pager-title">9–11. Almanya, Kazakistan ve P2P</span></a>
+          <a class="pager-link next" href="listeler.html"><span class="pager-label">Sonraki →</span><span class="pager-title">14–15. SNI ve Telemetri Listeleri</span></a>
+        </nav>
+
+        <footer class="site-footer">
+          Son güncelleme: 5 Aralık 2026 · Veri: kayit.pcap (2–3 Aralık 2026)
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/script.js"></script>
+</body>
+</html>

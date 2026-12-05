@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Almanya, Kazakistan ve P2P Kontrolü — Windows Network Audit by emirttac</title>
+  <meta name="description" content="Windows 11 sanal makinesinin 24 saatlik ağ trafiği analizi: ne indirdi, nereye bağlandı, boştayken ne yaptı.">
+  <link rel="alternate" hreflang="tr" href="https://emirttac.github.io/emirttac-Windows-Network-Audit/cdn-sunuculari.html">
+  <link rel="alternate" hreflang="en" href="https://emirttac.github.io/emirttac-Windows-Network-Audit/en/cdn-sunuculari.html">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Menü">☰</button>
+      <a class="site-title" href="index.html">emirttac</a>
+    </div>
+    <div class="header-right">
+      <a class="language-link" href="en/cdn-sunuculari.html" lang="en" hreflang="en">English</a>
+      <button id="theme-toggle" class="theme-toggle" type="button">Koyu Tema</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav id="sidebar" class="sidebar" aria-label="Bölümler">
+      <p class="nav-group-title">Bölümler</p>
+      <ul class="nav-list">
+        <li><a class="nav-link" href="index.html">1–5. Genel Bakış ve Yöntem</a></li>
+        <li><a class="nav-link" href="http-indirmeler.html">6. Şifresiz HTTP İndirmeleri</a></li>
+        <li><a class="nav-link" href="uygulamalar.html">7–8. Uygulamalar ve Edge Bileşenleri</a></li>
+        <li>
+          <a class="nav-link active" href="cdn-sunuculari.html">9–11. Almanya, Kazakistan ve P2P</a>
+          <ul class="nav-sub">
+            <li><a href="#almanya">9. Almanya (194.36.32.x)</a></li>
+            <li><a href="#kazakistan">10. Kazakistan (84.38.4.62)</a></li>
+            <li><a href="#p2p">11. P2P / Delivery Optimization Yüklemesi Var mı?</a></li>
+          </ul>
+        </li>
+        <li><a class="nav-link" href="sunucular.html">12–13. Sunucular ve Ülkeler</a></li>
+        <li><a class="nav-link" href="listeler.html">14–15. SNI ve Telemetri Listeleri</a></li>
+        <li><a class="nav-link" href="bosta-donem.html">16–17. Boşta Dönem ve 14. Saat Uyanışı</a></li>
+        <li><a class="nav-link" href="saatlik-veri.html">18–19. Saatlik Veri</a></li>
+      </ul>
+    </nav>
+
+    <main class="content">
+      <div class="content-inner">
+        <h1>Almanya (194.36.32.x) ve Kazakistan (84.38.4.62) Sunucuları</h1>
+
+<p>İndirmenin büyük kısmı Microsoft'un kendi IP bloklarından gelmedi. Bu sayfada ilk bakışta alışılmadık görünen iki gruba, yani Almanya ve Kazakistan IP'lerine bakıyorum. Sonunda bir de Delivery Optimization'ın başka cihazlarla dosya paylaşıp paylaşmadığını kontrol ettim.</p>
+<h2 id="almanya">9. Almanya (194.36.32.x)</h2>
+<h3 id="bolum-9-1">9.1 Kimlik bilgisi</h3>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>IP bloğu</th>
+<th>RIPE kaydı</th>
+<th>Not</th>
+</tr></thead><tbody>
+<tr><td>194.36.32.0/24</td><td>NET-194-36-32-0-24, ülke <strong>DE</strong>, "End User Organization"</td><td>Microsoft'un kendi ağı değil</td></tr>
+<tr><td>84.38.4.0/24</td><td>Kuruluş: TNCA LLC, ülke <strong>KZ</strong></td><td>Microsoft'un kendi ağı değil</td></tr>
+</tbody></table></div>
+<p>Bu IP'ler için DNS'te hiç sorgu yok. Delivery Optimization servisi onları URL içinde <strong>ham IP</strong> olarak vermiş. URL'deki <code>cacheHostOrigin=</code> parametresi kaynağın hâlâ Microsoft olduğunu gösteriyor. Yani bunlar Microsoft içeriğini sunan üçüncü taraf CDN kenar önbellekleri.</p>
+<p>194.36.32.x isteklerindeki <code>cacheHostOrigin</code> değerleri:</p>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>Origin</th>
+<th class="num">İstek</th>
+</tr></thead><tbody>
+<tr><td>tlu.dl.delivery.mp.microsoft.com</td><td class="num">2.522</td></tr>
+<tr><td>1D.tlu.dl.delivery.mp.microsoft.com</td><td class="num">2.180</td></tr>
+<tr><td>2.au.download.windowsupdate.com</td><td class="num">416</td></tr>
+<tr><td>3.au.download.windowsupdate.com</td><td class="num">157</td></tr>
+<tr><td>msedge.b.tlu.dl.delivery.mp.microsoft.com</td><td class="num">137</td></tr>
+<tr><td>4.au.download.windowsupdate.com</td><td class="num">71</td></tr>
+<tr><td>dl.delivery.mp.microsoft.com</td><td class="num">57</td></tr>
+<tr><td>au.download.windowsupdate.com</td><td class="num">40</td></tr>
+<tr><td>download.windowsupdate.com</td><td class="num">7</td></tr>
+</tbody></table></div>
+<h3 id="bolum-9-2">9.2 IP bazında indirme</h3>
+<p>Almanya'dan toplam <strong>4.363 MB</strong> indi, 71 MB "gönderme" görünüyor.</p>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>IP</th>
+<th class="num">İndirme</th>
+<th class="num">Gönderme</th>
+<th>İlk</th>
+<th>Son</th>
+</tr></thead><tbody>
+<tr><td>194.36.32.205</td><td class="num">1.694 MB</td><td class="num">28,3 MB</td><td>2 Ara 22:53</td><td>2 Ara 23:07</td></tr>
+<tr><td>194.36.32.202</td><td class="num">1.550 MB</td><td class="num">22,2 MB</td><td>2 Ara 23:12</td><td>3 Ara 01:16</td></tr>
+<tr><td>194.36.32.208</td><td class="num">595 MB</td><td class="num">10,6 MB</td><td>3 Ara 01:16</td><td>3 Ara 01:30</td></tr>
+<tr><td>194.36.32.206</td><td class="num">321 MB</td><td class="num">6,1 MB</td><td>2 Ara 23:29</td><td>3 Ara 12:32</td></tr>
+<tr><td>194.36.32.203</td><td class="num">203 MB</td><td class="num">3,4 MB</td><td>2 Ara 22:47</td><td>2 Ara 23:53</td></tr>
+</tbody></table></div>
+<p>Toplam 5.587 istek var. 5.523'ü <code>Range:</code> ile 1 MB'lık parça (yanıt kodu 206), 64'ü tam dosya (200).</p>
+<h3 id="bolum-9-3">9.3 İndirme pencereleri</h3>
+<p>Dakikada 1 MB'tan fazla indiren aralıklar:</p>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>Saat</th>
+<th class="num">Süre</th>
+<th class="num">MB</th>
+</tr></thead><tbody>
+<tr><td>22:47–22:50</td><td class="num">3 dk</td><td class="num">66,6</td></tr>
+<tr><td>22:53–23:08</td><td class="num">15 dk</td><td class="num">1.694,1</td></tr>
+<tr><td>23:13–23:17</td><td class="num">4 dk</td><td class="num">913,0</td></tr>
+<tr><td>23:29</td><td class="num">1 dk</td><td class="num">13,7</td></tr>
+<tr><td>23:52–23:54</td><td class="num">2 dk</td><td class="num">136,7</td></tr>
+<tr><td>00:59</td><td class="num">1 dk</td><td class="num">43,1</td></tr>
+<tr><td>01:03–01:12</td><td class="num">9 dk</td><td class="num">565,2</td></tr>
+<tr><td>01:16–01:23</td><td class="num">7 dk</td><td class="num">619,8</td></tr>
+<tr><td>12:26–12:33 (3 Ara)</td><td class="num">7 dk</td><td class="num">305,9</td></tr>
+</tbody></table></div>
+<p>Saat bazında: 0. saat 2.674 MB, 1. saat 150 MB, 2. saat 972 MB, 3. saat 260 MB, 14. saat 306 MB.</p>
+<h3 id="bolum-9-4">9.4 Örnek istek ve yanıt parmak izi</h3>
+<pre><code>GET http://194.36.32.205/filestreamingservice/files/0f1510ab-dafa-40a3-b077-e6f8b0a5a22f?P1=1796242283&amp;P2=404&amp;P3=2&amp;P4=&lt;imza&gt;&amp;cacheHostOrigin=1D.tlu.dl.delivery.mp.microsoft.com
+Connection: Keep-Alive
+Accept: */*
+Range: bytes=0-1048575
+User-Agent: Microsoft-Delivery-Optimization/10.1
+MS-CV: cnQokhTpBE6dqCho.0.5.1.0.0.15.1.1.5.1.1.1
+Content-Length: 0
+Host: 194.36.32.205</code></pre>
+<p>5.587 istekte görülen başlık isimleri: Connection, Accept, User-Agent, Content-Length, Host, MS-CV (5.525), Range (5.523), Accept-Encoding (64).</p>
+<ul>
+<li><code>Server: nginx</code> (5.587/5.587), <code>Content-Type: application/octet-stream</code> (5.567), <code>application/x-chrome-extension</code> (13), <code>application/json</code> (7)</li>
+<li><code>Via: 1.1 varnish</code>, <code>X-Served-By: cache-fra-eddf82301xx-FRA</code> (Frankfurt)</li>
+<li><code>X-ID</code> / <code>X-ID-SHIELD</code>: <code>dc3-hw-edge-gc18</code>, <code>…gc23</code>, <code>…gc34</code>, <code>…gc59</code> gibi değerler</li>
+<li><code>Cache: HIT</code> 687, <code>MISS</code> 7</li>
+</ul>
+<h2 id="kazakistan">10. Kazakistan (84.38.4.62)</h2>
+<p>Toplam <strong>302,8 MB</strong> indirme, 3,1 MB gönderme. Hepsi <strong>2 Aralık 22:47:00–22:47:59</strong> arasında, yani tek dakikada, sadece 8 istekle.</p>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>Saat</th>
+<th>Ne</th>
+</tr></thead><tbody>
+<tr><td>22:46:59</td><td>Microsoft Edge Update Setup 1.3.323.19 (1,8 MB) – UA: Edge Update 1.3.265.7</td></tr>
+<tr><td>22:47:06–22:47:33</td><td><strong>Edge mini_installer.exe 158.0.4370.45 (286,8 MB)</strong> – UA: Edge Update 1.3.323.19</td></tr>
+<tr><td>22:48:13</td><td>Windows Update küçük .cab (7,6 KB)</td></tr>
+<tr><td>23:00:10</td><td>Edge bileşeni (MicrosoftCRLSet, 15 KB) – BITS</td></tr>
+<tr><td>04:21 ve 20:06 (3 Ara)</td><td>ctldl.windowsupdate.com sertifika listesi – 304 (değişmedi)</td></tr>
+</tbody></table></div>
+<p>302,8 MB'ın hepsi 22:47 dakikasında indi, sonraki istekler birkaç KB.</p>
+<p>Örnek istek: <code>GET http://msedge.f.tlu.dl.delivery.mp.microsoft.com/filestreamingservice/files/3af439ee-e912-41b6-9af3-6378da419631?P1=…</code> → IP: 84.38.4.62.</p>
+<p>Yanıt parmak izi: <code>Server: nginx</code>, <code>X-ID: tnmk-hw-edge-gc5</code>, <code>X-ID-SHIELD: fra8-hw-edge-gc8</code>, <code>X-CCC: RU</code>, <code>Cache: HIT</code>, <code>Age: 182716</code>, <code>Content-Type: application/octet-stream</code>.</p>
+<blockquote><p>İki IP grubu da aynı CDN ailesinin kimliklerini taşıyor (<code>hw-edge-gc…</code>, Frankfurt kalkanı). Ama operatörün adını başlıklardan kesin olarak söyleyemem, o yüzden tahmin yürütmüyorum.</p></blockquote>
+<h3 id="bolum-10-1">10.1 Başka bir CDN: Akamai</h3>
+<p>213.155.157.90 (RIPE kaydı: SE-AKAMAI) adresi OneDrive güncellemesini verdi: <code>oneclient.sfx.ms</code>, 164 MB, 3 Aralık 12:25.</p>
+<h2 id="p2p">11. P2P / Delivery Optimization Yüklemesi Var mı?</h2>
+<blockquote><p><strong>Hayır, yok.</strong></p></blockquote>
+<ul>
+<li>6.218 Delivery Optimization isteğinin hedefi sadece şunlar: 194.36.32.205 / .202 / .206 / .208 / .203 ve Akamai'nin 23.215.2.152 / 23.215.2.181 (tlu.dl…) adresleri. Başka hiçbir "eş" yok.</li>
+<li>Port 7680, 3544 ve 6881–6883'e giden trafik: <strong>0 bayt</strong>.</li>
+<li>Dışarı giden TCP bağlantıları (SYN) sadece <strong>443 (2.190)</strong> ve <strong>80 (387)</strong> portlarına.</li>
+<li>Sanal makineye <strong>gelen</strong> bağlantı denemesi (inbound SYN): <strong>0</strong>. NAT arkasında zaten ulaşılamazdı, ama makine de hiçbir eşe kendisi bağlanmadı.</li>
+<li>UDP'de sadece şunlar var: DNS (53), mDNS (5353), SSDP (1900), NetBIOS (137), LLMNR (5355), DHCPv6 (547), NTP (123), DHCP (67).</li>
+<li>Almanya'ya giden 71 MB "yükleme" aslında gövdesiz GET istekleri (<code>Content-Length: 0</code>, ~5.600 adet) ve indirmelerin ACK paketleri. Dosya parçası yüklenmedi.</li>
+</ul>
+
+        <nav class="pager" aria-label="Sayfa gezintisi">
+          <a class="pager-link prev" href="uygulamalar.html"><span class="pager-label">← Önceki</span><span class="pager-title">7–8. Uygulamalar ve Edge Bileşenleri</span></a>
+          <a class="pager-link next" href="sunucular.html"><span class="pager-label">Sonraki →</span><span class="pager-title">12–13. Sunucular ve Ülkeler</span></a>
+        </nav>
+
+        <footer class="site-footer">
+          Son güncelleme: 5 Aralık 2026 · Veri: kayit.pcap (2–3 Aralık 2026)
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/script.js"></script>
+</body>
+</html>

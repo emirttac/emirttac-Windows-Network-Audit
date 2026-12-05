@@ -1,0 +1,142 @@
+﻿kategori,sni,tls_baglanti,farkli_ip,ulkeler,ilk_saat,son_saat,4-24h_baglanti
+Telemetri/Takip,settings-win.data.microsoft.com,206,14,US:8 SG:2 GB:2 IN:2,0.45,24.8,62
+Telemetri/Takip,v10.events.data.microsoft.com,193,74,US:51 NL:6 GB:4 DE:4 FR:4 AU:3 JP:1 IE:1,0.61,24.78,63
+Telemetri/Takip,mobile.events.data.microsoft.com,111,44,US:35 AU:2 DE:2 JP:2 FR:1 GB:1 NL:1,0.43,24.8,97
+Telemetri/Takip,self.events.data.microsoft.com,67,22,US:16 NL:2 GB:2 AU:1 JP:1,0.65,24.6,34
+Telemetri/Takip,ecs.office.com,61,12,BR:6 FR:4 US:2,0.43,23.87,51
+Telemetri/Takip,config.edge.skype.com,61,18,BR:7 US:3 SE:3 FR:2 DE:2 MY:1,0.43,23.0,23
+Telemetri/Takip,activity.windows.com,32,2,NL:1 FR:1,0.61,14.22,12
+Telemetri/Takip,v20.events.data.microsoft.com,27,23,US:18 GB:3 DE:1 FR:1,0.61,24.78,13
+Telemetri/Takip,consent.config.office.com,13,5,NL:2 FR:2 GB:1,0.64,3.13,0
+Telemetri/Takip,watson.events.data.microsoft.com,11,6,US:6,0.82,2.96,0
+Telemetri/Takip,assets.activity.windows.com,6,3,US:2 SG:1,0.66,14.1,3
+Telemetri/Takip,functional.events.data.microsoft.com,4,1,US:1,0.64,0.64,0
+Telemetri/Takip,browser.events.data.microsoft.com,3,3,US:2 IE:1,0.55,0.63,0
+Telemetri/Takip,inference.location.live.net,2,1,IE:1,0.62,3.42,0
+Telemetri/Takip,fp.msedge.net,2,1,US:1,0.65,0.65,0
+Telemetri/Takip,onedriveclucprodbn20040.blob.core.windows.net,2,1,US:1,0.68,2.69,0
+Telemetri/Takip,aefd.nelreports.net,2,2,IE:1 SE:1,0.84,0.84,0
+Telemetri/Takip,onedriveclucprodbn20038.blob.core.windows.net,2,1,US:1,18.1,22.11,2
+Telemetri/Takip,dcg.microsoft.com,1,1,US:1,0.62,0.62,0
+Telemetri/Takip,browser.pipe.aria.microsoft.com,1,1,US:1,0.63,0.63,0
+Telemetri/Takip,config.svc.cloud.microsoft,1,1,DE:1,0.64,0.64,0
+Telemetri/Takip,cass.api.microsoft.com,1,1,US:1,0.64,0.64,0
+Telemetri/Takip,clients.config.office.net,1,1,AE:1,0.67,0.67,0
+Telemetri/Takip,onedriveclucprodbn20039.blob.core.windows.net,1,1,US:1,0.68,0.68,0
+Telemetri/Takip,www.telecommandsvc.microsoft.com,1,1,US:1,1.27,1.27,0
+Telemetri/Takip,onedriveclucprodbn20045.blob.core.windows.net,1,1,US:1,10.84,10.84,1
+Telemetri/Takip,onedriveclucprodbn20013.blob.core.windows.net,1,1,US:1,12.84,12.84,1
+Telemetri/Takip,onedriveclucproddm20039.blob.core.windows.net,1,1,US:1,14.1,14.1,1
+Telemetri/Takip,onedriveclucproddm20042.blob.core.windows.net,1,1,US:1,16.1,16.1,1
+Telemetri/Takip,onedriveclucprodbn20016.blob.core.windows.net,1,1,US:1,20.11,20.11,1
+Reklam/MSN/Bing,substrate.office.com,102,33,SE:14 DE:8 NL:5 ES:2 FR:2 IE:1 IT:1,0.62,23.34,62
+Reklam/MSN/Bing,edge.microsoft.com,74,4,US:4,0.63,24.33,49
+Reklam/MSN/Bing,www.bing.com,53,31,SE:20 IE:6 DE:5,0.62,24.33,29
+Reklam/MSN/Bing,assets.msn.com,34,8,SE:3 IE:3 FI:2,0.53,2.2,0
+Reklam/MSN/Bing,fd.api.iris.microsoft.com,32,9,IE:3 NL:3 FR:2 US:1,0.56,23.5,10
+Reklam/MSN/Bing,arc.msn.com,15,7,IE:3 NL:2 FR:2,0.56,14.1,3
+Reklam/MSN/Bing,windows.msn.com,12,7,SE:4 IE:2 FI:1,0.53,2.2,0
+Reklam/MSN/Bing,www.msn.com,9,2,SE:2,0.53,2.2,0
+Reklam/MSN/Bing,srtb.msn.com,8,1,US:1,0.71,2.2,0
+Reklam/MSN/Bing,edge-consumer-static.azureedge.net,7,3,US:3,0.64,23.34,5
+Reklam/MSN/Bing,th.bing.com,5,2,DE:2,0.65,1.21,0
+Reklam/MSN/Bing,api.msn.com,5,2,US:2,0.71,0.96,0
+Reklam/MSN/Bing,img-s-msn-com.akamaized.net,4,2,IE:1 SE:1,0.96,1.2,0
+Reklam/MSN/Bing,ris.api.iris.microsoft.com,3,1,IE:1,0.56,1.14,0
+Reklam/MSN/Bing,storeedge.microsoft.com,3,2,SE:2,0.64,24.5,2
+AI/Copilot,ms-sso.copilot.microsoft.com,1,1,FR:1,0.57,0.57,0
+AI/Copilot,ms-sso.copilot.com,1,1,SE:1,0.57,0.57,0
+Bloatware (Teams/Xbox/OneDrive/Rewards/M365),my.microsoftpersonalcontent.com,25,3,US:3,0.68,24.79,20
+Bloatware (Teams/Xbox/OneDrive/Rewards/M365),statics.teams.cdn.office.net,20,7,SE:4 DE:3,0.46,1.03,0
+Bloatware (Teams/Xbox/OneDrive/Rewards/M365),api.onedrive.com,16,1,US:1,0.68,23.67,13
+Bloatware (Teams/Xbox/OneDrive/Rewards/M365),res.public.onecdn.static.microsoft,14,4,US:2 FR:1 SE:1,0.56,1.59,0
+Bloatware (Teams/Xbox/OneDrive/Rewards/M365),oneclient.sfx.ms,14,9,FR:4 SE:4 DE:1,0.65,24.66,4
+Bloatware (Teams/Xbox/OneDrive/Rewards/M365),g.live.com,13,2,ZA:1 US:1,0.65,24.66,4
+Bloatware (Teams/Xbox/OneDrive/Rewards/M365),193454-ipv4fdsmte.gr.global.aa-rt.sharepoint.com,12,1,US:1,0.68,21.92,8
+Bloatware (Teams/Xbox/OneDrive/Rewards/M365),storage.live.com,11,6,US:6,0.67,22.11,7
+Bloatware (Teams/Xbox/OneDrive/Rewards/M365),res.cdn.office.net,10,4,DE:4,0.87,0.87,0
+Bloatware (Teams/Xbox/OneDrive/Rewards/M365),graph.microsoft.com,8,4,SE:2 PL:1 ZA:1,0.61,20.92,1
+Bloatware (Teams/Xbox/OneDrive/Rewards/M365),odc.officeapps.live.com,7,3,DE:2 AE:1,0.62,10.83,2
+Bloatware (Teams/Xbox/OneDrive/Rewards/M365),skydrivesync.policies.live.net,5,1,US:1,0.67,0.68,0
+Bloatware (Teams/Xbox/OneDrive/Rewards/M365),officeclient.microsoft.com,4,4,DE:2 AE:2,0.62,10.83,1
+Bloatware (Teams/Xbox/OneDrive/Rewards/M365),recent.svc.cloud.microsoft,3,2,AE:2,0.64,20.75,1
+Bloatware (Teams/Xbox/OneDrive/Rewards/M365),roaming.officeapps.live.com,3,3,AE:3,0.68,14.1,2
+Bloatware (Teams/Xbox/OneDrive/Rewards/M365),193454-ipv4mte.gr.global.aa-rt.sharepoint.com,3,1,US:1,0.68,14.1,2
+Bloatware (Teams/Xbox/OneDrive/Rewards/M365),skydrive.wns.windows.com,3,2,IE:2,0.68,14.1,2
+Bloatware (Teams/Xbox/OneDrive/Rewards/M365),skyapi.live.net,3,3,US:3,0.68,14.1,2
+Bloatware (Teams/Xbox/OneDrive/Rewards/M365),checkout.office.com,2,1,FI:1,0.63,0.63,0
+Bloatware (Teams/Xbox/OneDrive/Rewards/M365),mss.office.com,2,1,US:1,0.64,0.64,0
+Bloatware (Teams/Xbox/OneDrive/Rewards/M365),oloobe.officeapps.live.com,1,1,US:1,0.63,0.63,0
+Bloatware (Teams/Xbox/OneDrive/Rewards/M365),content.lifecycle.office.net,1,1,ZA:1,0.63,0.63,0
+Bloatware (Teams/Xbox/OneDrive/Rewards/M365),to-do.microsoft.com,1,1,AU:1,0.9,0.9,0
+Bloatware (Teams/Xbox/OneDrive/Rewards/M365),to-do.office.com,1,1,FR:1,0.9,0.9,0
+Bloatware (Teams/Xbox/OneDrive/Rewards/M365),outlook.office.com,1,1,SE:1,0.9,0.9,0
+Bloatware (Teams/Xbox/OneDrive/Rewards/M365),outlook.office365.com,1,1,DE:1,0.9,0.9,0
+Bloatware (Teams/Xbox/OneDrive/Rewards/M365),outlook.cloud.microsoft,1,1,IE:1,0.9,0.9,0
+Bloatware (Teams/Xbox/OneDrive/Rewards/M365),teams.microsoft.com,1,1,US:1,1.1,1.1,0
+Bloatware (Teams/Xbox/OneDrive/Rewards/M365),teams.cloud.microsoft,1,1,US:1,1.1,1.1,0
+Bloatware (Teams/Xbox/OneDrive/Rewards/M365),prod.rewardsplatform.microsoft.com,1,1,US:1,1.14,1.14,0
+Bloatware (Teams/Xbox/OneDrive/Rewards/M365),m365.cloud.microsoft,1,1,AE:1,1.59,1.59,0
+Bloatware (Teams/Xbox/OneDrive/Rewards/M365),da.xboxservices.com,1,1,US:1,3.04,3.04,0
+Hesap/Kimlik,login.live.com,56,18,SE:11 FR:6 BR:1,0.45,24.65,12
+Hesap/Kimlik,acctcdn.msauth.net,12,1,US:1,0.55,0.6,0
+Hesap/Kimlik,logincdn.msftauth.net,9,2,SE:2,0.56,0.63,0
+Hesap/Kimlik,account.live.com,4,2,FR:1 SE:1,0.55,0.6,0
+Hesap/Kimlik,lgincdnmsftuswe2.azureedge.net,1,1,US:1,0.59,0.59,0
+Hesap/Kimlik,mucp.api.account.microsoft.com,1,1,US:1,1.13,1.13,0
+Sistem/Update/Store/Güvenlik,cp601.prod.do.dsp.mp.microsoft.com,92,2,SE:2,0.46,14.1,2
+Sistem/Update/Store/Güvenlik,displaycatalog-caching.bigcatalog-frontdoor-prod.commerce.microsoft.com,91,3,US:2 ZA:1,0.52,2.76,0
+Sistem/Update/Store/Güvenlik,licensing.mp.microsoft.com,67,7,IE:7,0.45,10.83,1
+Sistem/Update/Store/Güvenlik,array609.prod.do.dsp.mp.microsoft.com,56,1,IE:1,0.46,24.59,34
+Sistem/Update/Store/Güvenlik,tas02.cwsapp.update.microsoft.com,44,5,US:3 NL:1 IE:1,0.46,14.1,2
+Sistem/Update/Store/Güvenlik,disc601.prod.do.dsp.mp.microsoft.com,44,2,SE:2,0.46,14.1,2
+Sistem/Update/Store/Güvenlik,sdx.microsoft.com,30,3,AT:1 SE:1 FI:1,0.47,0.62,0
+Sistem/Update/Store/Güvenlik,go.microsoft.com,29,6,SE:4 GB:2,0.46,1.03,0
+Sistem/Update/Store/Güvenlik,array602.prod.do.dsp.mp.microsoft.com,28,1,IE:1,2.95,24.25,25
+Sistem/Update/Store/Güvenlik,geover.prod.do.dsp.mp.microsoft.com,26,2,SE:2,0.47,3.17,0
+Sistem/Update/Store/Güvenlik,array606.prod.do.dsp.mp.microsoft.com,19,1,IE:1,0.57,24.12,12
+Sistem/Update/Store/Güvenlik,storeedgefd.dsx.mp.microsoft.com,19,2,SE:2,0.66,14.2,9
+Sistem/Update/Store/Güvenlik,kv601.prod.do.dsp.mp.microsoft.com,15,2,SE:2,0.46,14.1,2
+Sistem/Update/Store/Güvenlik,msedge.api.cdp.microsoft.com,14,5,US:3 NL:1 IE:1,0.45,21.54,2
+Sistem/Update/Store/Güvenlik,tas02.sls.update.microsoft.com,11,4,US:2 NL:1 IE:1,0.45,21.26,2
+Sistem/Update/Store/Güvenlik,client.wns.windows.com,11,3,IE:3,0.46,23.2,6
+Sistem/Update/Store/Güvenlik,fe2cr.update.microsoft.com,11,8,US:8,0.47,12.83,1
+Sistem/Update/Store/Güvenlik,tas02.cws.update.microsoft.com,11,3,US:2 NL:1,0.47,12.84,1
+Sistem/Update/Store/Güvenlik,fs.microsoft.com,11,1,SE:1,0.48,0.71,0
+Sistem/Update/Store/Güvenlik,geo.prod.do.dsp.mp.microsoft.com,10,9,IE:6 US:3,0.46,14.1,2
+Sistem/Update/Store/Güvenlik,wdcp.microsoft.com,10,5,IE:4 NL:1,0.71,10.91,2
+Sistem/Update/Store/Güvenlik,data-edge.smartscreen.microsoft.com,9,3,IE:2 NL:1,0.46,0.62,0
+Sistem/Update/Store/Güvenlik,cs.dds.microsoft.com,6,2,US:1 ZA:1,0.59,11.08,1
+Sistem/Update/Store/Güvenlik,nav.smartscreen.microsoft.com,5,4,IE:3 NL:1,0.47,0.62,0
+Sistem/Update/Store/Güvenlik,c.s-microsoft.com,5,1,SE:1,0.61,0.61,0
+Sistem/Update/Store/Güvenlik,array616.prod.do.dsp.mp.microsoft.com,4,1,IE:1,0.57,2.72,0
+Sistem/Update/Store/Güvenlik,aps.prod.windows.com,4,3,US:2 ZA:1,0.62,14.1,1
+Sistem/Update/Store/Güvenlik,tsfecr.trafficshaping.dsp.mp.microsoft.com,4,2,US:1 NL:1,0.64,12.84,1
+Sistem/Update/Store/Güvenlik,dl-edge.smartscreen.microsoft.com,3,2,IE:1 NL:1,0.46,1.02,0
+Sistem/Update/Store/Güvenlik,array604.prod.do.dsp.mp.microsoft.com,3,1,IE:1,0.61,2.83,0
+Sistem/Update/Store/Güvenlik,array607.prod.do.dsp.mp.microsoft.com,3,1,IE:1,2.76,3.01,0
+Sistem/Update/Store/Güvenlik,array611.prod.do.dsp.mp.microsoft.com,3,1,IE:1,2.79,2.83,0
+Sistem/Update/Store/Güvenlik,www.microsoft.com,2,2,AT:1 SE:1,0.61,0.63,0
+Sistem/Update/Store/Güvenlik,continuum.dds.microsoft.com,2,1,ZA:1,0.63,10.83,1
+Sistem/Update/Store/Güvenlik,array615.prod.do.dsp.mp.microsoft.com,2,1,IE:1,1.54,2.73,0
+Sistem/Update/Store/Güvenlik,array613.prod.do.dsp.mp.microsoft.com,2,1,IE:1,2.72,2.76,0
+Sistem/Update/Store/Güvenlik,array608.prod.do.dsp.mp.microsoft.com,2,1,IE:1,2.76,2.94,0
+Sistem/Update/Store/Güvenlik,array603.prod.do.dsp.mp.microsoft.com,2,1,IE:1,2.81,2.96,0
+Sistem/Update/Store/Güvenlik,definitionupdates.microsoft.com,2,1,SE:1,2.84,3.42,0
+Sistem/Update/Store/Güvenlik,displaycatalog.mp.microsoft.com,1,1,ZA:1,0.43,0.43,0
+Sistem/Update/Store/Güvenlik,aps.windowsautopilot.microsoft.com,1,1,US:1,0.45,0.45,0
+Sistem/Update/Store/Güvenlik,ztd.dds.microsoft.com,1,1,US:1,0.45,0.45,0
+Sistem/Update/Store/Güvenlik,prod.client.wosc.services.microsoft.com,1,1,ZA:1,0.48,0.48,0
+Sistem/Update/Store/Güvenlik,privacy.microsoft.com,1,1,SE:1,0.61,0.61,0
+Sistem/Update/Store/Güvenlik,msedgeextensions.sf.tlu.dl.delivery.mp.microsoft.com,1,1,DE:1,0.64,0.64,0
+Sistem/Update/Store/Güvenlik,discovery.roaming.windows.cloud.microsoft,1,1,FR:1,0.64,0.64,0
+Sistem/Update/Store/Güvenlik,cdn.storeedgefd.dsx.mp.microsoft.com,1,1,SE:1,0.64,0.64,0
+Sistem/Update/Store/Güvenlik,array614.prod.do.dsp.mp.microsoft.com,1,1,IE:1,0.94,0.94,0
+Sistem/Update/Store/Güvenlik,array610.prod.do.dsp.mp.microsoft.com,1,1,IE:1,2.94,2.94,0
+Sistem/Update/Store/Güvenlik,fe3cr.delivery.mp.microsoft.com,1,1,US:1,21.26,21.26,1
+Sistem/Update/Store/Güvenlik,slscr.update.microsoft.com,1,1,US:1,21.26,21.26,1
+Sistem/Update/Store/Güvenlik,wns2-db5p.wns.windows.com,1,1,IE:1,21.53,21.53,1
+Üçüncü taraf (Google/Cloudflare),www.googleapis.com,9,2,CA:2,0.64,10.83,5
+Üçüncü taraf (Google/Cloudflare),clients2.google.com,5,1,FI:1,0.64,0.64,0
+Üçüncü taraf (Google/Cloudflare),clients2.googleusercontent.com,4,1,NO:1,0.64,0.64,0
+Üçüncü taraf (Google/Cloudflare),cdnjs.cloudflare.com,1,1,US:1,0.63,0.63,0

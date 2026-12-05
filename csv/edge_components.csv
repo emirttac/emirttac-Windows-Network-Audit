@@ -1,0 +1,29 @@
+﻿guid,bilesen_adi,surum,bilesen_id,toplam_indirilen_MB,ilk_saat,indirme_araci,sunucu
+fccf4592-af7c-4d84-8932-f4098b7d748e,?,?,?,13.0,02.12 23:29:13,Microsoft-Delivery-Optimization/10.1,194.36.32.206
+c89742fa-988f-42c0-8557-8a931c106c32,?,?,?,9.58,02.12 23:03:40,Microsoft BITS/7.8,"140.248.138.172,199.232.174.172"
+e8a689a0-0b22-414f-9b05-ec38c305c524,?,?,?,8.55,02.12 23:26:34,Microsoft BITS/7.8,140.248.138.172
+682f0409-daf0-4b68-9e13-25396fbb48a7,?,?,?,5.55,02.12 22:58:36,Microsoft BITS/7.8,146.75.122.172
+68591036-2289-4858-9f7f-9149e89c8a08,hyphens-data,120.0.6050.0,kpfehajjjbbcifeehjgfgnabifknmdad,4.37,02.12 23:02:39,Microsoft BITS/7.8,"199.232.174.172,2.21.72.213"
+2132f61f-f790-4ae6-a355-8cf9a1533800,Speech Recognition,1.15.0.1,fppmbhmldokgmleojlplaaodlkibgikh,3.9,02.12 23:01:45,Microsoft BITS/7.8,"199.232.174.172,92.123.239.18"
+1f55e3ce-207b-4412-a735-0ee640769809,Edge Shopping,2.2.27.0,llmidpclgepbgbgoecnhcmgfhmfplfao,2.81,02.12 23:21:07,Microsoft BITS/7.8,140.248.138.172
+ca310418-5fd0-4e5d-b086-36b0e159c39e,Zxcvbn Data,3.2.0.0,ahmaebgpfccdhgidjaidaoojjcijckba,1.78,02.12 23:15:22,Microsoft BITS/7.8,199.232.174.172
+b526ced0-2649-42f6-bdec-fe46288b7d67,Edge Signal Triggers,2026.3.4.1,eiihffpgcdgabdmcecnakaohbclgfbmb,1.56,02.12 23:13:45,Microsoft BITS/7.8,199.232.174.172
+954c48e2-6a88-44a1-a49e-0fcfaad93f67,Edge Sidebar,2026.2.24.1,ohjmcpfnpmlgfkommepbhamjmanldlae,1.16,02.12 23:12:13,Microsoft BITS/7.8,199.232.174.172
+2b0cbfe3-e28a-4de0-9fab-057257376880,PKIMetadata,74.0.0.0,alpjnmnfbgfkmmpcfpejmmoebdndedno,0.96,02.12 23:00:54,Microsoft BITS/7.8,"199.232.174.172,2.21.72.201"
+48ab80d1-8952-4261-8714-37f0d134f5a5,Typosquatting,2026.12.2.1,jcmcegpcehdchljeldgmmfbgcpnmgedo,0.73,02.12 23:10:49,Microsoft BITS/7.8,199.232.174.172
+54408d83-88bb-43b5-ac12-38f84e914ccf,WellKnownDomainsListTypes,1.2.0.4,gllimckfbolmioaaihpppacjccghejen,0.31,02.12 23:08:16,Microsoft BITS/7.8,146.75.122.172
+88784866-b960-4b1e-b9df-f1ee256fb8a4,DomainActions,3.0.0.21,pghocgajpebopihickglahgebcmkcekh,0.29,02.12 23:07:07,Microsoft BITS/7.8,146.75.122.172
+d4401c65-16b1-436e-ae36-686ce16bc020,EADPData component,4.0.4.26,lkkdlcloifjinapabfonaibjijloebfb,0.23,02.12 23:06:01,Microsoft BITS/7.8,146.75.122.172
+5cbc98ff-b69b-4fda-ad94-17ec2f9cf48b,safetyTips,3057,plbmmhnabegcabfbcejohgjpkamkddhn,0.16,02.12 23:05:00,Microsoft BITS/7.8,146.75.122.172
+e1447940-5090-4f3b-9c07-17966e50ad9c,AutofillCore,4.0.1.32,mpicjakjneaggahlnmbojhjpnileolnb,0.14,02.12 23:04:04,Microsoft BITS/7.8,146.75.122.172
+03b2d981-4f59-42a6-8f9a-a2b6278a0020,?,?,?,0.09,02.12 23:03:08,Microsoft BITS/7.8,146.75.122.172
+99c62736-df0c-4b1c-bb2b-fdd905dd348e,Edge 3P,2026.9.20.1,gghpafdlgdjgkjfihkmbhlkmdoagjnom,0.06,02.12 23:02:23,Microsoft BITS/7.8,146.75.122.172
+d8bc79ed-7b00-4175-8174-322a384a3a9b,MicrosoftCRLSet,6498.2026.10.20,oankkpibpaokgecfckkdkgaoafllipag,0.06,02.12 23:00:10,Microsoft BITS/7.8,"146.75.122.172,84.38.4.62"
+4c1d5cd5-b559-405a-9f2f-550437e50d95,?,?,?,0.05,02.12 22:58:28,Microsoft BITS/7.8,146.75.122.172
+e7c94d67-438a-47e5-b445-6042c8ab7e79,WebNotificationsDenyList,2.0.0.161,lfmeghnikdkbonehgjihjebgioakijgn,0.04,02.12 23:01:44,Microsoft BITS/7.8,146.75.122.172
+e732bf80-cccb-45fa-9a8e-d6d353d4b5b2,Edge Arbitration Priority List,2026.11.12.1,eodcfhpdifcaamjndfbdfbbhjkjgbion,0.04,02.12 23:01:07,Microsoft BITS/7.8,146.75.122.172
+5087cff5-02d3-45cf-aeeb-a5ea284d97f8,trustToken,2026.10.12.1,fgbafbciocncjfbbonhocjaohoknlaco,0.02,02.12 22:59:31,Microsoft BITS/7.8,"140.248.138.172,146.75.122.172"
+fef489f0-c0aa-4886-ba2b-137e93d55624,Protocol Preregistration,1.0.0.12,eeobbhfgfagbclfofmgbdfoicabjdbkn,0.01,02.12 22:58:57,Microsoft BITS/7.8,"140.248.138.172,146.75.122.172"
+8f5fc415-8647-4b85-a913-4f863dae87ab,Data Protection Lists,2026.06.05.1,kmkacjgmmfchkbeglfbjjeidfckbnkca,0.01,02.12 22:59:49,Microsoft BITS/7.8,146.75.122.172
+fb6dd03b-99d7-4cc8-a878-91c8e655c2d3,?,0.0.1.7,ohckeflnhegojcjlcpbfpciadgikcohk,0.01,02.12 22:58:17,Microsoft BITS/7.8,"140.248.138.172,146.75.122.172"
+4643befd-79b8-4e0c-a2fb-c0e3ee78dcd5,Workspaces Navigation,1.0.0.5,hjaimielcgmceiphgjjfddlgjklfpdei,0.0,02.12 22:59:31,Microsoft BITS/7.8,146.75.122.172

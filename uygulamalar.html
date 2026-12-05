@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>İndirilen Uygulamalar ve Edge Bileşenleri — Windows Network Audit by emirttac</title>
+  <meta name="description" content="Windows 11 sanal makinesinin 24 saatlik ağ trafiği analizi: ne indirdi, nereye bağlandı, boştayken ne yaptı.">
+  <link rel="alternate" hreflang="tr" href="https://emirttac.github.io/emirttac-Windows-Network-Audit/uygulamalar.html">
+  <link rel="alternate" hreflang="en" href="https://emirttac.github.io/emirttac-Windows-Network-Audit/en/uygulamalar.html">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Menü">☰</button>
+      <a class="site-title" href="index.html">emirttac</a>
+    </div>
+    <div class="header-right">
+      <a class="language-link" href="en/uygulamalar.html" lang="en" hreflang="en">English</a>
+      <button id="theme-toggle" class="theme-toggle" type="button">Koyu Tema</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav id="sidebar" class="sidebar" aria-label="Bölümler">
+      <p class="nav-group-title">Bölümler</p>
+      <ul class="nav-list">
+        <li><a class="nav-link" href="index.html">1–5. Genel Bakış ve Yöntem</a></li>
+        <li><a class="nav-link" href="http-indirmeler.html">6. Şifresiz HTTP İndirmeleri</a></li>
+        <li>
+          <a class="nav-link active" href="uygulamalar.html">7–8. Uygulamalar ve Edge Bileşenleri</a>
+          <ul class="nav-sub">
+            <li><a href="#uygulamalar">7. İndirilen Uygulamalar ve Paketler</a></li>
+            <li><a href="#edge-bilesenleri">8. Edge Bileşenleri ("28 eklenti")</a></li>
+          </ul>
+        </li>
+        <li><a class="nav-link" href="cdn-sunuculari.html">9–11. Almanya, Kazakistan ve P2P</a></li>
+        <li><a class="nav-link" href="sunucular.html">12–13. Sunucular ve Ülkeler</a></li>
+        <li><a class="nav-link" href="listeler.html">14–15. SNI ve Telemetri Listeleri</a></li>
+        <li><a class="nav-link" href="bosta-donem.html">16–17. Boşta Dönem ve 14. Saat Uyanışı</a></li>
+        <li><a class="nav-link" href="saatlik-veri.html">18–19. Saatlik Veri</a></li>
+      </ul>
+    </nav>
+
+    <main class="content">
+      <div class="content-inner">
+        <h1>İndirilen Uygulamalar ve Edge Bileşenleri</h1>
+
+<blockquote><p>Bu sayfadaki adlar ve sürümler HTTP yanıtlarından çıkardığım CAB/ZIP/MSIX içeriklerinden geliyor. "Dosya toplamı" dosyanın tam boyutu; "indirilen" ise gerçekte inen kısım. Windows çoğu pakette sadece gereken parçayı çekiyor. Saatler 2–3 Aralık 2026, UTC+3. Ham veri: <a href="csv/indirilen_uygulamalar.csv">indirilen_uygulamalar.csv</a>.</p></blockquote>
+<h2 id="uygulamalar">7. İndirilen Uygulamalar ve Paketler</h2>
+<p>Adı çözülebilen kalemlerin toplamı <strong>4.562,9 MB</strong>.</p>
+<h3 id="bolum-7-1">7.1 Store/Uygulama — 1.955,8 MB (27 kalem)</h3>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>Ad</th>
+<th>Sürüm</th>
+<th class="num">İndirilen MB</th>
+<th class="num">Dosya toplamı MB</th>
+<th>İlk saat</th>
+<th>Sunucu / kimlik</th>
+</tr></thead><tbody>
+<tr><td>Snipping Tool</td><td>11.2609.15.0</td><td class="num">434,2</td><td class="num">863,0</td><td>02.12 23:13</td><td>194.36.32.202</td></tr>
+<tr><td>Paint</td><td>11.2609.441.0</td><td class="num">383,3</td><td class="num">772,4</td><td>02.12 23:14</td><td>194.36.32.202</td></tr>
+<tr><td>Microsoft Photos</td><td>2608.1401.21.0</td><td class="num">289,1</td><td class="num">914,0</td><td>03.12 12:26</td><td>194.36.32.206</td></tr>
+<tr><td>Gaming Services / Xbox Game Bar (gamingservices-signed.appxbundle)</td><td></td><td class="num">262,3</td><td class="num">526,5</td><td>03.12 01:18</td><td>194.36.32.208</td></tr>
+<tr><td>Microsoft Photos</td><td>2026.11090.22001.0</td><td class="num">165,4</td><td class="num">1.172,0</td><td>03.12 01:20</td><td>194.36.32.208</td></tr>
+<tr><td>Get Help</td><td>10.2409.42652.0</td><td class="num">110,0</td><td class="num">310,2</td><td>03.12 01:10</td><td>194.36.32.202</td></tr>
+<tr><td>Microsoft Solitaire Collection</td><td>4.27.9181.0</td><td class="num">50,7</td><td class="num">153,4</td><td>03.12 01:16</td><td>194.36.32.208</td></tr>
+<tr><td>Microsoft Store (WinStore)</td><td>22610.1401.10.0</td><td class="num">46,0</td><td class="num">127,7</td><td>02.12 22:53</td><td>194.36.32.205</td></tr>
+<tr><td>Feedback Hub</td><td>2.2609.102.0</td><td class="num">31,1</td><td class="num">90,9</td><td>03.12 01:17</td><td>194.36.32.208</td></tr>
+<tr><td>Clipchamp</td><td>4.7.10220.0</td><td class="num">26,8</td><td class="num">59,3</td><td>03.12 01:16</td><td>194.36.32.202</td></tr>
+<tr><td>Windows Web Experience Pack (Widgets)</td><td></td><td class="num">26,0</td><td class="num">94,2</td><td>02.12 23:16</td><td>194.36.32.202</td></tr>
+<tr><td>Store Purchase App</td><td>22609.1401.1.0</td><td class="num">21,8</td><td class="num">84,7</td><td>03.12 01:17</td><td>194.36.32.208</td></tr>
+<tr><td>MSN Hava Durumu (Weather)</td><td>4.54.63045.0</td><td class="num">13,8</td><td class="num">37,9</td><td>03.12 01:07</td><td>194.36.32.202</td></tr>
+<tr><td>Windows Camera</td><td>2026.2608.1.0</td><td class="num">11,0</td><td class="num">25,6</td><td>03.12 01:09</td><td>194.36.32.202</td></tr>
+<tr><td>App Installer / WinGet</td><td></td><td class="num">10,7</td><td class="num">217,3</td><td>03.12 01:05</td><td>194.36.32.202</td></tr>
+<tr><td>Notepad</td><td>11.2609.11.0</td><td class="num">10,2</td><td class="num">19,8</td><td>02.12 23:13</td><td>194.36.32.202</td></tr>
+<tr><td>Windows Terminal</td><td></td><td class="num">10,2</td><td class="num">23,8</td><td>03.12 01:08</td><td>194.36.32.202</td></tr>
+<tr><td>Xbox Identity Provider</td><td>12.130.16001.0</td><td class="num">9,1</td><td class="num">30,1</td><td>03.12 01:07</td><td>194.36.32.202</td></tr>
+<tr><td>Bing Search (BingWebSearch)</td><td></td><td class="num">8,1</td><td class="num">13,9</td><td>03.12 01:22</td><td>194.36.32.208</td></tr>
+<tr><td>Calculator</td><td>11.2607.0.0</td><td class="num">6,9</td><td class="num">21,6</td><td>03.12 01:08</td><td>194.36.32.202</td></tr>
+<tr><td>Xbox TCUI</td><td>1.24.10001.0</td><td class="num">6,5</td><td class="num">13,9</td><td>03.12 01:06</td><td>194.36.32.202</td></tr>
+<tr><td>Voice Recorder (Sound Recorder)</td><td></td><td class="num">4,2</td><td class="num">10,4</td><td>03.12 01:09</td><td>194.36.32.202</td></tr>
+<tr><td>Cross Device Experience (Phone Link altyapısı)</td><td></td><td class="num">4,1</td><td class="num">101,6</td><td>03.12 01:22</td><td>194.36.32.208</td></tr>
+<tr><td>Widgets Platform Runtime</td><td>1.6.23.0</td><td class="num">3,8</td><td class="num">2,7</td><td>03.12 01:17</td><td>194.36.32.208</td></tr>
+<tr><td>Phone Link (YourPhone)</td><td>0.26101.119.0</td><td class="num">3,7</td><td class="num">186,2</td><td>03.12 01:09</td><td>194.36.32.202</td></tr>
+<tr><td>Power Automate Desktop</td><td>1.0.2165.0</td><td class="num">3,4</td><td class="num">1.143,2</td><td>03.12 01:22</td><td>194.36.32.208</td></tr>
+<tr><td>Microsoft Start Feed Provider</td><td>1.398.2.0</td><td class="num">3,4</td><td class="num">5,3</td><td>03.12 01:30</td><td>194.36.32.208</td></tr>
+</tbody></table></div>
+<h3 id="bolum-7-2">7.2 Bilinmiyor (şifreli EAPPX) — 1.126,2 MB (1 kalem)</h3>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>Ad</th>
+<th>Sürüm</th>
+<th class="num">İndirilen MB</th>
+<th class="num">Dosya toplamı MB</th>
+<th>İlk saat</th>
+<th>Sunucu / kimlik</th>
+</tr></thead><tbody>
+<tr><td>4,73 GB toplam, ikinci kısmı indirildi; ad çözülemedi</td><td></td><td class="num">1.126,2</td><td class="num">4.730,8</td><td>02.12 22:54</td><td>194.36.32.205</td></tr>
+</tbody></table></div>
+<h3 id="bolum-7-3">7.3 Windows servis — 445,8 MB (13 kalem)</h3>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>Ad</th>
+<th>Sürüm</th>
+<th class="num">İndirilen MB</th>
+<th class="num">Dosya toplamı MB</th>
+<th>İlk saat</th>
+<th>Sunucu / kimlik</th>
+</tr></thead><tbody>
+<tr><td>Servis/kümülatif güncelleme CAB (10.644 dosya, build 10.0.26100.9968, Secure Boot/DBX dahil)</td><td></td><td class="num">255,5</td><td class="num">255,5</td><td>02.12 22:56</td><td>194.36.32.205,23.215.2.152,23.215.2.181</td></tr>
+<tr><td>.NET servis paketi (KB5127694) CAB</td><td></td><td class="num">105,9</td><td class="num">105,9</td><td>03.12 01:04</td><td>194.36.32.202</td></tr>
+<tr><td>VoiceClarityApo sürücü CAB</td><td></td><td class="num">32,2</td><td class="num">32,2</td><td>02.12 22:53</td><td>194.36.32.205</td></tr>
+<tr><td>UpdateAgent.dll CAB (Windows Update ajanı)</td><td></td><td class="num">11,7</td><td class="num">11,7</td><td>02.12 22:48</td><td>194.36.32.203</td></tr>
+<tr><td>UpdateAgent.dll CAB (Windows Update ajanı)</td><td></td><td class="num">11,7</td><td class="num">11,7</td><td>02.12 22:54</td><td>194.36.32.205</td></tr>
+<tr><td>UpdateAgent.dll CAB (Windows Update ajanı)</td><td></td><td class="num">11,7</td><td class="num">11,7</td><td>02.12 22:49</td><td>194.36.32.203</td></tr>
+<tr><td>Servis CAB (26100.9792 manifest, tr-tr dahil)</td><td></td><td class="num">9,7</td><td class="num">9,7</td><td>02.12 22:49</td><td>194.36.32.203</td></tr>
+<tr><td>Dil paketi manifest CAB (26100.10068)</td><td></td><td class="num">4,6</td><td class="num">4,6</td><td>02.12 22:48</td><td>194.36.32.203</td></tr>
+<tr><td>DesktopTargetCompDB (KB5043080/KB5121794/KB5132061/KB5132060/KB5132688)</td><td></td><td class="num">2,8</td><td class="num">2,8</td><td>02.12 22:54</td><td>194.36.32.205</td></tr>
+<tr><td>Versiyon Enablement Package (26300) 10.0.26100.9544</td><td></td><td class="num">0,0</td><td class="num">0,0</td><td>02.12 22:56</td><td>194.36.32.205</td></tr>
+<tr><td>OobeZdpCompDB_KB5130475</td><td></td><td class="num">0,0</td><td class="num">0,0</td><td>02.12 22:49</td><td>194.36.32.203</td></tr>
+<tr><td>OobeZdpCompDB_KB5135000</td><td></td><td class="num">0,0</td><td class="num">0,0</td><td>02.12 22:48</td><td>194.36.32.203</td></tr>
+<tr><td>DotNetServicingCompDB_KB5127694</td><td></td><td class="num">0,0</td><td class="num">0,0</td><td>03.12 01:03</td><td>194.36.32.202</td></tr>
+</tbody></table></div>
+<h3 id="bolum-7-4">7.4 Edge — 417,8 MB (3 kalem)</h3>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>Ad</th>
+<th>Sürüm</th>
+<th class="num">İndirilen MB</th>
+<th class="num">Dosya toplamı MB</th>
+<th>İlk saat</th>
+<th>Sunucu / kimlik</th>
+</tr></thead><tbody>
+<tr><td>Microsoft Edge mini_installer.exe</td><td>158.0.4370.45</td><td class="num">286,8</td><td class="num">286,8</td><td>02.12 22:47</td><td>84.38.4.62</td></tr>
+<tr><td>Edge ailesi .exe (origin msedge.b.tlu) — içerik doğrulanamadı</td><td></td><td class="num">129,2</td><td class="num">129,2</td><td>02.12 23:52</td><td>194.36.32.203</td></tr>
+<tr><td>Microsoft Edge Update Setup</td><td>1.3.323.19</td><td class="num">1,8</td><td class="num">1,8</td><td>02.12 22:47</td><td>84.38.4.62</td></tr>
+</tbody></table></div>
+<h3 id="bolum-7-5">7.5 Adı URL'de görünen — 391,8 MB (11 kalem)</h3>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>Ad</th>
+<th>Sürüm</th>
+<th class="num">İndirilen MB</th>
+<th class="num">Dosya toplamı MB</th>
+<th>İlk saat</th>
+<th>Sunucu / kimlik</th>
+</tr></thead><tbody>
+<tr><td>Defender am_base (tanım veritabanı)</td><td></td><td class="num">207,9</td><td class="num"></td><td>02.12 22:58</td><td>194.36.32.205</td></tr>
+<tr><td>MSRT KB890830 v5.147</td><td></td><td class="num">90,8</td><td class="num"></td><td>03.12 01:03</td><td>194.36.32.202</td></tr>
+<tr><td>Windows Update platform (updateplatform.amd64fre)</td><td></td><td class="num">40,4</td><td class="num"></td><td>03.12 00:59</td><td>194.36.32.202</td></tr>
+<tr><td>Windows Security Health Setup</td><td></td><td class="num">22,7</td><td class="num"></td><td>03.12 01:03</td><td>194.36.32.202</td></tr>
+<tr><td>Defender am_delta</td><td></td><td class="num">16,4</td><td class="num"></td><td>02.12 22:58</td><td>194.36.32.202,194.36.32.205,194.36.32.20</td></tr>
+<tr><td>Defender am_engine</td><td></td><td class="num">7,1</td><td class="num"></td><td>02.12 22:58</td><td>194.36.32.205</td></tr>
+<tr><td>WU küçük .cab dosyaları (/msdownload/update/others/common/*.cab)</td><td></td><td class="num">3,6</td><td class="num"></td><td>02.12 22:48</td><td>146.75.118.172,23.215.2.132,84.38.4.62</td></tr>
+<tr><td>adl.windows.com: 2026_11_19_11_04_amd64.cab</td><td></td><td class="num">2,0</td><td class="num"></td><td>02.12 23:33</td><td>2.19.183.165</td></tr>
+<tr><td>Defender mpsigstub</td><td></td><td class="num">0,9</td><td class="num"></td><td>02.12 22:58</td><td>194.36.32.205</td></tr>
+<tr><td>adl.windows.com: 2026_08_28_04_01_amd64.cab</td><td></td><td class="num">0,0</td><td class="num"></td><td>03.12 11:30</td><td>2.19.183.176</td></tr>
+<tr><td>adl.windows.com: 2026_08_26_01_02_amd64.cab</td><td></td><td class="num">0,0</td><td class="num"></td><td>03.12 11:30</td><td>2.19.183.176</td></tr>
+</tbody></table></div>
+<h3 id="bolum-7-6">7.6 Runtime — 205,1 MB (11 kalem)</h3>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>Ad</th>
+<th>Sürüm</th>
+<th class="num">İndirilen MB</th>
+<th class="num">Dosya toplamı MB</th>
+<th>İlk saat</th>
+<th>Sunucu / kimlik</th>
+</tr></thead><tbody>
+<tr><td>Windows App SDK runtime (DeploymentAgent/Main.msix/Singleton.msix)</td><td></td><td class="num">50,5</td><td class="num">50,5</td><td>02.12 22:47</td><td>194.36.32.203,194.36.32.205</td></tr>
+<tr><td>Windows App SDK runtime (DeploymentAgent)</td><td></td><td class="num">43,0</td><td class="num">43,0</td><td>03.12 01:05</td><td>194.36.32.202</td></tr>
+<tr><td>Windows App SDK runtime (DeploymentAgent)</td><td></td><td class="num">25,0</td><td class="num">25,0</td><td>03.12 01:06</td><td>194.36.32.202</td></tr>
+<tr><td>Windows App SDK runtime (DeploymentAgent)</td><td></td><td class="num">24,0</td><td class="num">24,0</td><td>02.12 22:47</td><td>194.36.32.203</td></tr>
+<tr><td>Windows App SDK runtime (DeploymentAgent)</td><td></td><td class="num">21,7</td><td class="num">21,7</td><td>03.12 01:05</td><td>194.36.32.202</td></tr>
+<tr><td>Windows App SDK runtime (DeploymentAgent)</td><td></td><td class="num">21,5</td><td class="num">21,5</td><td>03.12 01:06</td><td>194.36.32.202</td></tr>
+<tr><td>VC++ runtime paketi (mfc140/concrt140)</td><td></td><td class="num">9,3</td><td class="num">6,1</td><td>02.12 23:13</td><td>194.36.32.202</td></tr>
+<tr><td>Ortak kütüphane paketi (SharedLibrary.dll)</td><td></td><td class="num">5,5</td><td class="num">4,6</td><td>03.12 01:06</td><td>194.36.32.202</td></tr>
+<tr><td>Microsoft.UI.Xaml (framework)</td><td></td><td class="num">2,5</td><td class="num">4,6</td><td>02.12 22:53</td><td>194.36.32.205</td></tr>
+<tr><td>VCLibs.140.00 (x86)</td><td>14.0.33519.0</td><td class="num">1,5</td><td class="num">0,8</td><td>02.12 22:53</td><td>194.36.32.205</td></tr>
+<tr><td>.NET Native Runtime 2.2 (x86)</td><td>2.2.28604.0</td><td class="num">0,6</td><td class="num">0,2</td><td>03.12 01:06</td><td>194.36.32.202</td></tr>
+</tbody></table></div>
+<h3 id="bolum-7-7">7.7 Store/Codec — 20,4 MB (5 kalem)</h3>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>Ad</th>
+<th>Sürüm</th>
+<th class="num">İndirilen MB</th>
+<th class="num">Dosya toplamı MB</th>
+<th>İlk saat</th>
+<th>Sunucu / kimlik</th>
+</tr></thead><tbody>
+<tr><td>HEVC Video Extension</td><td></td><td class="num">6,4</td><td class="num">11,2</td><td>03.12 01:17</td><td>194.36.32.208</td></tr>
+<tr><td>AV1 Video Extension</td><td></td><td class="num">4,6</td><td class="num">5,7</td><td>03.12 01:07</td><td>194.36.32.202</td></tr>
+<tr><td>Web Media Extensions</td><td></td><td class="num">4,0</td><td class="num">5,9</td><td>03.12 01:08</td><td>194.36.32.202</td></tr>
+<tr><td>MPEG-2 Video Extension</td><td></td><td class="num">3,3</td><td class="num">2,9</td><td>03.12 01:08</td><td>194.36.32.202</td></tr>
+<tr><td>RAW Image Extension</td><td></td><td class="num">2,1</td><td class="num">3,5</td><td>03.12 01:17</td><td>194.36.32.208</td></tr>
+</tbody></table></div>
+<p>Çözemediğim tek büyük kalem şifreli bir EAPPX paketi: 4,73 GB'lık dosyanın ikinci kısmı (1,13 GB) inmiş, ama adı içeriğinden okunamadı.</p>
+<h2 id="edge-bilesenleri">8. Edge Bileşenleri ("28 eklenti")</h2>
+<p>Bunlar kullanıcı eklentisi değil, Edge'in <strong>Component Updater</strong> paketleri. BITS ile <code>msedge.b.tlu.dl.delivery.mp.microsoft.com</code> üzerinden geliyorlar, bir tanesi Delivery Optimization ile Almanya sunucusundan indi. 28 dosya, toplam ~55 MB. "İndirilen" sütunu aynı dosyanın tekrar inmesini de kapsıyor; mesela <code>c89742fa</code> kodlu 2,4 MB'lık paket 4 kez inmiş. (adsız) yazan satırların açıklamaları paket içeriğine bakıp yaptığım tahmin. Ham veri: <a href="csv/edge_components.csv">edge_components.csv</a>.</p>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>Bileşen</th>
+<th>Sürüm</th>
+<th>Bileşen ID</th>
+<th class="num">İndirilen MB</th>
+<th>İlk saat</th>
+<th>Dosya kimliği</th>
+</tr></thead><tbody>
+<tr><td>(adsız) domains_config — Edge alan adı yapılandırması [içeriğe göre tahmin]</td><td></td><td></td><td class="num">13,00</td><td>02.12 23:29:13</td><td>fccf4592</td></tr>
+<tr><td>(adsız) Filtering Rules — reklam/izleyici filtre kuralları [içeriğe göre tahmin]</td><td></td><td></td><td class="num">9,58</td><td>02.12 23:03:40</td><td>c89742fa</td></tr>
+<tr><td>(adsız) Edge Shopping — BNPL/ödeme betikleri [içeriğe göre tahmin]</td><td></td><td></td><td class="num">8,55</td><td>02.12 23:26:34</td><td>e8a689a0</td></tr>
+<tr><td>(adsız) model.ftz — metin sınıflandırma modeli [içeriğe göre tahmin]</td><td></td><td></td><td class="num">5,55</td><td>02.12 22:58:36</td><td>682f0409</td></tr>
+<tr><td>hyphens-data</td><td>120.0.6050.0</td><td>kpfehajjjbbcifeehjgfgnabifknmdad</td><td class="num">4,37</td><td>02.12 23:02:39</td><td>68591036</td></tr>
+<tr><td>Speech Recognition</td><td>1.15.0.1</td><td>fppmbhmldokgmleojlplaaodlkibgikh</td><td class="num">3,90</td><td>02.12 23:01:45</td><td>2132f61f</td></tr>
+<tr><td>Edge Shopping</td><td>2.2.27.0</td><td>llmidpclgepbgbgoecnhcmgfhmfplfao</td><td class="num">2,81</td><td>02.12 23:21:07</td><td>1f55e3ce</td></tr>
+<tr><td>Zxcvbn Data</td><td>3.2.0.0</td><td>ahmaebgpfccdhgidjaidaoojjcijckba</td><td class="num">1,78</td><td>02.12 23:15:22</td><td>ca310418</td></tr>
+<tr><td>Edge Signal Triggers</td><td>2026.3.4.1</td><td>eiihffpgcdgabdmcecnakaohbclgfbmb</td><td class="num">1,56</td><td>02.12 23:13:45</td><td>b526ced0</td></tr>
+<tr><td>Edge Sidebar</td><td>2026.2.24.1</td><td>ohjmcpfnpmlgfkommepbhamjmanldlae</td><td class="num">1,16</td><td>02.12 23:12:13</td><td>954c48e2</td></tr>
+<tr><td>PKIMetadata</td><td>74.0.0.0</td><td>alpjnmnfbgfkmmpcfpejmmoebdndedno</td><td class="num">0,96</td><td>02.12 23:00:54</td><td>2b0cbfe3</td></tr>
+<tr><td>Typosquatting</td><td>2026.12.2.1</td><td>jcmcegpcehdchljeldgmmfbgcpnmgedo</td><td class="num">0,73</td><td>02.12 23:10:49</td><td>48ab80d1</td></tr>
+<tr><td>WellKnownDomainsListTypes</td><td>1.2.0.4</td><td>gllimckfbolmioaaihpppacjccghejen</td><td class="num">0,31</td><td>02.12 23:08:16</td><td>54408d83</td></tr>
+<tr><td>DomainActions</td><td>3.0.0.21</td><td>pghocgajpebopihickglahgebcmkcekh</td><td class="num">0,29</td><td>02.12 23:07:07</td><td>88784866</td></tr>
+<tr><td>EADPData component</td><td>4.0.4.26</td><td>lkkdlcloifjinapabfonaibjijloebfb</td><td class="num">0,23</td><td>02.12 23:06:01</td><td>d4401c65</td></tr>
+<tr><td>safetyTips</td><td>3057</td><td>plbmmhnabegcabfbcejohgjpkamkddhn</td><td class="num">0,16</td><td>02.12 23:05:00</td><td>5cbc98ff</td></tr>
+<tr><td>AutofillCore</td><td>4.0.1.32</td><td>mpicjakjneaggahlnmbojhjpnileolnb</td><td class="num">0,14</td><td>02.12 23:04:04</td><td>e1447940</td></tr>
+<tr><td>(adı çözülemedi, küçük paket)</td><td></td><td></td><td class="num">0,09</td><td>02.12 23:03:08</td><td>03b2d981</td></tr>
+<tr><td>Edge 3P</td><td>2026.9.20.1</td><td>gghpafdlgdjgkjfihkmbhlkmdoagjnom</td><td class="num">0,06</td><td>02.12 23:02:23</td><td>99c62736</td></tr>
+<tr><td>MicrosoftCRLSet</td><td>6498.2026.10.20</td><td>oankkpibpaokgecfckkdkgaoafllipag</td><td class="num">0,06</td><td>02.12 23:00:10</td><td>d8bc79ed</td></tr>
+<tr><td>(adı çözülemedi, küçük paket)</td><td></td><td></td><td class="num">0,05</td><td>02.12 22:58:28</td><td>4c1d5cd5</td></tr>
+<tr><td>WebNotificationsDenyList</td><td>2.0.0.161</td><td>lfmeghnikdkbonehgjihjebgioakijgn</td><td class="num">0,04</td><td>02.12 23:01:44</td><td>e7c94d67</td></tr>
+<tr><td>Edge Arbitration Priority List</td><td>2026.11.12.1</td><td>eodcfhpdifcaamjndfbdfbbhjkjgbion</td><td class="num">0,04</td><td>02.12 23:01:07</td><td>e732bf80</td></tr>
+<tr><td>trustToken</td><td>2026.10.12.1</td><td>fgbafbciocncjfbbonhocjaohoknlaco</td><td class="num">0,02</td><td>02.12 22:59:31</td><td>5087cff5</td></tr>
+<tr><td>Protocol Preregistration</td><td>1.0.0.12</td><td>eeobbhfgfagbclfofmgbdfoicabjdbkn</td><td class="num">0,01</td><td>02.12 22:58:57</td><td>fef489f0</td></tr>
+<tr><td>Data Protection Lists</td><td>2026.06.05.1</td><td>kmkacjgmmfchkbeglfbjjeidfckbnkca</td><td class="num">0,01</td><td>02.12 22:59:49</td><td>8f5fc415</td></tr>
+<tr><td>?</td><td>0.0.1.7</td><td>ohckeflnhegojcjlcpbfpciadgikcohk</td><td class="num">0,01</td><td>02.12 22:58:17</td><td>fb6dd03b</td></tr>
+<tr><td>Workspaces Navigation</td><td>1.0.0.5</td><td>hjaimielcgmceiphgjjfddlgjklfpdei</td><td class="num">0,00</td><td>02.12 22:59:31</td><td>4643befd</td></tr>
+</tbody></table></div>
+
+        <nav class="pager" aria-label="Sayfa gezintisi">
+          <a class="pager-link prev" href="http-indirmeler.html"><span class="pager-label">← Önceki</span><span class="pager-title">6. Şifresiz HTTP İndirmeleri</span></a>
+          <a class="pager-link next" href="cdn-sunuculari.html"><span class="pager-label">Sonraki →</span><span class="pager-title">9–11. Almanya, Kazakistan ve P2P</span></a>
+        </nav>
+
+        <footer class="site-footer">
+          Son güncelleme: 5 Aralık 2026 · Veri: kayit.pcap (2–3 Aralık 2026)
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/script.js"></script>
+</body>
+</html>

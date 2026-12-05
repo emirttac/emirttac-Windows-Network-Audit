@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boşta Dönem ve 14. Saat Uyanışı — Windows Network Audit by emirttac</title>
+  <meta name="description" content="Windows 11 sanal makinesinin 24 saatlik ağ trafiği analizi: ne indirdi, nereye bağlandı, boştayken ne yaptı.">
+  <link rel="alternate" hreflang="tr" href="https://emirttac.github.io/emirttac-Windows-Network-Audit/bosta-donem.html">
+  <link rel="alternate" hreflang="en" href="https://emirttac.github.io/emirttac-Windows-Network-Audit/en/bosta-donem.html">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Menü">☰</button>
+      <a class="site-title" href="index.html">emirttac</a>
+    </div>
+    <div class="header-right">
+      <a class="language-link" href="en/bosta-donem.html" lang="en" hreflang="en">English</a>
+      <button id="theme-toggle" class="theme-toggle" type="button">Koyu Tema</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav id="sidebar" class="sidebar" aria-label="Bölümler">
+      <p class="nav-group-title">Bölümler</p>
+      <ul class="nav-list">
+        <li><a class="nav-link" href="index.html">1–5. Genel Bakış ve Yöntem</a></li>
+        <li><a class="nav-link" href="http-indirmeler.html">6. Şifresiz HTTP İndirmeleri</a></li>
+        <li><a class="nav-link" href="uygulamalar.html">7–8. Uygulamalar ve Edge Bileşenleri</a></li>
+        <li><a class="nav-link" href="cdn-sunuculari.html">9–11. Almanya, Kazakistan ve P2P</a></li>
+        <li><a class="nav-link" href="sunucular.html">12–13. Sunucular ve Ülkeler</a></li>
+        <li><a class="nav-link" href="listeler.html">14–15. SNI ve Telemetri Listeleri</a></li>
+        <li>
+          <a class="nav-link active" href="bosta-donem.html">16–17. Boşta Dönem ve 14. Saat Uyanışı</a>
+          <ul class="nav-sub">
+            <li><a href="#bosta">16. İlk Kurulum Dışındaki Boşta Dönem</a></li>
+            <li><a href="#uyanis">17. 14. Saat Uyanışı: 3 Aralık 12:25–12:33 (471 MB)</a></li>
+          </ul>
+        </li>
+        <li><a class="nav-link" href="saatlik-veri.html">18–19. Saatlik Veri</a></li>
+      </ul>
+    </nav>
+
+    <main class="content">
+      <div class="content-inner">
+        <h1>Boşta Dönem ve 14. Saat Uyanışı</h1>
+
+<h2 id="bosta">16. İlk Kurulum Dışındaki Boşta Dönem</h2>
+<p>Pencere: pcap'in 4. saatinden kayıt sonuna kadar, yani <strong>3 Aralık 02:20 – 23:10 (20,8 saat)</strong>. Bu sürede ben makineye dokunmadım, ilk kurulum ve güncellemeler de bitmişti. Soru şu: hiçbir şey yapmayan bir Windows ne kadar konuşuyor?</p>
+<h3 id="bolum-16-1">16.1 Toplam</h3>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>Ölçü</th>
+<th class="num">Değer</th>
+</tr></thead><tbody>
+<tr><td>TLS bağlantısı</td><td class="num">723 (tüm kayıtta 2.202)</td></tr>
+<tr><td>DNS sorgusu</td><td class="num">1.684 (tüm kayıtta 3.723)</td></tr>
+<tr><td>İndirme (14. saat uyanışı hariç)</td><td class="num">10,4 MB</td></tr>
+<tr><td>Gönderme (14. saat uyanışı hariç)</td><td class="num">4,66 MB</td></tr>
+<tr><td>Çekirdek telemetri bağlantısı (events.data/watson/aria)</td><td class="num">207</td></tr>
+<tr><td>Geniş "Telemetri/Takip" bağlantısı</td><td class="num">365</td></tr>
+</tbody></table></div>
+<h3 id="bolum-16-2">16.2 Servis bazlı bağlantı sayısı (4.–24,8. saat)</h3>
+<p>"Medyan aralık" ardışık iki bağlantı arasındaki medyan süre (1 saniyeden kısa aralıklar sayılmadı). Aynı veri CSV olarak: <a href="csv/bosta_donem_baglanti_sayilari.csv">bosta_donem_baglanti_sayilari.csv</a>.</p>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>Servis</th>
+<th class="num">Bağlantı</th>
+<th class="num">Tüm kayıt</th>
+<th class="num">Medyan aralık</th>
+</tr></thead><tbody>
+<tr><td>mobile.events.data.microsoft.com</td><td class="num"><strong>97</strong></td><td class="num">111</td><td class="num">9,1 dk</td></tr>
+<tr><td>settings-win.data.microsoft.com</td><td class="num"><strong>62</strong></td><td class="num">206</td><td class="num">8,5 dk</td></tr>
+<tr><td>v10.events.data.microsoft.com</td><td class="num"><strong>63</strong></td><td class="num">193</td><td class="num">17,9 dk</td></tr>
+<tr><td>self.events.data.microsoft.com</td><td class="num"><strong>34</strong></td><td class="num">67</td><td class="num">30 dk</td></tr>
+<tr><td>v20.events.data.microsoft.com</td><td class="num"><strong>13</strong></td><td class="num">27</td><td class="num">68 dk</td></tr>
+<tr><td>watson/functional/browser events</td><td class="num">0</td><td class="num">19</td><td class="num">–</td></tr>
+<tr><td>login.live.com (+ acctcdn/logincdn/account.live)</td><td class="num"><strong>12</strong></td><td class="num">82</td><td class="num">76 dk</td></tr>
+<tr><td>OneDrive (api, personalcontent, storage, g.live, skydrive, sharepoint, oneclient)</td><td class="num"><strong>62</strong></td><td class="num">105</td><td class="num">11,6 dk</td></tr>
+<tr><td>OneDrive log/telemetri blob (onedriveclucprod*)</td><td class="num"><strong>7</strong></td><td class="num">10</td><td class="num">~2 saat</td></tr>
+<tr><td>Copilot (ms-sso.copilot*)</td><td class="num"><strong>0</strong></td><td class="num">2</td><td class="num">–</td></tr>
+<tr><td>Bing (www/th.bing.com)</td><td class="num"><strong>29</strong></td><td class="num">58</td><td class="num">60 dk</td></tr>
+<tr><td>MSN (assets/www/api/arc/windows/srtb.msn.com)</td><td class="num"><strong>3</strong></td><td class="num">83</td><td class="num">98 dk</td></tr>
+<tr><td>edge.microsoft.com</td><td class="num">49</td><td class="num">74</td><td class="num">29 dk</td></tr>
+<tr><td>substrate.office.com</td><td class="num">62</td><td class="num">102</td><td class="num">sık (seri halinde)</td></tr>
+<tr><td>activity.windows.com (+assets)</td><td class="num">15</td><td class="num">38</td><td class="num">~1 dk (seri)</td></tr>
+<tr><td>ecs.office.com + config.edge.skype.com</td><td class="num">74</td><td class="num">122</td><td class="num">5 dk</td></tr>
+<tr><td>Store/Lisans (licensing.mp, displaycatalog, storeedge)</td><td class="num">12</td><td class="num">182</td><td class="num">5 dk</td></tr>
+<tr><td>Windows Update (tas02/fe2cr/sls/cwsapp)</td><td class="num">7</td><td class="num">78</td><td class="num">–</td></tr>
+<tr><td>Delivery Optimization servisleri (*.do.dsp.mp)</td><td class="num">79</td><td class="num">313</td><td class="num">15,8 dk</td></tr>
+<tr><td>WNS push (client.wns / wns2)</td><td class="num">9</td><td class="num">15</td><td class="num">119 dk</td></tr>
+<tr><td>fd.api.iris (Windows öneri/spotlight)</td><td class="num">10</td><td class="num">35</td><td class="num">72 dk</td></tr>
+<tr><td><strong>wpad.local (DNS sorgusu)</strong></td><td class="num"><strong>564</strong></td><td class="num">751</td><td class="num">saatte ~24 sorgu; ~10 dk'da bir ~4'lü seri</td></tr>
+</tbody></table></div>
+<p>Dikkatimi çeken birkaç şey var:</p>
+<ul>
+<li><code>mobile.events.data.microsoft.com</code> kayıttaki 111 bağlantısının 97'sini boşta dönemde yapmış, yaklaşık 9 dakikada bir.</li>
+<li><code>wpad.local</code> TLS değil DNS sorgusu. Saatte ~24 tane, yaklaşık 10 dakikada bir ~4'lü seri halinde geliyor. Toplam 564 sorgu, hepsi boşta.</li>
+<li><code>watson/functional/browser events</code> ve Copilot bu dönemde hiç bağlanmamış, yani ilk kurulum işi gibi görünüyor.</li>
+</ul>
+<h3 id="bolum-16-3">16.3 En çok gönderen servisler (14. saat hariç)</h3>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>Servis</th>
+<th class="num">Gönderme</th>
+<th class="num">İndirme</th>
+</tr></thead><tbody>
+<tr><td>v10.events.data</td><td class="num">640 KB</td><td class="num">524 KB</td></tr>
+<tr><td>mobile.events.data</td><td class="num">451 KB</td><td class="num">878 KB</td></tr>
+<tr><td>onedriveclucprodbn20045.blob</td><td class="num">342 KB</td><td class="num">25 KB</td></tr>
+<tr><td>edge.microsoft.com</td><td class="num">305 KB</td><td class="num">505 KB</td></tr>
+<tr><td>substrate.office.com</td><td class="num">280 KB</td><td class="num">444 KB</td></tr>
+<tr><td>settings-win.data</td><td class="num">278 KB</td><td class="num">1.000 KB</td></tr>
+<tr><td>onedriveclucprodbn20038.blob</td><td class="num">277 KB</td><td class="num">45 KB</td></tr>
+<tr><td>www.bing.com</td><td class="num">263 KB</td><td class="num">1.047 KB</td></tr>
+<tr><td>login.live.com</td><td class="num">183 KB</td><td class="num">488 KB</td></tr>
+<tr><td>activity.windows.com</td><td class="num">139 KB</td><td class="num">149 KB</td></tr>
+<tr><td>self.events.data</td><td class="num">109 KB</td><td class="num">162 KB</td></tr>
+</tbody></table></div>
+<h3 id="bolum-16-4">16.4 Saat saat hareket</h3>
+<ul>
+<li><strong>4.–9. saat (02:20–08:20):</strong> saatte sadece 7–15 TLS bağlantısı, ~50 KB gönderme. Sistem gerçekten durgun.</li>
+<li><strong>10. saat (08:20):</strong> 98 bağlantı, ~1 MB gönderme. Store, OneDrive, Edge ve Bing tarafında küçük bir uyanış.</li>
+<li><strong>14. saat (12:20):</strong> büyük uyanış, aşağıda anlattım.</li>
+<li><strong>15.–24. saat:</strong> saatte 20–57 bağlantı, 100–400 KB gönderme.</li>
+</ul>
+<h2 id="uyanis">17. 14. Saat Uyanışı: 3 Aralık 12:25–12:33 (471 MB)</h2>
+<p>12 dakikalık pencerede <strong>53 TLS bağlantısı</strong>, <strong>471,3 MB indirme</strong> ve <strong>9,15 MB gönderme</strong> var. Kimse bir şey başlatmadı.</p>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>Saat</th>
+<th>Ne oldu</th>
+</tr></thead><tbody>
+<tr><td>12:25:05</td><td><strong>OneDrive</strong> <code>oneclient.sfx.ms</code>'e bağlandı (Akamai 213.155.157.90); <strong>164,1 MB indirdi</strong> (12:25–12:29), 2,36 MB gönderme (ACK). İçerik TLS içinde; OneDrive güncelleme paketi olduğu tahmin edilir.</td></tr>
+<tr><td>12:25:22–12:26:11</td><td>OneDrive/M365 senkron bağlantıları: g.live.com, api.onedrive.com, my.microsoftpersonalcontent.com (×3), storage.live.com, skyapi.live.net, skydrive.wns.windows.com, sharepoint (aa-rt ×2), roaming.officeapps.live.com, substrate.office.com (×2)</td></tr>
+<tr><td>12:26:11</td><td><code>onedriveclucproddm20039.blob.core.windows.net</code> adresine <strong>457 KB gönderildi</strong> (indirme 0,03 MB). OneDrive log/telemetri yüklemesi gibi.</td></tr>
+<tr><td>12:25:55–12:25:58</td><td>Store/DO servis bağlantıları: storeedgefd.dsx.mp (×2), geo/cp601/kv601/disc601/array609 <code>.prod.do.dsp.mp.microsoft.com</code>, tas02.cwsapp.update (×2, Windows Update/Store kontrolü)</td></tr>
+<tr><td>12:26:02–12:32:56</td><td>Almanya 194.36.32.206'dan <strong>Microsoft Photos 2608.1401.21.0</strong> paketinin ikinci yarısı: <strong>289,1 MB</strong> (bayt 476.053.504–914.022.228, dosya toplamı 914 MB), 1.026 <code>Range</code> isteği + 1 <code>pieceshash</code> isteği. UA: Microsoft-Delivery-Optimization/10.1</td></tr>
+<tr><td>12:25–12:33</td><td>Telemetri: self.events ×6, mobile.events ×3, v10.events ×3 (12:25:54, 12:32:59, 12:33:01), activity.windows ×5 + assets.activity ×1, ecs.office ×3, login.live.com (12:25:58), arc.msn.com (12:26:02), aps.prod.windows.com, mucp.api.account</td></tr>
+</tbody></table></div>
+<h3 id="bolum-17-1">17.1 9,15 MB'lık gönderme nereye gitti?</h3>
+<ul>
+<li>5,90 MB Almanya sunucusuna (ACK)</li>
+<li>2,36 MB Akamai'ye (ACK)</li>
+<li>Geriye kalan <strong>~0,9 MB</strong> gerçek gönderim: OneDrive log yüklemesi 457 KB, activity ~100 KB, events ~140 KB, gerisi küçük şeyler</li>
+</ul>
+<p>Pencerede en çok bayt alan IP'ler: 194.36.32.206 (306 MB) ve 213.155.157.90 (164 MB). Geri kalan her IP 0,2 MB'ın altında.</p>
+<p>OneDrive paketinin güncelleme olduğu tahminim, çünkü içerik TLS içinde ve okuyamıyorum. Photos paketini ise HTTP üzerinden gördüğüm için adıyla ve sürümüyle biliyorum (2608.1401.21.0).</p>
+
+        <nav class="pager" aria-label="Sayfa gezintisi">
+          <a class="pager-link prev" href="listeler.html"><span class="pager-label">← Önceki</span><span class="pager-title">14–15. SNI ve Telemetri Listeleri</span></a>
+          <a class="pager-link next" href="saatlik-veri.html"><span class="pager-label">Sonraki →</span><span class="pager-title">18–19. Saatlik Veri</span></a>
+        </nav>
+
+        <footer class="site-footer">
+          Son güncelleme: 5 Aralık 2026 · Veri: kayit.pcap (2–3 Aralık 2026)
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/script.js"></script>
+</body>
+</html>
