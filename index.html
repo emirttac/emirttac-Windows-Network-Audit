@@ -54,7 +54,7 @@
       <div class="content-inner">
         <h1>Windows 11 Ağ Denetimi: 24 Saatlik Dinleme Sonuçları</h1>
 
-<blockquote><p><strong>Ne yaptım:</strong> VirtualBox'ta bir Windows 11 sanal makinesi kurdum ve kurulumun (OOBE) başından itibaren 24 saat boyunca ağ trafiğini kaydettim. Kayıt sırasında makineye dokunmadım. Amaç basitti: Windows tek başına bırakılınca nereye bağlanıyor, ne indiriyor, ne kadar veri gönderiyor?</p><p><strong>Kayıt:</strong> <code>kayit.pcap</code>, 2 Aralık 2026 22:20 ile 3 Aralık 2026 23:10 arası (UTC+3). Kaydı 22:20'de başlattım ama sanal makine o sırada henüz uyanmamıştı. <strong>Asıl kurulum 22:40'ta başladı.</strong><br><strong>Son güncelleme:</strong> 5 Aralık 2026</p><p>Bu çalışma tek bir makinede, tek bir 24 saatlik kayıtla yapıldı. Başka bir bilgisayarda, başka bir ağda veya başka bir yapıda sayılar farklı çıkabilir. Microsoft ile bir bağlantım yok; Windows, Microsoft Corporation'ın ticari markasıdır.</p></blockquote>
+<blockquote><p><strong>Ne yaptım:</strong> VirtualBox'ta bir Windows 11 sanal makinesi kurdum ve kurulumun (OOBE) başından itibaren 24 saat boyunca ağ trafiğini kaydettim. Kayıt sırasında makineye dokunmadım. Amaç basitti: Windows tek başına bırakılınca nereye bağlanıyor, ne indiriyor, ne kadar veri gönderiyor?</p><p><strong>Kayıt:</strong> <code>record.pcap</code>, 2 Aralık 2026 22:20 ile 3 Aralık 2026 23:10 arası (UTC+3). Kaydı 22:20'de başlattım ama sanal makine o sırada henüz uyanmamıştı. <strong>Asıl kurulum 22:40'ta başladı.</strong><br><strong>Son güncelleme:</strong> 5 Aralık 2026</p><p>Bu çalışma tek bir makinede, tek bir 24 saatlik kayıtla yapıldı. Başka bir bilgisayarda, başka bir ağda veya başka bir yapıda sayılar farklı çıkabilir. Microsoft ile bir bağlantım yok; Windows, Microsoft Corporation'ın ticari markasıdır.</p></blockquote>
 <h2 id="deney">1. Deney ve Yakalama Özeti</h2>
 <p>Kayıt, VirtualBox'ın NAT ağının arkasındaki sanal makinenin (10.0.2.15) bütün trafiğini içeriyor. DNS sunucusu olarak yerel yönlendiricim görünüyor. Dosya klasik pcap biçiminde ve Ethernet çerçeveli.</p>
 <div class="table-wrap">
@@ -63,7 +63,7 @@
 <th>Alan</th>
 <th>Değer</th>
 </tr></thead><tbody>
-<tr><td>Dosya</td><td><code>kayit.pcap</code> (6,04 GB, klasik pcap, Ethernet)</td></tr>
+<tr><td>Dosya</td><td><code>record.pcap</code> (6,04 GB, klasik pcap, Ethernet)</td></tr>
 <tr><td>SHA-256</td><td>211ad832089a992c343d985ebfd03ced273997f54b2f0a366d514e00eda134db</td></tr>
 <tr><td>Paket sayısı</td><td>7.279.497</td></tr>
 <tr><td>Toplam veri</td><td>5,92 GB (<strong>5,82 GB indirme, 110 MB gönderme</strong>)</td></tr>
@@ -117,7 +117,7 @@
         </nav>
 
         <footer class="site-footer">
-          Son güncelleme: 5 Aralık 2026 · Veri: kayit.pcap (2–3 Aralık 2026)
+          Son güncelleme: 5 Aralık 2026 · Veri: record.pcap (2–3 Aralık 2026)
         </footer>
       </div>
     </main>

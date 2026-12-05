@@ -54,7 +54,7 @@
       <div class="content-inner">
         <h1>Windows 11 Network Audit: Results of a 24-Hour Capture</h1>
 
-<blockquote><p><strong>What I did:</strong> I set up a Windows 11 virtual machine in VirtualBox and recorded its network traffic for 24 hours, starting from the very beginning of setup (OOBE). I didn't touch the machine during the capture. The question was simple: when you leave Windows alone, where does it connect, what does it download, and how much does it send?</p><p><strong>Capture:</strong> <code>kayit.pcap</code>, from 2 December 2026 22:20 to 3 December 2026 23:10 (UTC+3). I started the capture at 22:20, but the VM hadn't woken up yet. <strong>The actual setup began at 22:40.</strong><br><strong>Last updated:</strong> 5 December 2026</p><p>This is one machine and one 24-hour capture. Numbers may differ on another computer, another network or another build. I'm not affiliated with Microsoft; Windows is a trademark of Microsoft Corporation.</p></blockquote>
+<blockquote><p><strong>What I did:</strong> I set up a Windows 11 virtual machine in VirtualBox and recorded its network traffic for 24 hours, starting from the very beginning of setup (OOBE). I didn't touch the machine during the capture. The question was simple: when you leave Windows alone, where does it connect, what does it download, and how much does it send?</p><p><strong>Capture:</strong> <code>record.pcap</code>, from 2 December 2026 22:20 to 3 December 2026 23:10 (UTC+3). I started the capture at 22:20, but the VM hadn't woken up yet. <strong>The actual setup began at 22:40.</strong><br><strong>Last updated:</strong> 5 December 2026</p><p>This is one machine and one 24-hour capture. Numbers may differ on another computer, another network or another build. I'm not affiliated with Microsoft; Windows is a trademark of Microsoft Corporation.</p></blockquote>
 <h2 id="deney">1. The Experiment and Capture Summary</h2>
 <p>The capture holds all traffic of the VM (10.0.2.15) sitting behind VirtualBox's NAT. DNS goes to my local router. The file is a classic pcap with Ethernet framing.</p>
 <div class="table-wrap">
@@ -63,7 +63,7 @@
 <th>Field</th>
 <th>Value</th>
 </tr></thead><tbody>
-<tr><td>File</td><td><code>kayit.pcap</code> (6.04 GB, classic pcap, Ethernet)</td></tr>
+<tr><td>File</td><td><code>record.pcap</code> (6.04 GB, classic pcap, Ethernet)</td></tr>
 <tr><td>SHA-256</td><td>211ad832089a992c343d985ebfd03ced273997f54b2f0a366d514e00eda134db</td></tr>
 <tr><td>Packets</td><td>7,279,497</td></tr>
 <tr><td>Total data</td><td>5.92 GB (<strong>5.82 GB downloaded, 110 MB sent</strong>)</td></tr>
@@ -117,7 +117,7 @@
         </nav>
 
         <footer class="site-footer">
-          Last updated: 5 December 2026 · Data: kayit.pcap (2–3 December 2026)
+          Last updated: 5 December 2026 · Data: record.pcap (2–3 December 2026)
         </footer>
       </div>
     </main>
